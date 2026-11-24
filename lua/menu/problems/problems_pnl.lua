@@ -12,19 +12,19 @@ local THEME = {
 
 	frameBorder  = Color( 255, 255, 255, 4   ),
 
-	tabActive    = Color( 35,  135, 237, 35  ),
+	tabActive    = Color( 17,  148, 240, 35  ),
 
 	tabInactive  = Color( 0,   0,   0,   0   ),
 
 	tabHover     = Color( 255, 255, 255, 15  ),
 
-	accent       = Color( 35,  135, 237, 220 ),
+	accent       = Color( 17,  148, 240, 220 ),
 
 	text         = Color( 210, 225, 248, 255 ),
 
 	closeHover   = Color( 180, 40,  40,  180 ),
 
-	titleBg      = Color( 35,  135, 237, 25  ),
+	titleBg      = Color( 17,  148, 240, 25  ),
 }
 
 local function nfSettingsRaw()
@@ -35,7 +35,7 @@ local function nfSettingsRaw()
 end
 
 local function nfReadAccents()
-	local blue  = { 35, 135, 237 }
+	local blue  = { 17, 148, 240 }
 	local green = { 60, 200, 140 }
 	local function parse( str, fallback )
 		if ( !isstring( str ) ) then return fallback end

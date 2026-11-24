@@ -75,7 +75,7 @@ end
 local function uoTheme()
 
 	local cfg = uoSettings()
-	local pr, pg, pb = uoColor( cfg.accentBlue, 35, 135, 237 )
+	local pr, pg, pb = uoColor( cfg.accentBlue, 17, 148, 240 )
 	local sr, sg, sb = uoColor( cfg.accentGreen, 60, 200, 140 )
 	local custom = cfg.customSounds != false
 

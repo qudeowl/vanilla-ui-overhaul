@@ -78,7 +78,7 @@ AccessorFunc( PANEL, "m_bDrawProgress", "DrawProgress", FORCE_BOOL )
 function PANEL:Init()
 
 	local cfg = wsSettings()
-	local pr, pg, pb = wsColor( cfg.accentBlue, 35, 135, 237 )
+	local pr, pg, pb = wsColor( cfg.accentBlue, 17, 148, 240 )
 	local sr, sg, sb = wsColor( cfg.accentGreen, 60, 200, 140 )
 
 	local fontLarge, fontSmall = "WorkshopLarge", "DermaDefault"

@@ -92,7 +92,7 @@ hook.Add( "DrawOverlay", "MenuDrawLuaErrors", function()
 				surface.DrawRect( v.x, v.y, 3, height )
 			else
 
-				surface.SetDrawColor( 35, 135, 237, alpha )
+				surface.SetDrawColor( 17, 148, 240, alpha )
 				surface.DrawRect( v.x, v.y, 3, height )
 			end
 		end

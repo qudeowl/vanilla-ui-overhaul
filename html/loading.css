@@ -76,7 +76,7 @@ body.dark {
     margin-left: auto;
     margin-right: auto;
     margin-bottom: 1.25em;
-    filter: drop-shadow(0 4px 24px rgba(var(--vuo-a, 35, 135, 237), 0.38));
+    filter: drop-shadow(0 4px 24px rgba(var(--vuo-a, 17, 148, 240), 0.38));
 }
 
 @-webkit-keyframes walk {
@@ -86,16 +86,16 @@ body.dark {
 .walk {
     -webkit-animation: walk 10s linear infinite;
     text-align: center;
-    background-color: rgba(var(--vuo-a, 35, 135, 237), 0.10);
+    background-color: rgba(var(--vuo-a, 17, 148, 240), 0.10);
     width: 24px;
     height: 24px;
-    color: rgba(var(--vuo-a, 35, 135, 237), 0.65);
+    color: rgba(var(--vuo-a, 17, 148, 240), 0.65);
     font-size: 16px;
     font-family: arial, sans-serif;
     font-weight: bold;
     border-radius: 4px;
     display: inline-block;
-    border: 1px solid rgba(var(--vuo-a, 35, 135, 237), 0.30);
+    border: 1px solid rgba(var(--vuo-a, 17, 148, 240), 0.30);
 }
 
 .server_info {
@@ -169,7 +169,7 @@ body.dark {
 #serverGamemode {
     font-size: 11px;
     font-weight: 500;
-    color: rgba(var(--vuo-a, 35, 135, 237), 0.85);
+    color: rgba(var(--vuo-a, 17, 148, 240), 0.85);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     margin: 0;
@@ -195,13 +195,13 @@ body.dark {
     text-align: left;
     padding: 1px;
     background-color: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(var(--vuo-a, 35, 135, 237), 0.20);
+    border: 1px solid rgba(var(--vuo-a, 17, 148, 240), 0.20);
     float: right;
     overflow: hidden;
 }
 .progressbar .inner {
     border-radius: 9999px;
-    background-color: rgba(var(--vuo-a, 35, 135, 237), 0.90);
+    background-color: rgba(var(--vuo-a, 17, 148, 240), 0.90);
     background-image: none;
     width: 0.2%;
     height: 4px;
@@ -221,4 +221,17 @@ body.dark {
     overflow: hidden;
     white-space: nowrap;
     z-index: 10;
+}
+
+#container,
+.server_info,
+#spambox,
+#nf_loading {
+    transition: opacity 0.2s ease;
+}
+html:not(.vuo-ld-on) #container,
+html:not(.vuo-ld-on) .server_info,
+html:not(.vuo-ld-on) #spambox,
+html:not(.vuo-ld-on) #nf_loading {
+    opacity: 0;
 }

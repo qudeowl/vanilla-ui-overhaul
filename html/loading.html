@@ -88,8 +88,8 @@
 				height: 100%;
 				width: 0%;
 				border-radius: 9999px;
-				background: rgba(var(--vuo-a, 35, 135, 237), 0.95);
-				box-shadow: 0 0 10px rgba(var(--vuo-a, 35, 135, 237), 0.70);
+				background: rgba(var(--vuo-a, 17, 148, 240), 0.95);
+				box-shadow: 0 0 10px rgba(var(--vuo-a, 17, 148, 240), 0.70);
 				transition: width 0.40s cubic-bezier(0.4, 0, 0.2, 1);
 			}
 
@@ -128,6 +128,8 @@
 		</div>
 
 		<script type="text/javascript">
+
+			setTimeout(function() { document.documentElement.classList.add('vuo-ld-on'); }, 3000);
 
 			document.addEventListener('DOMContentLoaded', function() {
 				document.body.classList.add('dark');

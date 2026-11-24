@@ -81,6 +81,8 @@
         shuffle: '<path d="M2 4.6h2.1c1.3 0 2.1.6 2.8 1.7l2.2 3.4c.7 1.1 1.5 1.7 2.8 1.7H14"/><path d="M2 11.4h2.1c.8 0 1.4-.2 1.9-.6M10 5.2c.5-.4 1.1-.6 1.9-.6H14"/><path d="M12.3 2.9L14 4.6l-1.7 1.7M12.3 9.7L14 11.4l-1.7 1.7"/>',
         repeat:  '<path d="M11.4 1.8l1.9 1.9-1.9 1.9"/><path d="M2.7 7.2v-.7a2.8 2.8 0 0 1 2.8-2.8h7.8"/><path d="M4.6 14.2l-1.9-1.9 1.9-1.9"/><path d="M13.3 8.8v.7a2.8 2.8 0 0 1-2.8 2.8H2.7"/><path class="vuo-one" d="M7.3 7.1l1-.7v3.2"/>',
         expand:  '<path d="M6 2.5H3.5a1 1 0 0 0-1 1V6M10 2.5h2.5a1 1 0 0 1 1 1V6M6 13.5H3.5a1 1 0 0 1-1-1V10M10 13.5h2.5a1 1 0 0 0 1-1V10"/>',
+        crossfade: '<circle cx="5.9" cy="8" r="3.9"/><circle cx="10.1" cy="8" r="3.9"/>',
+        search:  '<circle cx="7" cy="7" r="4.3"/><path d="M10.2 10.2l3.3 3.3"/>',
         yt:      '<rect x="1.8" y="3.4" width="12.4" height="9.2" rx="2.6"/><path d="M6.7 6.1v3.8L9.9 8z"/>'
     };
     function vuoMpIco(name){
@@ -392,7 +394,7 @@
                 }
                 if (onMain) {
                     if (vuoSt.open) vuoPositionPanel(vuoSt.panel, vuoSt.btn);
-                    if (vuoMusic.open) vuoPositionPanel(vuoMusic.panel, vuoMusic.btn);
+                    if (vuoMusic.open) { vuoMusicWide(); vuoPositionPanel(vuoMusic.panel, vuoMusic.btn); }
                 }
                 vuoUpdTick(onMain);
                 vuoToastTick(onMain);
@@ -546,7 +548,7 @@
     }
     var vuoLocI18n = {
         now_playing:   {'en':'Now Playing','bg':'Сега свири','cs':'Právě hraje','da':'Afspiller nu','de':'Läuft gerade','el':'Παίζει τώρα','en-pt':"Now Playin'",'es-es':'Reproduciendo','et':'Hetkel mängib','fi':'Nyt soi','fr':'En lecture','he':'מתנגן כעת','hr':'Sada svira','hu':'Most szól','it':'In riproduzione','ja':'再生中','ko':'재생 중','lt':'Dabar grojama','nl':'Nu speelt','no':'Spilles nå','pl':'Teraz odtwarzane','pt-br':'Tocando agora','pt-pt':'A tocar','ru':'Сейчас играет','sk':'Práve hrá','sv-se':'Spelas nu','th':'กำลังเล่น','tr':'Şimdi Çalıyor','uk':'Зараз грає','vi':'Đang phát','zh-cn':'正在播放','zh-tw':'正在播放'},
-        autoplay:      {'en':'Autoplay','bg':'Автопуск','el':'Αυτόματα','he':'אוטומטי','ja':'自動再生','ko':'자동 재생','ru':'Автозапуск','uk':'Автозапуск','th':'เล่นอัตโนมัติ','tr':'Otomatik','vi':'Tự phát','zh-cn':'自动播放','zh-tw':'自動播放'},
+        play_on_open:  {'en':'Play when the menu opens','bg':'Пускай при отваряне на менюто','cs':'Přehrát po otevření menu','da':'Afspil når menuen åbnes','de':'Beim Öffnen des Menüs abspielen','el':'Αναπαραγωγή με το άνοιγμα του μενού','es-es':'Reproducir al abrir el menú','et':'Mängi menüü avamisel','fi':'Toista, kun valikko avautuu','fr':'Lire à l\'ouverture du menu','he':'נגן כשהתפריט נפתח','hr':'Reproduciraj pri otvaranju izbornika','hu':'Lejátszás a menü megnyitásakor','it':'Riproduci all\'apertura del menu','ja':'メニューを開いたら再生','ko':'메뉴를 열면 재생','lt':'Groti atidarius meniu','nl':'Afspelen bij openen menu','no':'Spill av når menyen åpnes','pl':'Odtwarzaj po otwarciu menu','pt-br':'Tocar ao abrir o menu','pt-pt':'Reproduzir ao abrir o menu','ru':'Играть при открытии меню','sk':'Prehrať po otvorení menu','sv-se':'Spela upp när menyn öppnas','th':'เล่นเมื่อเปิดเมนู','tr':'Menü açılınca çal','uk':'Грати під час відкриття меню','vi':'Phát khi mở menu','zh-cn':'打开菜单时播放','zh-tw':'開啟選單時播放'},
         shuffle:       {'en':'Shuffle','bg':'Разбъркай','cs':'Náhodně','da':'Bland','de':'Zufall','el':'Τυχαία','es-es':'Aleatorio','et':'Juhuslik','fi':'Sekoita','fr':'Aléatoire','he':'ערבוב','hr':'Nasumično','hu':'Keverés','it':'Casuale','ja':'シャッフル','ko':'셔플','lt':'Maišyti','nl':'Willekeurig','no':'Tilfeldig','pl':'Losowo','pt-br':'Aleatório','pt-pt':'Aleatório','ru':'Перемешать','sk':'Náhodne','sv-se':'Blanda','th':'สุ่ม','tr':'Karışık','uk':'Перемішати','vi':'Ngẫu nhiên','zh-cn':'随机','zh-tw':'隨機'},
         repeat:        {'en':'Repeat','bg':'Повтори','cs':'Opakovat','da':'Gentag','de':'Wiederholen','el':'Επανάληψη','es-es':'Repetir','et':'Korda','fi':'Kertaus','fr':'Répéter','he':'חזרה','hr':'Ponovi','hu':'Ismétlés','it':'Ripeti','ja':'リピート','ko':'반복','lt':'Kartoti','nl':'Herhalen','no':'Gjenta','pl':'Powtarzaj','pt-br':'Repetir','pt-pt':'Repetir','ru':'Повтор','sk':'Opakovať','sv-se':'Upprepa','th':'เล่นซ้ำ','tr':'Tekrar','uk':'Повтор','vi':'Lặp lại','zh-cn':'循环','zh-tw':'循環'},
         rep_off:       {'en':'Off','bg':'Изкл','cs':'Vyp','da':'Fra','de':'Aus','el':'Όχι','es-es':'No','et':'Väljas','fi':'Pois','fr':'Non','he':'כבוי','hr':'Isklj','hu':'Ki','it':'No','ja':'オフ','ko':'끔','lt':'Išj','nl':'Uit','no':'Av','pl':'Wył','pt-br':'Não','pt-pt':'Não','ru':'Выкл','sk':'Vyp','sv-se':'Av','th':'ปิด','tr':'Kapalı','uk':'Вимк','vi':'Tắt','zh-cn':'关','zh-tw':'關'},
@@ -555,8 +557,6 @@
         crossfade:     {'en':'Crossfade','bg':'Кросфейд','cs':'Prolínání','da':'Overtoning','de':'Überblendung','el':'Μετάβαση','es-es':'Fundido cruzado','et':'Üleminek','fi':'Ristihäivytys','fr':'Fondu enchaîné','he':'קרוספייד','hr':'Prijelaz','hu':'Áttűnés','it':'Dissolvenza','ja':'クロスフェード','ko':'크로스페이드','lt':'Perėjimas','nl':'Overvloeien','no':'Overtoning','pl':'Płynne przejście','pt-br':'Transição suave','pt-pt':'Transição suave','ru':'Кроссфейд','sk':'Prelínanie','sv-se':'Övertoning','th':'ครอสเฟด','tr':'Çapraz geçiş','uk':'Кросфейд','vi':'Chuyển tiếp','zh-cn':'淡入淡出','zh-tw':'淡入淡出'},
         search_tracks: {'en':'Search tracks…','bg':'Търси песни…','cs':'Hledat skladby…','da':'Søg numre…','de':'Titel suchen…','el':'Αναζήτηση…','en-pt':'Search yer shanties…','es-es':'Buscar pistas…','et':'Otsi lugusid…','fi':'Etsi kappaleita…','fr':'Rechercher…','he':'חיפוש שירים…','hr':'Traži pjesme…','hu':'Keresés…','it':'Cerca brani…','ja':'曲を検索…','ko':'곡 검색…','lt':'Ieškoti takelių…','nl':'Zoek nummers…','no':'Søk i spor…','pl':'Szukaj utworów…','pt-br':'Buscar faixas…','pt-pt':'Procurar faixas…','ru':'Поиск треков…','sk':'Hľadať skladby…','sv-se':'Sök spår…','th':'ค้นหาเพลง…','tr':'Parça ara…','uk':'Пошук треків…','vi':'Tìm bài hát…','zh-cn':'搜索曲目…','zh-tw':'搜尋曲目…'},
         tracks:        {'en':'Tracks','bg':'Песни','cs':'Skladby','da':'Numre','de':'Titel','el':'Κομμάτια','en-pt':'Shanties','es-es':'Pistas','et':'Lood','fi':'Kappaleet','fr':'Pistes','he':'שירים','hr':'Pjesme','hu':'Számok','it':'Brani','ja':'トラック','ko':'트랙','lt':'Takeliai','nl':'Nummers','no':'Spor','pl':'Utwory','pt-br':'Faixas','pt-pt':'Faixas','ru':'Треки','sk':'Skladby','sv-se':'Spår','th':'เพลง','tr':'Parçalar','uk':'Треки','vi':'Bài hát','zh-cn':'曲目','zh-tw':'曲目'},
-        track_one:     {'en':'track','bg':'песен','cs':'skladba','da':'nummer','de':'Titel','el':'κομμάτι','en-pt':'shanty','es-es':'pista','et':'lugu','fi':'kappale','fr':'piste','he':'שיר','hr':'pjesma','hu':'szám','it':'brano','ja':'曲','ko':'곡','lt':'takelis','nl':'nummer','no':'spor','pl':'utwór','pt-br':'faixa','pt-pt':'faixa','ru':'трек','sk':'skladba','sv-se':'spår','th':'เพลง','tr':'parça','uk':'трек','vi':'bài','zh-cn':'首','zh-tw':'首'},
-        track_many:    {'en':'tracks','bg':'песни','cs':'skladeb','da':'numre','de':'Titel','el':'κομμάτια','en-pt':'shanties','es-es':'pistas','et':'lugu','fi':'kappaletta','fr':'pistes','he':'שירים','hr':'pjesama','hu':'szám','it':'brani','ja':'曲','ko':'곡','lt':'takelių','nl':'nummers','no':'spor','pl':'utworów','pt-br':'faixas','pt-pt':'faixas','ru':'треков','sk':'skladieb','sv-se':'spår','th':'เพลง','tr':'parça','uk':'треків','vi':'bài','zh-cn':'首','zh-tw':'首'},
         add_music:     {'en':'Add more music to','bg':'Добави още музика в','cs':'Přidej další hudbu do','da':'Tilføj mere musik i','de':'Mehr Musik ablegen in','el':'Πρόσθεσε μουσική στο','en-pt':'Stash more shanties in','es-es':'Añade más música en','et':'Lisa muusikat kausta','fi':'Lisää musiikkia kansioon','fr':'Ajoutez de la musique dans','he':'הוסף עוד מוזיקה אל','hr':'Dodaj još glazbe u','hu':'További zene ide:','it':'Aggiungi altra musica in','ja':'音楽を追加:','ko':'음악 추가:','lt':'Pridėk muzikos į','nl':'Voeg meer muziek toe in','no':'Legg til mer musikk i','pl':'Dodaj więcej muzyki do','pt-br':'Adicione mais músicas em','pt-pt':'Adiciona mais música em','ru':'Добавь музыку в','sk':'Pridaj ďalšiu hudbu do','sv-se':'Lägg till mer musik i','th':'เพิ่มเพลงลงใน','tr':'Şu klasöre müzik ekle:','uk':'Додай музику до','vi':'Thêm nhạc vào','zh-cn':'添加更多音乐到','zh-tw':'加入更多音樂到'},
         no_tracks:     {'en':'No tracks found.','bg':'Няма намерени песни.','cs':'Žádné skladby.','da':'Ingen numre fundet.','de':'Keine Titel gefunden.','el':'Δεν βρέθηκαν κομμάτια.','en-pt':'No shanties found, arr.','es-es':'No se encontraron pistas.','et':'Lugusid ei leitud.','fi':'Kappaleita ei löytynyt.','fr':'Aucune piste trouvée.','he':'לא נמצאו שירים.','hr':'Nema pjesama.','hu':'Nincs találat.','it':'Nessun brano trovato.','ja':'トラックが見つかりません','ko':'트랙이 없습니다','lt':'Takelių nerasta.','nl':'Geen nummers gevonden.','no':'Ingen spor funnet.','pl':'Nie znaleziono utworów.','pt-br':'Nenhuma faixa encontrada.','pt-pt':'Nenhuma faixa encontrada.','ru':'Треки не найдены.','sk':'Žiadne skladby.','sv-se':'Inga spår hittades.','th':'ไม่พบเพลง','tr':'Parça bulunamadı.','uk':'Треки не знайдено.','vi':'Không tìm thấy bài hát.','zh-cn':'未找到曲目','zh-tw':'找不到曲目'},
         drop_audio:    {'en':'Drop {fmt} files into','bg':'Постави {fmt} файлове в','cs':'Vlož soubory {fmt} do','da':'Læg {fmt}-filer i','de':'{fmt}-Dateien ablegen in','el':'Βάλε αρχεία {fmt} στο','es-es':'Suelta archivos {fmt} en','et':'Aseta {fmt} failid kausta','fi':'Pudota {fmt}-tiedostot kansioon','fr':'Déposez des fichiers {fmt} dans','he':'הכנס קבצי {fmt} אל','hr':'Ubaci {fmt} datoteke u','hu':'Tegyél {fmt} fájlokat ide:','it':'Trascina file {fmt} in','ja':'{fmt} ファイルをここへ:','ko':'{fmt} 파일을 넣기:','lt':'Įkelk {fmt} failus į','nl':'Zet {fmt}-bestanden in','no':'Legg {fmt}-filer i','pl':'Umieść pliki {fmt} w','pt-br':'Coloque arquivos {fmt} em','pt-pt':'Coloca ficheiros {fmt} em','ru':'Закинь файлы {fmt} в','sk':'Vlož súbory {fmt} do','sv-se':'Lägg {fmt}-filer i','th':'วางไฟล์ {fmt} ใน','tr':'{fmt} dosyalarını şu klasöre bırak:','uk':'Поклади файли {fmt} до','vi':'Đặt tệp {fmt} vào','zh-cn':'将 {fmt} 文件放入','zh-tw':'將 {fmt} 檔案放入'},
@@ -571,9 +571,11 @@
         gh_page:       {'en':'GitHub page','bg':'GitHub страница','cs':'Stránka na GitHubu','da':'GitHub-side','de':'GitHub-Seite','el':'Σελίδα GitHub','en-pt':'GitHub port','es-es':'Página de GitHub','et':'GitHubi leht','fi':'GitHub-sivu','fr':'Page GitHub','he':'עמוד GitHub','hr':'GitHub stranica','hu':'GitHub oldal','it':'Pagina GitHub','ja':'GitHub ページ','ko':'GitHub 페이지','lt':'GitHub puslapis','nl':'GitHub-pagina','no':'GitHub-side','pl':'Strona GitHub','pt-br':'Página do GitHub','pt-pt':'Página do GitHub','ru':'Страница GitHub','sk':'Stránka na GitHube','sv-se':'GitHub-sida','th':'หน้า GitHub','tr':'GitHub sayfası','uk':'Сторінка GitHub','vi':'Trang GitHub','zh-cn':'GitHub 页面','zh-tw':'GitHub 頁面'},
         steam_page:    {'en':'Steam page','bg':'Steam страница','cs':'Stránka na Steamu','da':'Steam-side','de':'Steam-Seite','el':'Σελίδα Steam','en-pt':'Steam port','es-es':'Página de Steam','et':'Steami leht','fi':'Steam-sivu','fr':'Page Steam','he':'עמוד Steam','hr':'Steam stranica','hu':'Steam oldal','it':'Pagina Steam','ja':'Steam ページ','ko':'Steam 페이지','lt':'Steam puslapis','nl':'Steam-pagina','no':'Steam-side','pl':'Strona Steam','pt-br':'Página da Steam','pt-pt':'Página da Steam','ru':'Страница Steam','sk':'Stránka na Steame','sv-se':'Steam-sida','th':'หน้า Steam','tr':'Steam sayfası','uk':'Сторінка Steam','vi':'Trang Steam','zh-cn':'Steam 页面','zh-tw':'Steam 頁面'},
         tab_about:     {'en':'About','bg':'Относно','cs':'Info','da':'Om','de':'Info','el':'Σχετικά','es-es':'Acerca de','et':'Teave','fi':'Tietoja','fr':'À propos','he':'אודות','hr':'Info','hu':'Névjegy','it':'Info','ja':'情報','ko':'정보','lt':'Apie','nl':'Over','no':'Om','pl':'Info','pt-br':'Sobre','pt-pt':'Sobre','ru':'О моде','sk':'Info','sv-se':'Om','th':'เกี่ยวกับ','tr':'Hakkında','uk':'Про мод','vi':'Giới thiệu','zh-cn':'关于','zh-tw':'關於'},
+        panel_op:      {'en':'Panel opacity','bg':'Непрозрачност на панелите','cs':'Neprůhlednost panelů','da':'Panelernes dækkeevne','de':'Panel-Deckkraft','el':'Αδιαφάνεια πάνελ','es-es':'Opacidad de paneles','et':'Paneelide läbipaistmatus','fi':'Paneelien peittävyys','fr':'Opacité des panneaux','he':'אטימות לוחות','hr':'Neprozirnost ploča','hu':'Panelek átlátszatlansága','it':'Opacità pannelli','ja':'パネルの不透明度','ko':'패널 불투명도','lt':'Skydelių neskaidrumas','nl':'Paneeldekking','no':'Panelenes dekkevne','pl':'Krycie paneli','pt-br':'Opacidade dos painéis','pt-pt':'Opacidade dos painéis','ru':'Непрозрачность панелей','sk':'Nepriehľadnosť panelov','sv-se':'Panelernas opacitet','th':'ความทึบของแผง','tr':'Panel opaklığı','uk':'Непрозорість панелей','vi':'Độ mờ đục bảng','zh-cn':'面板不透明度','zh-tw':'面板不透明度'},
         bg_dim:        {'en':'Background dim','bg':'Затъмняване','cs':'Ztmavení pozadí','da':'Dæmp baggrund','de':'Abdunklung','el':'Σκοτείνιασμα','en-pt':'Dim the backdrop','es-es':'Oscurecer fondo','et':'Tausta tumendus','fi':'Taustan himmennys','fr':'Assombrissement','he':'עמעום רקע','hr':'Zatamnjenje','hu':'Háttér sötétítés','it':'Oscura sfondo','ja':'背景の暗さ','ko':'배경 어둡기','lt':'Fono tamsinimas','nl':'Achtergrond dimmen','no':'Demp bakgrunn','pl':'Przyciemnienie tła','pt-br':'Escurecer fundo','pt-pt':'Escurecer fundo','ru':'Затемнение фона','sk':'Stmavenie pozadia','sv-se':'Dämpa bakgrund','th':'ความมืดพื้นหลัง','tr':'Arka plan karartma','uk':'Затемнення тла','vi':'Làm tối nền','zh-cn':'背景变暗','zh-tw':'背景變暗'},
-        accent1:       {'en':'Primary accent','bg':'Основен цвят','cs':'Hlavní barva','da':'Primær farve','de':'Primärfarbe','el':'Κύριο χρώμα','en-pt':'First colour','es-es':'Color primario','et':'Põhivärv','fi':'Pääväri','fr':'Couleur primaire','he':'צבע ראשי','hr':'Glavna boja','hu':'Elsődleges szín','it':'Colore primario','ja':'メインカラー','ko':'기본 색상','lt':'Pagrindinė spalva','nl':'Primaire kleur','no':'Primærfarge','pl':'Kolor główny','pt-br':'Cor primária','pt-pt':'Cor primária','ru':'Основной цвет','sk':'Hlavná farba','sv-se':'Primärfärg','th':'สีหลัก','tr':'Birincil renk','uk':'Основний колір','vi':'Màu chính','zh-cn':'主色调','zh-tw':'主色調'},
-        accent2:       {'en':'Secondary accent','bg':'Втори цвят','cs':'Vedlejší barva','da':'Sekundær farve','de':'Sekundärfarbe','el':'Δεύτερο χρώμα','en-pt':'Second colour','es-es':'Color secundario','et':'Lisavärv','fi':'Lisäväri','fr':'Couleur secondaire','he':'צבע משני','hr':'Sporedna boja','hu':'Másodlagos szín','it':'Colore secondario','ja':'サブカラー','ko':'보조 색상','lt':'Antrinė spalva','nl':'Secundaire kleur','no':'Sekundærfarge','pl':'Kolor dodatkowy','pt-br':'Cor secundária','pt-pt':'Cor secundária','ru':'Второй цвет','sk':'Vedľajšia farba','sv-se':'Sekundärfärg','th':'สีรอง','tr':'İkincil renk','uk':'Другий колір','vi':'Màu phụ','zh-cn':'次色调','zh-tw':'次色調'},
+        accent1:       {'en':'Primary','bg':'Основен','cs':'Hlavní','da':'Primær','de':'Primär','el':'Κύριο','en-pt':'First','es-es':'Principal','et':'Põhi','fi':'Pää','fr':'Principale','he':'ראשי','hr':'Glavna','hu':'Elsődleges','it':'Primario','ja':'メイン','ko':'기본','lt':'Pagrindinė','nl':'Primair','no':'Primær','pl':'Główny','pt-br':'Primária','pt-pt':'Primária','ru':'Основной','sk':'Hlavná','sv-se':'Primär','th':'หลัก','tr':'Birincil','uk':'Основний','vi':'Chính','zh-cn':'主色','zh-tw':'主色'},
+        accent2:       {'en':'Secondary','bg':'Втори','cs':'Vedlejší','da':'Sekundær','de':'Sekundär','el':'Δεύτερο','en-pt':'Second','es-es':'Secundario','et':'Lisa','fi':'Lisä','fr':'Secondaire','he':'משני','hr':'Sporedna','hu':'Másodlagos','it':'Secondario','ja':'サブ','ko':'보조','lt':'Antrinė','nl':'Secundair','no':'Sekundær','pl':'Dodatkowy','pt-br':'Secundária','pt-pt':'Secundária','ru':'Второй','sk':'Vedľajšia','sv-se':'Sekundär','th':'รอง','tr':'İkincil','uk':'Другий','vi':'Phụ','zh-cn':'次色','zh-tw':'次色'},
+        one_color:     {'en':'Use one color','bg':'Един цвят','cs':'Jedna barva','da':'Brug én farve','de':'Nur eine Farbe','el':'Ένα χρώμα','es-es':'Usar un solo color','et':'Ühe värviga','fi':'Käytä yhtä väriä','fr':'Une seule couleur','he':'צבע אחד','hr':'Jedna boja','hu':'Egy szín','it':'Usa un solo colore','ja':'単色にする','ko':'한 가지 색 사용','lt':'Viena spalva','nl':'Eén kleur gebruiken','no':'Bruk én farge','pl':'Jeden kolor','pt-br':'Usar uma só cor','pt-pt':'Usar uma só cor','ru':'Один цвет','sk':'Jedna farba','sv-se':'Använd en färg','th':'ใช้สีเดียว','tr':'Tek renk kullan','uk':'Один колір','vi':'Dùng một màu','zh-cn':'使用单色','zh-tw':'使用單色'},
         font:          {'en':'Font','bg':'Шрифт','cs':'Písmo','da':'Skrifttype','de':'Schriftart','el':'Γραμματοσειρά','es-es':'Fuente','fi':'Fontti','fr':'Police','he':'גופן','hu':'Betűtípus','ja':'フォント','ko':'글꼴','lt':'Šriftas','nl':'Lettertype','no':'Skrift','pl':'Czcionka','pt-br':'Fonte','pt-pt':'Fonte','ru':'Шрифт','sk':'Písmo','sv-se':'Typsnitt','th':'ฟอนต์','tr':'Yazı tipi','uk':'Шрифт','vi':'Phông chữ','zh-cn':'字体','zh-tw':'字型'},
         ui_scale:      {'en':'UI scale','bg':'Мащаб','cs':'Měřítko rozhraní','da':'UI-skalering','de':'UI-Skalierung','el':'Κλίμακα UI','es-es':'Escala de la interfaz','et':'Liidese suurus','fi':'Käyttöliittymän koko','fr':'Échelle de l’interface','he':'קנה מידה','hr':'Veličina sučelja','hu':'Felület mérete','it':'Scala interfaccia','ja':'UIの拡大率','ko':'UI 크기','lt':'Sąsajos mastelis','nl':'UI-schaal','no':'UI-skalering','pl':'Skala interfejsu','pt-br':'Escala da interface','pt-pt':'Escala da interface','ru':'Масштаб интерфейса','sk':'Mierka rozhrania','sv-se':'UI-skala','th':'ขนาด UI','tr':'Arayüz ölçeği','uk':'Масштаб інтерфейсу','vi':'Tỷ lệ giao diện','zh-cn':'界面缩放','zh-tw':'介面縮放'},
         scale_auto:    {'en':'Auto','bg':'Авто','cs':'Automaticky','da':'Auto','de':'Automatisch','el':'Αυτόματο','es-es':'Automático','et':'Automaatne','fi':'Automaattinen','fr':'Auto','he':'אוטומטי','hr':'Automatski','hu':'Automatikus','it':'Automatico','ja':'自動','ko':'자동','lt':'Automatinis','nl':'Automatisch','no':'Automatisk','pl':'Automatycznie','pt-br':'Automático','pt-pt':'Automático','ru':'Авто','sk':'Automaticky','sv-se':'Automatisk','th':'อัตโนมัติ','tr':'Otomatik','uk':'Авто','vi':'Tự động','zh-cn':'自动','zh-tw':'自動'},
@@ -594,8 +596,9 @@
         an_pan:        {'en':'Pan','he':'הזזה','ja':'パン','ko':'팬','ru':'Сдвиг','uk':'Зсув','th':'แพน','zh-cn':'平移','zh-tw':'平移'},
         an_float:      {'en':'Float','bg':'Плаване','cs':'Vznos','da':'Svæv','de':'Schweben','el':'Αιώρηση','en-pt':"Driftin'",'es-es':'Flotar','et':'Hõljuv','fi':'Leijunta','fr':'Flottant','he':'ריחוף','hr':'Lebdenje','hu':'Lebegés','it':'Fluttua','ja':'浮遊','ko':'부유','lt':'Pleventi','nl':'Zwevend','no':'Svev','pl':'Dryf','pt-br':'Flutuar','pt-pt':'Flutuar','ru':'Парение','sk':'Vznos','sv-se':'Sväva','th':'ลอย','tr':'Süzülme','uk':'Ширяння','vi':'Lơ lửng','zh-cn':'漂浮','zh-tw':'漂浮'},
         swap_interval: {'en':'Swap interval','bg':'Интервал на смяна','cs':'Interval střídání','da':'Skifteinterval','de':'Wechselintervall','el':'Διάστημα εναλλαγής','es-es':'Intervalo de cambio','et':'Vahetusintervall','fi':'Vaihtoväli','fr':'Intervalle','he':'מרווח החלפה','hr':'Interval izmjene','hu':'Váltási időköz','it':'Intervallo cambio','ja':'切替間隔','ko':'전환 간격','lt':'Keitimo intervalas','nl':'Wisselinterval','no':'Bytteintervall','pl':'Interwał zmiany','pt-br':'Intervalo de troca','pt-pt':'Intervalo de troca','ru':'Интервал смены','sk':'Interval striedania','sv-se':'Bytesintervall','th':'ช่วงสลับภาพ','tr':'Değişim aralığı','uk':'Інтервал зміни','vi':'Chu kỳ đổi','zh-cn':'切换间隔','zh-tw':'切換間隔'},
-        blur:          {'en':'Gaussian blur','bg':'Гаусово замъгляване','cs':'Gaussovo rozostření','da':'Gaussisk sløring','de':'Gaußscher Weichzeichner','el':'Θόλωμα Gauss','en-pt':'Gaussian fog o\' war','es-es':'Desenfoque gaussiano','et':'Gaussi hägustus','fi':'Gaussin sumennus','fr':'Flou gaussien','he':'טשטוש גאוסי','hr':'Gaussovo zamućenje','hu':'Gauss-elmosás','it':'Sfocatura gaussiana','ja':'ガウスぼかし','ko':'가우시안 흐림','lt':'Gauso suliejimas','nl':'Gaussiaanse vervaging','no':'Gaussisk uskarphet','pl':'Rozmycie gaussowskie','pt-br':'Desfoque gaussiano','pt-pt':'Desfoque gaussiano','ru':'Размытие по Гауссу','sk':'Gaussovo rozostrenie','sv-se':'Gaussisk oskärpa','th':'เบลอแบบเกาส์เซียน','tr':'Gauss bulanıklığı','uk':'Розмиття за Гаусом','vi':'Làm mờ Gaussian','zh-cn':'高斯模糊','zh-tw':'高斯模糊'},
-        anim_locked:   {'en':'Background animation is paused while blur is on, since running both is heavy.','bg':'Анимацията на фона е спряна, докато замъгляването е включено, защото двете заедно натоварват.','cs':'Animace pozadí je pozastavena, když je zapnuté rozostření, protože obojí naráz je náročné.','da':'Baggrundsanimationen er sat på pause, mens sløring er slået til, da begge dele samtidig er tungt.','de':'Die Hintergrund-Animation pausiert, solange der Weichzeichner aktiv ist, da beides zusammen sehr teuer ist.','el':'Η κίνηση φόντου είναι σε παύση όσο το θόλωμα είναι ενεργό, καθώς μαζί κοστίζουν πολύ.','en-pt':"Backdrop be still while the fog be up, for both at once be heavy goin'.",'es-es':'La animación del fondo se pausa con el desenfoque activo, porque juntos consumen mucho.','et':'Tausta animatsioon on hägustuse ajal peatatud, sest koos on need rasked.','fi':'Taustan animaatio on pysäytetty sumennuksen ollessa päällä, koska yhdessä ne kuormittavat.','fr':"L'animation du fond est en pause quand le flou est actif, car les deux ensemble coûtent cher.",'he':'אנימציית הרקע מושהית כשהטשטוש פעיל, מכיוון ששניהם יחד כבדים.','hr':'Animacija pozadine je pauzirana dok je zamućenje uključeno, jer su zajedno zahtjevni.','hu':'A háttéranimáció szünetel, amíg az elmosás be van kapcsolva, mert együtt sokat terhelnek.','it':"L'animazione dello sfondo è in pausa con la sfocatura attiva, perché insieme pesano molto.",'ja':'ぼかし有効中は背景アニメーションを停止します。同時に使うと重くなるためです。','ko':'흐림이 켜져 있는 동안 배경 애니메이션은 정지됩니다. 함께 사용하면 무겁기 때문입니다.','lt':'Fono animacija sustabdyta, kai įjungtas suliejimas, nes kartu jie stipriai apkrauna.','nl':'Achtergrondanimatie staat stil zolang vervaging aan is, omdat ze samen zwaar zijn.','no':'Bakgrunnsanimasjonen er satt på pause mens uskarphet er på, siden begge sammen er tungt.','pl':'Animacja tła jest wstrzymana przy włączonym rozmyciu, ponieważ razem mocno obciążają.','pt-br':'A animação do fundo fica pausada com o desfoque ligado, pois juntos pesam bastante.','pt-pt':'A animação do fundo fica em pausa com o desfoque ligado, pois juntos pesam bastante.','ru':'Анимация фона приостановлена, пока включено размытие, так как вместе они дорого обходятся.','sk':'Animácia pozadia je pozastavená, kým je zapnuté rozmazanie, pretože spolu sú náročné.','sv-se':'Bakgrundsanimeringen är pausad när oskärpa är på, eftersom de tillsammans är tunga.','th':'แอนิเมชันพื้นหลังหยุดชั่วคราวขณะเปิดเบลอ เพราะใช้พร้อมกันจะหนักเครื่อง','tr':'Blur açıkken arka plan animasyonu duraklatılır, çünkü ikisi birlikte performansı belirgin düşürüyor.','uk':'Анімація тла призупинена, поки увімкнено розмиття, оскільки разом вони дорого коштують.','vi':'Hoạt ảnh nền tạm dừng khi bật làm mờ, vì dùng cả hai rất nặng.','zh-cn':'开启模糊时暂停背景动画，因为两者同时运行开销很大。','zh-tw':'啟用模糊時暫停背景動畫，因為兩者同時運行開銷很大。'},
+        blur:          {'en':'Blur','bg':'Замъгляване','cs':'Rozostření','da':'Sløring','de':'Weichzeichner','el':'Θόλωμα','en-pt':'Fog o\' war','es-es':'Desenfoque','et':'Hägustus','fi':'Sumennus','fr':'Flou','he':'טשטוש','hr':'Zamućenje','hu':'Elmosás','it':'Sfocatura','ja':'ぼかし','ko':'흐림','lt':'Suliejimas','nl':'Vervaging','no':'Uskarphet','pl':'Rozmycie','pt-br':'Desfoque','pt-pt':'Desfoque','ru':'Размытие','sk':'Rozostrenie','sv-se':'Oskärpa','th':'เบลอ','tr':'Bulanıklık','uk':'Розмиття','vi':'Làm mờ','zh-cn':'模糊','zh-tw':'模糊'},
+        fx_default:    {'en':'Animation and blur don\'t work on the game\'s own moving background. Pick an image below to use them.','bg':'Анимацията и замъгляването не работят върху собствения движещ се фон на играта. Изберете изображение по-долу, за да ги използвате.','cs':'Animace a rozostření nefungují na vlastním pohyblivém pozadí hry. Pro jejich použití vyberte obrázek níže.','da':'Animation og sløring virker ikke på spillets egen bevægelige baggrund. Vælg et billede nedenfor for at bruge dem.','de':'Animation und Weichzeichner funktionieren nicht mit dem bewegten Hintergrund des Spiels. Unten ein Bild wählen, um sie zu nutzen.','el':'Η κίνηση και το θόλωμα δεν λειτουργούν στο κινούμενο φόντο του ίδιου του παιχνιδιού. Επιλέξτε μια εικόνα παρακάτω για να τα χρησιμοποιήσετε.','en-pt':"The fog an' sway don't take to the game's own driftin' backdrop. Pick a picture below to use 'em.",'es-es':'La animación y el desenfoque no funcionan con el fondo animado propio del juego. Elige una imagen abajo para usarlos.','et':'Animatsioon ja hägustus ei tööta mängu enda liikuval taustal. Nende kasutamiseks vali allpool pilt.','fi':'Animaatio ja sumennus eivät toimi pelin omassa liikkuvassa taustassa. Valitse kuva alta käyttääksesi niitä.','fr':"L'animation et le flou ne fonctionnent pas sur le fond animé du jeu. Choisissez une image ci-dessous pour les utiliser.",'he':'האנימציה והטשטוש לא פועלים על הרקע הנע של המשחק עצמו. בחר תמונה למטה כדי להשתמש בהם.','hr':'Animacija i zamućenje ne rade na vlastitoj pokretnoj pozadini igre. Odaberi sliku ispod da ih koristiš.','hu':'Az animáció és az elmosás nem működik a játék saját mozgó hátterén. Válassz lent egy képet a használatukhoz.','it':"L'animazione e la sfocatura non funzionano sullo sfondo animato del gioco. Scegli un'immagine qui sotto per usarle.",'ja':'アニメーションとぼかしはゲーム標準の動く背景には効きません。使うには下から画像を選んでください。','ko':'애니메이션과 흐림은 게임 자체의 움직이는 배경에는 작동하지 않습니다. 사용하려면 아래에서 이미지를 선택하세요.','lt':'Animacija ir suliejimas neveikia su paties žaidimo judančiu fonu. Norėdami juos naudoti, pasirinkite paveikslėlį žemiau.','nl':'Animatie en vervaging werken niet op de eigen bewegende achtergrond van het spel. Kies hieronder een afbeelding om ze te gebruiken.','no':'Animasjon og uskarphet virker ikke på spillets egen bevegelige bakgrunn. Velg et bilde nedenfor for å bruke dem.','pl':'Animacja i rozmycie nie działają na własnym ruchomym tle gry. Wybierz obraz poniżej, aby ich użyć.','pt-br':'A animação e o desfoque não funcionam no fundo animado do próprio jogo. Escolha uma imagem abaixo para usá-los.','pt-pt':'A animação e o desfoque não funcionam no fundo animado do próprio jogo. Escolhe uma imagem abaixo para os usar.','ru':'Анимация и размытие не работают на собственном движущемся фоне игры. Выберите изображение ниже, чтобы их использовать.','sk':'Animácia a rozostrenie nefungujú na vlastnom pohyblivom pozadí hry. Ak ich chcete použiť, vyberte obrázok nižšie.','sv-se':'Animering och oskärpa fungerar inte på spelets egen rörliga bakgrund. Välj en bild nedan för att använda dem.','th':'แอนิเมชันและเบลอใช้ไม่ได้กับพื้นหลังเคลื่อนไหวของเกมเอง เลือกรูปภาพด้านล่างเพื่อใช้งาน','tr':'Animasyon ve bulanıklık oyunun kendi hareketli arka planında çalışmaz. Kullanmak için aşağıdan bir görsel seç.','uk':'Анімація та розмиття не працюють на власному рухомому тлі гри. Виберіть зображення нижче, щоб їх використати.','vi':'Hoạt ảnh và làm mờ không hoạt động trên nền động của chính trò chơi. Hãy chọn một hình ảnh bên dưới để dùng chúng.','zh-cn':'动画和模糊对游戏自带的动态背景无效。要使用它们，请在下方选择一张图片。','zh-tw':'動畫和模糊對遊戲內建的動態背景無效。要使用它們，請在下方選擇一張圖片。'},
+        anim_locked:   {'en':'Background animation is paused while blur is on, since running both is heavy.','bg':'Анимацията на фона е спряна, докато замъгляването е включено, защото двете заедно натоварват.','cs':'Animace pozadí je pozastavena, když je zapnuté rozostření, protože obojí naráz je náročné.','da':'Baggrundsanimationen er sat på pause, mens sløring er slået til, da begge dele samtidig er tungt.','de':'Die Hintergrund-Animation pausiert, solange der Weichzeichner aktiv ist, da beides zusammen sehr teuer ist.','el':'Η κίνηση φόντου είναι σε παύση όσο το θόλωμα είναι ενεργό, καθώς μαζί κοστίζουν πολύ.','en-pt':"Backdrop be still while the fog be up, for both at once be heavy goin'.",'es-es':'La animación del fondo se pausa con el desenfoque activo, porque juntos consumen mucho.','et':'Tausta animatsioon on hägustuse ajal peatatud, sest koos on need rasked.','fi':'Taustan animaatio on pysäytetty sumennuksen ollessa päällä, koska yhdessä ne kuormittavat.','fr':"L'animation du fond est en pause quand le flou est actif, car les deux ensemble coûtent cher.",'he':'אנימציית הרקע מושהית כשהטשטוש פעיל, מכיוון ששניהם יחד כבדים.','hr':'Animacija pozadine je pauzirana dok je zamućenje uključeno, jer su zajedno zahtjevni.','hu':'A háttéranimáció szünetel, amíg az elmosás be van kapcsolva, mert együtt sokat terhelnek.','it':"L'animazione dello sfondo è in pausa con la sfocatura attiva, perché insieme pesano molto.",'ja':'ぼかし有効中は背景アニメーションを停止します。同時に使うと重くなるためです。','ko':'흐림이 켜져 있는 동안 배경 애니메이션은 정지됩니다. 함께 사용하면 무겁기 때문입니다.','lt':'Fono animacija sustabdyta, kai įjungtas suliejimas, nes kartu jie stipriai apkrauna.','nl':'Achtergrondanimatie staat stil zolang vervaging aan is, omdat ze samen zwaar zijn.','no':'Bakgrunnsanimasjonen er satt på pause mens uskarphet er på, siden begge sammen er tungt.','pl':'Animacja tła jest wstrzymana przy włączonym rozmyciu, ponieważ razem mocno obciążają.','pt-br':'A animação do fundo fica pausada com o desfoque ligado, pois juntos pesam bastante.','pt-pt':'A animação do fundo fica em pausa com o desfoque ligado, pois juntos pesam bastante.','ru':'Анимация фона приостановлена, пока включено размытие, так как вместе они дорого обходятся.','sk':'Animácia pozadia je pozastavená, kým je zapnuté rozmazanie, pretože spolu sú náročné.','sv-se':'Bakgrundsanimeringen är pausad när oskärpa är på, eftersom de tillsammans är tunga.','th':'แอนิเมชันพื้นหลังหยุดชั่วคราวขณะเปิดเบลอ เพราะใช้พร้อมกันจะหนักเครื่อง','tr':'Bulanıklık açıkken arka plan animasyonu duraklatılır, çünkü ikisi birlikte performansı belirgin düşürüyor.','uk':'Анімація тла призупинена, поки увімкнено розмиття, оскільки разом вони дорого коштують.','vi':'Hoạt ảnh nền tạm dừng khi bật làm mờ, vì dùng cả hai rất nặng.','zh-cn':'开启模糊时暂停背景动画，因为两者同时运行开销很大。','zh-tw':'啟用模糊時暫停背景動畫，因為兩者同時運行開銷很大。'},
         strength:      {'en':'Strength','bg':'Сила','cs':'Síla','da':'Styrke','de':'Stärke','el':'Ένταση','en-pt':'Strength','es-es':'Intensidad','et':'Tugevus','fi':'Voimakkuus','fr':'Intensité','he':'עוצמה','hr':'Jačina','hu':'Erősség','it':'Intensità','ja':'強さ','ko':'강도','lt':'Stiprumas','nl':'Sterkte','no':'Styrke','pl':'Siła','pt-br':'Intensidade','pt-pt':'Intensidade','ru':'Сила','sk':'Sila','sv-se':'Styrka','th':'ความเข้ม','tr':'Şiddet','uk':'Сила','vi':'Cường độ','zh-cn':'强度','zh-tw':'強度'},
         bg_hint:       {'en':'Enable any number of backgrounds. More than one will cycle on the swap interval. None enabled = the game\'s own backgrounds.','bg':'Включи колкото искаш фонове, няколко се сменят през интервала. Нито един = фоновете на играта.','cs':'Zapni libovolný počet pozadí, více se střídá podle intervalu. Žádné = vlastní pozadí hry.','da':'Aktivér så mange baggrunde du vil, flere skifter efter intervallet. Ingen = spillets egne baggrunde.','de':'Beliebig viele Hintergründe aktivieren, mehrere wechseln im Intervall. Keiner aktiv = die Hintergründe des Spiels.','el':'Ενεργοποίησε όσα φόντα θες, πολλά εναλλάσσονται στο διάστημα. Κανένα = τα φόντα του παιχνιδιού.','en-pt':'Hoist as many backdrops as ye like, several rotate on the interval. None = the game\'s own backdrops.','es-es':'Activa los fondos que quieras: varios rotan según el intervalo. Ninguno activo = los fondos del juego.','et':'Luba mistahes arv tausti, mitu vahetuvad intervalli järgi. Mitte ükski = mängu enda taustad.','fi':'Ota käyttöön niin monta taustaa kuin haluat, useat vaihtuvat vaihtovälin mukaan. Ei yhtään = pelin omat taustat.','fr':"Activez autant de fonds que vous voulez, plusieurs alternent selon l'intervalle. Aucun activé = les fonds du jeu.",'he':'הפעל כמה רקעים שתרצה, כמה מתחלפים לפי המרווח. אף אחד = הרקעים של המשחק.','hr':'Uključi koliko god pozadina želiš, više njih se izmjenjuje po intervalu. Nijedna = pozadine same igre.','hu':'Tetszőleges számú hátteret bekapcsolhatsz, több esetén az időköz szerint váltakoznak. Egy sem = a játék saját hátterei.','it':'Attiva quanti sfondi vuoi: più sfondi ruotano secondo l\'intervallo. Nessuno attivo = gli sfondi del gioco.','ja':'背景はいくつでも有効化できます。複数は切替間隔で入れ替わります。なし = ゲーム標準の背景。','ko':'배경을 원하는 만큼 켤 수 있습니다. 여러 개면 전환 간격마다 바뀝니다. 없으면 게임 기본 배경.','lt':'Įjunk kiek nori fonų, keli keičiasi pagal intervalą. Nė vieno = žaidimo fonai.','nl':'Schakel zoveel achtergronden in als je wilt, meerdere wisselen per interval. Geen actief = de achtergronden van het spel.','no':'Aktiver så mange bakgrunner du vil, flere bytter etter intervallet. Ingen = spillets egne bakgrunner.','pl':'Włącz dowolną liczbę teł, kilka zmienia się co interwał. Żadne = tła samej gry.','pt-br':'Ative quantos fundos quiser, vários alternam no intervalo. Nenhum ativo = fundos do próprio jogo.','pt-pt':'Ativa os fundos que quiseres, vários alternam no intervalo. Nenhum ativo = fundos do próprio jogo.','ru':'Включай сколько угодно фонов, несколько сменяются по интервалу. Ни одного = фоны самой игры.','sk':'Zapni ľubovoľný počet pozadí, viaceré sa striedajú podľa intervalu. Žiadne = vlastné pozadia hry.','sv-se':'Aktivera hur många bakgrunder du vill, flera växlar enligt intervallet. Ingen = spelets egna bakgrunder.','th':'เปิดใช้พื้นหลังได้ตามต้องการ หลายภาพจะสลับตามช่วงเวลา ไม่เปิดเลย = พื้นหลังของเกม','tr':'İstediğin kadar arka plan seçebilirsin, birden fazlası değişim aralığında sırayla döner. Hiçbiri seçili değilse oyunun kendi arka planları kullanılır.','uk':'Вмикай скільки завгодно фонів, кілька змінюються за інтервалом. Жодного = фони самої гри.','vi':'Bật bao nhiêu nền tùy ý, nhiều nền sẽ luân phiên theo chu kỳ. Không bật = nền mặc định của game.','zh-cn':'可启用任意数量的背景，多个背景按切换间隔轮换。全部关闭 = 游戏自带背景。','zh-tw':'可啟用任意數量的背景，多個背景依切換間隔輪換。全部關閉 = 遊戲內建背景。'},
         default_3d:    {'en':'Default','bg':'Стандартен','cs':'Výchozí','da':'Standard','de':'Standard','el':'Προεπιλογή','es-es':'Por defecto','et':'Vaikimisi','fi':'Oletus','fr':'Par défaut','he':'ברירת מחדל','hr':'Zadano','hu':'Alap','it':'Predefinito','ja':'デフォルト','ko':'기본','lt':'Numatytasis','nl':'Standaard','no':'Standard','pl':'Domyślne','pt-br':'Padrão','pt-pt':'Padrão','ru':'По умолчанию','sk':'Predvolené','sv-se':'Standard','th':'ค่าเริ่มต้น','tr':'Varsayılan','uk':'Типовий','vi':'Mặc định','zh-cn':'默认','zh-tw':'預設'},
@@ -633,13 +636,13 @@
         al_center:     {'en':'Center','bg':'Център','cs':'Střed','da':'Midt','de':'Mitte','el':'Κέντρο','es-es':'Centro','et':'Kesk','fi':'Keski','fr':'Centre','he':'מרכז','hr':'Sredina','hu':'Közép','it':'Centro','ja':'中央','ko':'가운데','lt':'Centras','nl':'Midden','no':'Midt','pl':'Środek','pt-br':'Centro','pt-pt':'Centro','ru':'Центр','sk':'Stred','sv-se':'Mitten','th':'กลาง','tr':'Orta','uk':'Центр','vi':'Giữa','zh-cn':'中','zh-tw':'中'},
         al_right:      {'en':'Right','bg':'Дясно','cs':'Vpravo','da':'Højre','de':'Rechts','el':'Δεξιά','es-es':'Derecha','et':'Parem','fi':'Oikea','fr':'Droite','he':'ימין','hr':'Desno','hu':'Jobbra','it':'Destra','ja':'右','ko':'오른쪽','lt':'Dešinė','nl':'Rechts','no':'Høyre','pl':'Prawo','pt-br':'Direita','pt-pt':'Direita','ru':'Справа','sk':'Vpravo','sv-se':'Höger','th':'ขวา','tr':'Sağ','uk':'Праворуч','vi':'Phải','zh-cn':'右','zh-tw':'右'},
         logo:          {'en':'Logo','bg':'Лого','el':'Λογότυπο','he':'לוגו','ja':'ロゴ','ko':'로고','ru':'Лого','uk':'Лого','th':'โลโก้','zh-cn':'标志','zh-tw':'標誌'},
-        menu_shade:    {'en':'Darken behind menu','bg':'Затъмняване зад менюто','cs':'Ztmavit za menu','da':'Mørkere bag menuen','de':'Hinter Menü abdunkeln','el':'Σκίαση πίσω από το μενού','es-es':'Oscurecer tras el menú','et':'Tumenda menüü taga','fi':'Tummenna valikon takaa','fr':'Assombrir derrière le menu','he':'הכהה מאחורי התפריט','hr':'Zatamni iza izbornika','hu':'Sötétítés a menü mögött','it':'Scurisci dietro il menu','ja':'メニューの背後を暗くする','ko':'메뉴 뒤 어둡게','lt':'Patamsinti už meniu','nl':'Donker achter menu','no':'Mørkere bak menyen','pl':'Przyciemnij za menu','pt-br':'Escurecer atrás do menu','pt-pt':'Escurecer atrás do menu','ru':'Затемнение за меню','sk':'Stmaviť za menu','sv-se':'Mörkare bakom menyn','th':'ทำให้มืดหลังเมนู','tr':'Menü arkasını karart','uk':'Затемнення за меню','vi':'Làm tối sau menu','zh-cn':'菜单背后变暗','zh-tw':'選單背後變暗'},
-        show_logo:     {'en':'Show logo','bg':'Покажи лого','cs':'Zobrazit logo','da':'Vis logo','de':'Logo anzeigen','el':'Εμφάνιση λογότυπου','es-es':'Mostrar logo','et':'Näita logo','fi':'Näytä logo','fr':'Afficher le logo','he':'הצג לוגו','hr':'Prikaži logo','hu':'Logó mutatása','it':'Mostra logo','ja':'ロゴを表示','ko':'로고 표시','lt':'Rodyti logotipą','nl':'Logo tonen','no':'Vis logo','pl':'Pokaż logo','pt-br':'Mostrar logo','pt-pt':'Mostrar logo','ru':'Показать лого','sk':'Zobraziť logo','sv-se':'Visa logga','th':'แสดงโลโก้','tr':'Logoyu göster','uk':'Показати лого','vi':'Hiện logo','zh-cn':'显示标志','zh-tw':'顯示標誌'},
+        menu_shade:    {'en':'Darken','bg':'Затъмняване','cs':'Ztmavit','da':'Mørkere','de':'Abdunkeln','el':'Σκίαση','es-es':'Oscurecer','et':'Tumenda','fi':'Tummenna','fr':'Assombrir','he':'הכהה','hr':'Zatamni','hu':'Sötétítés','it':'Scurisci','ja':'暗くする','ko':'어둡게','lt':'Patamsinti','nl':'Donkerder','no':'Mørkere','pl':'Przyciemnij','pt-br':'Escurecer','pt-pt':'Escurecer','ru':'Затемнение','sk':'Stmaviť','sv-se':'Mörkare','th':'ทำให้มืด','tr':'Karart','uk':'Затемнення','vi':'Làm tối','zh-cn':'变暗','zh-tw':'變暗'},
+        cap_menu:      {'en':'Menu','bg':'Меню','cs':'Menu','da':'Menu','de':'Menü','el':'Μενού','es-es':'Menú','et':'Menüü','fi':'Valikko','fr':'Menu','he':'תפריט','hr':'Izbornik','hu':'Menü','it':'Menu','ja':'メニュー','ko':'메뉴','lt':'Meniu','nl':'Menu','no':'Meny','pl':'Menu','pt-br':'Menu','pt-pt':'Menu','ru':'Меню','sk':'Menu','sv-se':'Meny','th':'เมนู','tr':'Menü','uk':'Меню','vi':'Menu','zh-cn':'菜单','zh-tw':'選單'},
+        show_logo:     {'en':'Show','bg':'Показване','cs':'Zobrazit','da':'Vis','de':'Anzeigen','el':'Εμφάνιση','es-es':'Mostrar','et':'Näita','fi':'Näytä','fr':'Afficher','he':'הצג','hr':'Prikaži','hu':'Megjelenítés','it':'Mostra','ja':'表示','ko':'표시','lt':'Rodyti','nl':'Tonen','no':'Vis','pl':'Pokaż','pt-br':'Mostrar','pt-pt':'Mostrar','ru':'Показать','sk':'Zobraziť','sv-se':'Visa','th':'แสดง','tr':'Göster','uk':'Показати','vi':'Hiện','zh-cn':'显示','zh-tw':'顯示'},
         idle_anim:     {'en':'Idle animation','bg':'Анимация при бездействие','cs':'Animace při nečinnosti','da':'Animation ved inaktivitet','de':'Leerlaufanimation','el':'Κίνηση σε αδράνεια','es-es':'Animación en reposo','et':'Jõudeoleku animatsioon','fi':'Joutoanimaatio','fr':'Animation d’inactivité','he':'אנימציה בהמתנה','hr':'Animacija u mirovanju','hu':'Tétlenségi animáció','it':'Animazione di inattività','ja':'放置アニメーション','ko':'대기 애니메이션','lt':'Neveiklumo animacija','nl':'Animatie bij inactiviteit','no':'Animasjon ved inaktivitet','pl':'Animacja bezczynności','pt-br':'Animação ociosa','pt-pt':'Animação em repouso','ru':'Анимация простоя','sk':'Animácia pri nečinnosti','sv-se':'Animation vid inaktivitet','th':'แอนิเมชันขณะว่าง','tr':'Bekleme animasyonu','uk':'Анімація простою','vi':'Hoạt ảnh khi chờ','zh-cn':'闲置动画','zh-tw':'閒置動畫'},
         size:          {'en':'Size','bg':'Размер','cs':'Velikost','da':'Størrelse','de':'Größe','el':'Μέγεθος','es-es':'Tamaño','et':'Suurus','fi':'Koko','fr':'Taille','he':'גודל','hr':'Veličina','hu':'Méret','it':'Dimensione','ja':'サイズ','ko':'크기','lt':'Dydis','nl':'Grootte','no':'Størrelse','pl':'Rozmiar','pt-br':'Tamanho','pt-pt':'Tamanho','ru':'Размер','sk':'Veľkosť','sv-se':'Storlek','th':'ขนาด','tr':'Boyut','uk':'Розмір','vi':'Kích cỡ','zh-cn':'大小','zh-tw':'大小'},
         navbar:        {'en':'Navbar','bg':'Навигация','cs':'Navigace','de':'Navileiste','el':'Πλοήγηση','en-pt':"The riggin'",'es-es':'Navegación','et':'Menüüriba','fi':'Navigointi','fr':'Navigation','he':'סרגל ניווט','hr':'Navigacija','hu':'Navigáció','it':'Navigazione','ja':'ナビバー','ko':'내비 바','lt':'Navigacija','nl':'Navigatiebalk','no':'Navigasjon','pl':'Pasek nawigacji','pt-br':'Navegação','pt-pt':'Navegação','ru':'Навбар','sk':'Navigácia','sv-se':'Navigering','th':'แถบนำทาง','tr':'Gezinme çubuğu','uk':'Навбар','vi':'Thanh điều hướng','zh-cn':'导航栏','zh-tw':'導覽列'},
-        target:        {'en':'Target','bg':'Цел','cs':'Cíl','da':'Mål','de':'Ziel','el':'Στόχος','es-es':'Objetivo','et':'Siht','fi':'Kohde','fr':'Cible','he':'יעד','hr':'Cilj','hu':'Cél','it':'Destinazione','ja':'対象','ko':'대상','lt':'Tikslas','nl':'Doel','no':'Mål','pl':'Cel','pt-br':'Alvo','pt-pt':'Alvo','ru':'Цель','sk':'Cieľ','sv-se':'Mål','th':'เป้าหมาย','tr':'Hedef','uk':'Ціль','vi':'Mục tiêu','zh-cn':'目标','zh-tw':'目標'},
-        t_all:         {'en':'All','bg':'Всички','cs':'Vše','da':'Alle','de':'Alle','el':'Όλα','es-es':'Todos','et':'Kõik','fi':'Kaikki','fr':'Tous','he':'הכל','hr':'Sve','hu':'Mind','it':'Tutti','ja':'すべて','ko':'전체','lt':'Visi','nl':'Alle','no':'Alle','pl':'Wszystkie','pt-br':'Todos','pt-pt':'Todos','ru':'Все','sk':'Všetky','sv-se':'Alla','th':'ทั้งหมด','tr':'Tümü','uk':'Усі','vi':'Tất cả','zh-cn':'全部','zh-tw':'全部'},
+        nav_button:    {'en':'Button','bg':'Бутон','cs':'Tlačítko','da':'Knap','de':'Schaltfläche','el':'Κουμπί','es-es':'Botón','et':'Nupp','fi':'Painike','fr':'Bouton','he':'כפתור','hr':'Gumb','hu':'Gomb','it':'Pulsante','ja':'ボタン','ko':'버튼','lt':'Mygtukas','nl':'Knop','no':'Knapp','pl':'Przycisk','pt-br':'Botão','pt-pt':'Botão','ru':'Кнопка','sk':'Tlačidlo','sv-se':'Knapp','th':'ปุ่ม','tr':'Düğme','uk':'Кнопка','vi':'Nút','zh-cn':'按钮','zh-tw':'按鈕'},
         t_problems:    {'en':'Problems','bg':'Проблеми','cs':'Problémy','da':'Problemer','de':'Probleme','el':'Προβλήματα','es-es':'Problemas','et':'Probleemid','fi':'Ongelmat','fr':'Problèmes','he':'בעיות','hr':'Problemi','hu':'Problémák','it':'Problemi','ja':'問題','ko':'문제점','lt':'Problemos','nl':'Problemen','no':'Problemer','pl':'Problemy','pt-br':'Problemas','pt-pt':'Problemas','ru':'Проблемы','sk':'Problémy','sv-se':'Problem','th':'ปัญหา','tr':'Sorunlar','uk':'Проблеми','vi':'Những vấn đề','zh-cn':'问题','zh-tw':'問題'},
         t_games:       {'en':'Games','bg':'Игри','cs':'Hry','da':'Spil','de':'Spiele','el':'Παιχνίδια','en-pt':'Ships','es-es':'Juegos','et':'Mängud','fi':'Pelit','fr':'Jeux','he':'משחקים','hr':'Igre','hu':'Játékok','it':'Giochi','ja':'ゲーム','ko':'게임 목록','lt':'Žaidimai','nl':'Spellen','no':'Spill','pl':'Gry','pt-br':'Jogos','pt-pt':'Jogos','ru':'Игры','sk':'Hry','sv-se':'Spel','th':'เกม','tr':'Oyunlar','uk':'Ігри','vi':'Trò chơi','zh-cn':'游戏','zh-tw':'遊戲'},
         t_gamemode:    {'en':'Gamemode','bg':'Режим','cs':'Herní mód','da':'Spiltilstand','de':'Spielmodus','el':'Λειτουργία','es-es':'Modo de juego','et':'Mängurežiim','fi':'Pelitila','fr':'Mode de jeu','he':'מצב משחק','hr':'Način igre','hu':'Játékmód','it':'Modalità','ja':'ゲームモード','ko':'게임 모드','lt':'Žaidimo režimas','nl':'Spelmodus','no':'Spillmodus','pl':'Tryb gry','pt-br':'Modo de jogo','pt-pt':'Modo de jogo','ru':'Режим игры','sk':'Herný mód','sv-se':'Spelläge','th':'โหมดเกม','tr':'Oyun modu','uk':'Режим гри','vi':'Chế độ chơi','zh-cn':'游戏模式','zh-tw':'遊戲模式'},
@@ -648,12 +651,10 @@
         icons_only:    {'en':'Icons only','bg':'Само икони','cs':'Jen ikony','da':'Kun ikoner','de':'Nur Icons','el':'Μόνο εικονίδια','es-es':'Solo iconos','et':'Ainult ikoonid','fi':'Vain kuvakkeet','fr':'Icônes seules','he':'אייקונים בלבד','hr':'Samo ikone','hu':'Csak ikonok','it':'Solo icone','ja':'アイコンのみ','ko':'아이콘만','lt':'Tik piktogramos','nl':'Alleen iconen','no':'Kun ikoner','pl':'Tylko ikony','pt-br':'Apenas ícones','pt-pt':'Só ícones','ru':'Только иконки','sk':'Len ikony','sv-se':'Endast ikoner','th':'ไอคอนเท่านั้น','tr':'Sadece ikonlar','uk':'Лише іконки','vi':'Chỉ biểu tượng','zh-cn':'仅图标','zh-tw':'僅圖示'},
         loading_screen:{'en':'Loading screen','bg':'Екран за зареждане','cs':'Načítací obrazovka','da':'Indlæsningsskærm','de':'Ladebildschirm','el':'Οθόνη φόρτωσης','en-pt':"Loadin' screen",'es-es':'Pantalla de carga','et':'Laadimisekraan','fi':'Latausruutu','fr':'Écran de chargement','he':'מסך טעינה','hr':'Zaslon učitavanja','hu':'Betöltőképernyő','it':'Schermata di caricamento','ja':'ロード画面','ko':'로딩 화면','lt':'Įkėlimo ekranas','nl':'Laadscherm','no':'Lasteskjerm','pl':'Ekran ładowania','pt-br':'Tela de carregamento','pt-pt':'Ecrã de carregamento','ru':'Экран загрузки','sk':'Načítavacia obrazovka','sv-se':'Laddningsskärm','th':'หน้าจอโหลด','tr':'Yükleme ekranı','uk':'Екран завантаження','vi':'Màn hình tải','zh-cn':'加载画面','zh-tw':'載入畫面'},
         width:         {'en':'Width','bg':'Ширина','cs':'Šířka','da':'Bredde','de':'Breite','el':'Πλάτος','es-es':'Ancho','et':'Laius','fi':'Leveys','fr':'Largeur','he':'רוחב','hr':'Širina','hu':'Szélesség','it':'Larghezza','ja':'幅','ko':'너비','lt':'Plotis','nl':'Breedte','no':'Bredde','pl':'Szerokość','pt-br':'Largura','pt-pt':'Largura','ru':'Ширина','sk':'Šírka','sv-se':'Bredd','th':'ความกว้าง','tr':'Genişlik','uk':'Ширина','vi':'Chiều rộng','zh-cn':'宽度','zh-tw':'寬度'},
-        bar_thickness: {'en':'Bar thickness','bg':'Дебелина на лентата','cs':'Tloušťka lišty','da':'Bjælketykkelse','de':'Balkenstärke','el':'Πάχος μπάρας','es-es':'Grosor de la barra','et':'Riba paksus','fi':'Palkin paksuus','fr':'Épaisseur de la barre','he':'עובי הפס','hr':'Debljina trake','hu':'Sáv vastagsága','it':'Spessore barra','ja':'バーの太さ','ko':'바 두께','lt':'Juostos storis','nl':'Balkdikte','no':'Linjetykkelse','pl':'Grubość paska','pt-br':'Espessura da barra','pt-pt':'Espessura da barra','ru':'Толщина полосы','sk':'Hrúbka lišty','sv-se':'Stapeltjocklek','th':'ความหนาแถบ','tr':'Çubuk kalınlığı','uk':'Товщина смуги','vi':'Độ dày thanh','zh-cn':'进度条粗细','zh-tw':'進度條粗細'},
+        bar_thickness: {'en':'Thickness','bg':'Дебелина','cs':'Tloušťka','da':'Tykkelse','de':'Dicke','el':'Πάχος','es-es':'Grosor','et':'Paksus','fi':'Paksuus','fr':'Épaisseur','he':'עובי','hr':'Debljina','hu':'Vastagság','it':'Spessore','ja':'太さ','ko':'두께','lt':'Storis','nl':'Dikte','no':'Tykkelse','pl':'Grubość','pt-br':'Espessura','pt-pt':'Espessura','ru':'Толщина','sk':'Hrúbka','sv-se':'Tjocklek','th':'ความหนา','tr':'Kalınlık','uk':'Товщина','vi':'Độ dày','zh-cn':'粗细','zh-tw':'粗細'},
         text_size:     {'en':'Text size','bg':'Размер на текста','cs':'Velikost textu','da':'Tekststørrelse','de':'Textgröße','el':'Μέγεθος κειμένου','es-es':'Tamaño del texto','et':'Teksti suurus','fi':'Tekstin koko','fr':'Taille du texte','he':'גודל טקסט','hr':'Veličina teksta','hu':'Szövegméret','it':'Dimensione testo','ja':'テキストサイズ','ko':'텍스트 크기','lt':'Teksto dydis','nl':'Tekstgrootte','no':'Tekststørrelse','pl':'Rozmiar tekstu','pt-br':'Tamanho do texto','pt-pt':'Tamanho do texto','ru':'Размер текста','sk':'Veľkosť textu','sv-se':'Textstorlek','th':'ขนาดข้อความ','tr':'Metin boyutu','uk':'Розмір тексту','vi':'Cỡ văn bản','zh-cn':'文字大小','zh-tw':'文字大小'},
-        position:      {'en':'Position','bg':'Позиция','cs':'Pozice','da':'Placering','de':'Position','el':'Θέση','es-es':'Posición','et':'Asukoht','fi':'Sijainti','fr':'Position','he':'מיקום','hr':'Položaj','hu':'Pozíció','it':'Posizione','ja':'位置','ko':'위치','lt':'Padėtis','nl':'Positie','no':'Plassering','pl':'Pozycja','pt-br':'Posição','pt-pt':'Posição','ru':'Положение','sk':'Pozícia','sv-se':'Placering','th':'ตำแหน่ง','tr':'Konum','uk':'Положення','vi':'Vị trí','zh-cn':'位置','zh-tw':'位置'},
         progress_bar:  {'en':'Progress bar','bg':'Лента за напредък','cs':'Ukazatel průběhu','da':'Statuslinje','de':'Fortschrittsbalken','el':'Γραμμή προόδου','es-es':'Barra de progreso','et':'Edenemisriba','fi':'Edistymispalkki','fr':'Barre de progression','he':'סרגל התקדמות','hr':'Traka napretka','hu':'Folyamatjelző','it':'Barra di avanzamento','ja':'プログレスバー','ko':'진행률 표시줄','lt':'Eigos juosta','nl':'Voortgangsbalk','no':'Fremdriftslinje','pl':'Pasek postępu','pt-br':'Barra de progresso','pt-pt':'Barra de progresso','ru':'Полоса загрузки','sk':'Indikátor priebehu','sv-se':'Förloppsindikator','th':'แถบความคืบหน้า','tr':'İlerleme çubuğu','uk':'Смуга завантаження','vi':'Thanh tiến trình','zh-cn':'进度条','zh-tw':'進度列'},
         server_info:   {'en':'Server info','bg':'Информация за сървъра','cs':'Informace o serveru','da':'Serverinfo','de':'Serverinfo','el':'Πληροφορίες διακομιστή','es-es':'Info del servidor','et':'Serveri teave','fi':'Palvelimen tiedot','fr':'Infos du serveur','he':'פרטי שרת','hr':'Podaci o poslužitelju','hu':'Szerverinfó','it':'Info server','ja':'サーバー情報','ko':'서버 정보','lt':'Serverio informacija','nl':'Serverinfo','no':'Serverinfo','pl':'Informacje o serwerze','pt-br':'Info do servidor','pt-pt':'Info do servidor','ru':'Инфо о сервере','sk':'Informácie o serveri','sv-se':'Serverinfo','th':'ข้อมูลเซิร์ฟเวอร์','tr':'Sunucu bilgisi','uk':'Інфо про сервер','vi':'Thông tin máy chủ','zh-cn':'服务器信息','zh-tw':'伺服器資訊'},
-        vertical_pos:  {'en':'Vertical position','bg':'Вертикална позиция','cs':'Svislá pozice','da':'Lodret placering','de':'Vertikale Position','el':'Κάθετη θέση','es-es':'Posición vertical','et':'Vertikaalne asukoht','fi':'Pystysijainti','fr':'Position verticale','he':'מיקום אנכי','hr':'Okomiti položaj','hu':'Függőleges pozíció','it':'Posizione verticale','ja':'縦位置','ko':'세로 위치','lt':'Vertikali padėtis','nl':'Verticale positie','no':'Vertikal plassering','pl':'Pozycja pionowa','pt-br':'Posição vertical','pt-pt':'Posição vertical','ru':'Вертикальное положение','sk':'Zvislá pozícia','sv-se':'Vertikal placering','th':'ตำแหน่งแนวตั้ง','tr':'Dikey konum','uk':'Вертикальне положення','vi':'Vị trí dọc','zh-cn':'垂直位置','zh-tw':'垂直位置'},
         upd_available: {'en':'Update available','bg':'Налична е актуализация','cs':'Je k dispozici aktualizace','da':'Opdatering tilgængelig','de':'Update verfügbar','el':'Διαθέσιμη ενημέρωση','es-es':'Actualización disponible','et':'Uuendus saadaval','fi':'Päivitys saatavilla','fr':'Mise à jour disponible','he':'עדכון זמין','hr':'Dostupno ažuriranje','hu':'Frissítés érhető el','it':'Aggiornamento disponibile','ja':'アップデートがあります','ko':'업데이트 가능','lt':'Yra naujinys','nl':'Update beschikbaar','no':'Oppdatering tilgjengelig','pl':'Dostępna aktualizacja','pt-br':'Atualização disponível','pt-pt':'Atualização disponível','ru':'Доступно обновление','sk':'Je k dispozícii aktualizácia','sv-se':'Uppdatering tillgänglig','th':'มีอัปเดตใหม่','tr':'Güncelleme mevcut','uk':'Доступне оновлення','vi':'Có bản cập nhật','zh-cn':'有可用更新','zh-tw':'有可用的更新'},
         upd_installed: {'en':'Installed','bg':'Инсталирана','cs':'Nainstalováno','da':'Installeret','de':'Installiert','el':'Εγκατεστημένη','es-es':'Instalada','et':'Paigaldatud','fi':'Asennettu','fr':'Installée','he':'מותקנת','hr':'Instalirano','hu':'Telepítve','it':'Installata','ja':'インストール済み','ko':'설치된 버전','lt':'Įdiegta','nl':'Geïnstalleerd','no':'Installert','pl':'Zainstalowana','pt-br':'Instalada','pt-pt':'Instalada','ru':'Установлена','sk':'Nainštalované','sv-se':'Installerad','th':'ที่ติดตั้งอยู่','tr':'Yüklü','uk':'Встановлена','vi':'Đã cài đặt','zh-cn':'已安装','zh-tw':'已安裝'},
         upd_download:  {'en':'Download','bg':'Изтегли','cs':'Stáhnout','da':'Download','de':'Herunterladen','el':'Λήψη','es-es':'Descargar','et':'Laadi alla','fi':'Lataa','fr':'Télécharger','he':'הורדה','hr':'Preuzmi','hu':'Letöltés','it':'Scarica','ja':'ダウンロード','ko':'다운로드','lt':'Atsisiųsti','nl':'Downloaden','no':'Last ned','pl':'Pobierz','pt-br':'Baixar','pt-pt':'Transferir','ru':'Скачать','sk':'Stiahnuť','sv-se':'Ladda ner','th':'ดาวน์โหลด','tr':'İndir','uk':'Завантажити','vi':'Tải xuống','zh-cn':'下载','zh-tw':'下載'},
@@ -772,37 +773,35 @@
         var p = document.createElement('div'); p.id='vuo_music_panel';
         p.style.right = '5px';
         p.innerHTML =
-          '<div class="vuo-mp-head"><span class="vuo-mp-title">'+vuoIcon('music')+'<span id="vuo_mp_title_txt">Music</span></span><span id="vuo_mp_count" class="vuo-mp-count"></span><span id="vuo_mp_close" class="vuo-mp-close">&#10005;</span></div>'+
+          '<div class="vuo-mp-head"><span class="vuo-mp-title">'+vuoIcon('music')+'<span id="vuo_mp_title_txt">Music</span></span><span id="vuo_mp_close" class="vuo-mp-close">&#10005;</span></div>'+
           '<div class="vuo-mp-body">'+
             '<div class="vuo-mp-left">'+
               '<div class="vuo-mp-toprow">'+
-                '<div class="vuo-mp-now"><div id="vuo_mp_art" class="vuo-mp-art" title="Expand player">'+vuoMpIco('music')+'</div>'+
-                  '<div class="vuo-mp-nowtxt"><div class="vuo-mp-nowlbl" data-l="now_playing">Now Playing</div><div id="vuo_mp_nowname" class="vuo-mp-nowname">&mdash;</div><div id="vuo_mp_nowartist" class="vuo-mp-nowartist"></div><div class="vuo-mp-eq"><i></i><i></i><i></i><i></i><i></i></div></div>'+
-                  '<div class="vuo-mp-nowact"><div id="vuo_mp_expand" class="vuo-mp-expand" title="Expand player">'+vuoMpIco('expand')+'</div></div></div>'+
+                '<div id="vuo_mp_art" class="vuo-mp-art">'+vuoMpIco('music')+'</div>'+
+                '<div class="vuo-mp-nowtxt"><div id="vuo_mp_nowname" class="vuo-mp-nowname">&mdash;</div><div id="vuo_mp_nowartist" class="vuo-mp-nowartist"></div></div>'+
                 '<div class="vuo-mp-ctrls">'+
-                  '<div id="vuo_mp_prev" class="vuo-mp-btn vuo-mp-skip vuo-skip-prev" title="Previous">'+vuoMpIco('prev')+'</div>'+
-                  '<div id="vuo_mp_play" class="vuo-mp-btn vuo-mp-play" title="Play / Pause">'+vuoMpIco('play')+vuoMpIco('pause')+'</div>'+
-                  '<div id="vuo_mp_next" class="vuo-mp-btn vuo-mp-skip vuo-skip-next" title="Next">'+vuoMpIco('next')+'</div>'+
+                  '<div id="vuo_mp_shuffle" class="vuo-mp-tg" data-tip="shuffle">'+vuoMpIco('shuffle')+'</div>'+
+                  '<div id="vuo_mp_prev" class="vuo-mp-btn vuo-mp-skip vuo-skip-prev">'+vuoMpIco('prev')+'</div>'+
+                  '<div id="vuo_mp_play" class="vuo-mp-btn vuo-mp-play">'+vuoMpIco('play')+vuoMpIco('pause')+'</div>'+
+                  '<div id="vuo_mp_next" class="vuo-mp-btn vuo-mp-skip vuo-skip-next">'+vuoMpIco('next')+'</div>'+
+                  '<div id="vuo_mp_repeat" class="vuo-mp-tg" data-tip="repeat">'+vuoMpIco('repeat')+'</div>'+
                 '</div>'+
               '</div>'+
               '<div class="vuo-mp-seekrow"><span id="vuo_mp_cur">0:00</span><div id="vuo_mp_seek" class="vuo-mp-seek"><div id="vuo_mp_seekfill" class="vuo-mp-seekfill"></div></div><span id="vuo_mp_dur">0:00</span></div>'+
-              '<div class="vuo-mp-botrow">'+
-                '<div class="vuo-mp-volrow"><span class="vuo-mp-volicon vuo-volicon" title="Mute">'+vuoMpIco('vol')+'</span><div class="vuo-mp-vol" title="Volume"><div id="vuo_mp_volfill" class="vuo-mp-volfill"></div></div></div>'+
-                '<div class="vuo-mp-opts">'+
-                  '<div id="vuo_mp_autoplay" class="vuo-mp-opt" title="Auto-play when the menu opens"><span data-l="autoplay">Autoplay</span><span class="vuo-mp-sw"></span></div>'+
-                  '<div id="vuo_mp_shuffle" class="vuo-mp-opt" title="Shuffle order"><span data-l="shuffle">Shuffle</span><span class="vuo-mp-sw"></span></div>'+
-                  '<div id="vuo_mp_repeat" class="vuo-mp-opt" title="Repeat: off / all / one"><span data-l="repeat">Repeat</span><span id="vuo_mp_repmode" class="vuo-mp-repmode">Off</span></div>'+
-                  '<div id="vuo_mp_crossfade" class="vuo-mp-opt" title="Crossfade between tracks"><span data-l="crossfade">Crossfade</span><span class="vuo-mp-sw"></span></div>'+
-                '</div>'+
+              '<div class="vuo-mp-strip">'+
+                '<div id="vuo_mp_crossfade" class="vuo-mp-tg" data-tip="crossfade">'+vuoMpIco('crossfade')+'</div>'+
+                '<div id="vuo_mp_expand" class="vuo-mp-tg vuo-mp-expand">'+vuoMpIco('expand')+'</div>'+
+                '<div class="vuo-mp-volrow"><span class="vuo-mp-volicon vuo-volicon">'+vuoMpIco('vol')+'</span><div class="vuo-mp-vol"><div id="vuo_mp_volfill" class="vuo-mp-volfill"></div></div></div>'+
               '</div>'+
+              '<span id="vuo_mp_tip" class="vuo-mp-tip"></span>'+
             '</div>'+
             '<div class="vuo-mp-right">'+
-              '<input id="vuo_mp_search" class="vuo-mp-search" type="text" placeholder="Search tracks&hellip;">'+
-              '<div id="vuo_mp_listhead" class="vuo-mp-listhead"><span class="vuo-mp-listchev">&#9656;</span><span class="vuo-mp-listlbl" data-l="tracks">Tracks</span><span id="vuo_mp_listcount" class="vuo-mp-listcount"></span></div>'+
+              '<div class="vuo-mp-listhead"><span class="vuo-mp-listlbl" data-l="tracks">Tracks</span><span id="vuo_mp_listcount" class="vuo-mp-listcount"></span></div>'+
+              '<label class="vuo-mp-searchrow">'+vuoMpIco('search')+'<input id="vuo_mp_search" class="vuo-mp-search" type="text" placeholder="Search tracks&hellip;"></label>'+
               '<div id="vuo_mp_list" class="vuo-mp-list"></div>'+
+              '<div class="vuo-mp-foot"><span id="vuo_mp_folder" class="vuo-mp-folder" title="Click to copy the path from your Steam folder"><span data-l="add_music">Add more music to</span><br><b>garrysmod/sound/vuo_music/</b></span><span class="vuo-mp-fmt">.mp3 / .ogg / .wav / .flac</span><span id="vuo_mp_msg" class="vuo-mp-msg"></span></div>'+
             '</div>'+
-          '</div>'+
-          '<div class="vuo-mp-foot"><span id="vuo_mp_folder" class="vuo-mp-folder" title="Click to copy the path from your Steam folder"><span data-l="add_music">Add more music to</span><br><b>garrysmod/sound/vuo_music/</b></span><span class="vuo-mp-fmt">.mp3 / .ogg / .wav / .flac</span><span id="vuo_mp_msg" class="vuo-mp-msg"></span></div>';
+          '</div>';
         document.body.appendChild(p); vuoMusic.panel = p;
         vuoEl('vuo_mp_title_txt').textContent = vuoNavLabel('music');
         vuoNpBuild();
@@ -810,7 +809,7 @@
 
         vuoWrapSounds();
         vuoPanelSounds(p,
-            '.vuo-mp-btn,.vuo-mp-item,.vuo-mp-opt,.vuo-mp-listhead,.vuo-mp-art,.vuo-mp-expand,.vuo-mp-close,.vuo-mp-search,.vuo-volicon',
+            '.vuo-mp-btn,.vuo-mp-tg,.vuo-mp-item,.vuo-mp-en,.vuo-mp-art,.vuo-mp-close,.vuo-mp-search,.vuo-mp-listhead,.vuo-volicon',
             '.vuo-mp-btn,.vuo-mp-item,.vuo-mp-art,.vuo-mp-expand');
         vuoEl('vuo_mp_close').addEventListener('click', function(){ vuoUiPlay('back'); vuoMusicToggle(); });
         vuoEl('vuo_mp_play').addEventListener('click', vuoMusicPlayPause);
@@ -818,10 +817,14 @@
         vuoEl('vuo_mp_next').addEventListener('click', function(){ vuoMusicNext(false); });
         vuoEl('vuo_mp_shuffle').addEventListener('click', vuoMusicToggleShuffle);
         vuoEl('vuo_mp_repeat').addEventListener('click', vuoMusicCycleRepeat);
-        vuoEl('vuo_mp_autoplay').addEventListener('click', vuoMusicToggleAutoplay);
         vuoEl('vuo_mp_search').addEventListener('input', function(){ vuoMusic.filter=(this.value||'').toLowerCase(); vuoMusicRenderList(); });
-        var vuoMpLh=vuoEl('vuo_mp_listhead'); if(vuoMpLh) vuoMpLh.addEventListener('click', function(){ var r=vuoMusic.panel&&vuoMusic.panel.querySelector('.vuo-mp-right'); if(r){ r.classList.toggle('vuo-list-collapsed'); vuoUiPlay(r.classList.contains('vuo-list-collapsed') ? 'back' : 'accept'); } });
         vuoEl('vuo_mp_crossfade').addEventListener('click', vuoMusicToggleCrossfade);
+        p.querySelector('.vuo-mp-listhead').addEventListener('click', function(){ vuoCfg.mpListShut=!vuoCfg.mpListShut; vuoMusicSyncState(); vuoMusicWide(); vuoPositionPanel(vuoMusic.panel, vuoMusic.btn); vuoSaveCfg(); vuoUiPlay(vuoCfg.mpListShut ? 'back' : 'accept'); });
+        var vuoMpTgs=p.querySelectorAll('.vuo-mp-tg[data-tip]');
+        for(var ti=0;ti<vuoMpTgs.length;ti++){
+            vuoMpTgs[ti].addEventListener('mouseenter', function(){ var tp=vuoEl('vuo_mp_tip'), lf=p.querySelector('.vuo-mp-left'); if(!tp || !lf) return; tp._el=this; tp.textContent=vuoMpTipText(this); var r=vuoRect(this), pr=vuoRect(lf), hw=tp.offsetWidth/2+4; tp.style.left=Math.round(Math.max(hw, Math.min(lf.clientWidth-hw, r.left-pr.left+r.width/2)))+'px'; tp.style.top=Math.round(r.top-pr.top-6)+'px'; tp.classList.add('vuo-on'); });
+            vuoMpTgs[ti].addEventListener('mouseleave', function(){ var tp=vuoEl('vuo_mp_tip'); if(tp && tp._el===this){ tp._el=null; tp.classList.remove('vuo-on'); } });
+        }
         vuoDragBind(vuoEl('vuo_mp_seek'), function(f){ var au=vuoMusic.audio; if(au && au.duration) au.currentTime=f*au.duration; vuoEl('vuo_mp_seekfill').style.width=(f*100)+'%'; var nf=vuoEl('vuo_np_seekfill'); if(nf) nf.style.width=(f*100)+'%'; });
         vuoDragBind(p.querySelector('.vuo-mp-vol'), vuoSetVol, vuoSaveCfg);
         p.querySelector('.vuo-mp-volicon').addEventListener('click', vuoMuteToggle);
@@ -942,11 +945,12 @@
         vuoPushProblemsRect._last=key;
         try{ lua.Run("VUO_ProblemsBtn={"+l+","+t+","+ri+","+b+"}"); }catch(e){}
     }
+    function vuoMusicWide(){ if(vuoMusic.panel) vuoMusic.panel.classList.toggle('vuo-mp-wide', vuoVW() >= 900 && !vuoCfg.mpListShut); }
     function vuoMusicToggle(){
         if(!vuoMusic.panel) return;
         vuoMusic.open=!vuoMusic.open;
         if(vuoMusic.open) vuoCloseTopPanels('music');
-        if(vuoMusic.open) vuoPositionPanel(vuoMusic.panel, vuoMusic.btn);
+        if(vuoMusic.open){ vuoMusicWide(); vuoPositionPanel(vuoMusic.panel, vuoMusic.btn); }
         vuoMusic.panel.classList.toggle('vuo-open', vuoMusic.open);
         if (vuoMusic.btn){ vuoMusic.btn.classList.toggle('nf-active', vuoMusic.open); vuoMusic.btn.style.opacity = vuoMusic.open ? '1' : '0.45'; }
         if (vuoMusic.open) { vuoScanDurations(); vuoScanMeta(); }
@@ -1278,7 +1282,6 @@
         else if(artEl){ artEl.parentNode.removeChild(artEl); }
     }
     function vuoMusicRenderList(){
-        var cnt=vuoEl('vuo_mp_count'); if(cnt) cnt.textContent = vuoMusic.tracks.length ? (vuoMusic.tracks.length+' '+(vuoMusic.tracks.length===1?vuoT('track_one'):vuoT('track_many'))) : '';
         var lc=vuoEl('vuo_mp_listcount'); if(lc) lc.textContent = vuoMusic.tracks.length || '';
         var list=vuoEl('vuo_mp_list'); if(!list) return;
         if(!vuoMusic.tracks.length){ list.innerHTML='<div class="vuo-mp-empty">'+vuoT('no_tracks')+'<br>'+vuoT('drop_audio').replace('{fmt}','<b>.mp3 / .ogg / .wav / .flac</b>')+'<br><b>garrysmod/sound/vuo_music/</b></div>'; return; }
@@ -1292,7 +1295,7 @@
                  '<span class="vuo-mp-num"><span class="vuo-mp-numtxt">'+(i+1)+'</span><span class="vuo-mp-roweq"><i></i><i></i><i></i></span></span>'+
                  '<span class="vuo-mp-meta"><span class="vuo-mp-name">'+vuoEsc(rTitle)+'</span>'+(rArtist?('<span class="vuo-mp-artist">'+vuoEsc(rArtist)+'</span>'):'')+'</span>'+
                  '<span class="vuo-mp-dur" data-i="'+i+'">'+((dur>0)?vuoFmt(dur):'')+'</span>'+
-                 '<span class="vuo-mp-en'+(off?'':' on')+'" data-i="'+i+'" title="'+(off?'Disabled, won\'t auto-play':'Enabled in rotation')+'"></span>'+
+                 '<span class="vuo-mp-en'+(off?'':' on')+'" data-i="'+i+'"></span>'+
                '</div>';
         }
         if(!any) h='<div class="vuo-mp-empty">'+vuoT('no_match')+'</div>';
@@ -1625,12 +1628,17 @@
         vuoMusic.xfActive=false; vuoMusic.xfArmed=false;
     }
 
+    function vuoMpTipText(el){
+        var k=el.getAttribute('data-tip');
+        if(k==='repeat') return vuoT('repeat')+' · '+(vuoMusic.repeat==='one'?vuoT('rep_one'):(vuoMusic.repeat==='all'?vuoT('rep_all'):vuoT('rep_off')));
+        return vuoT(k);
+    }
     function vuoMusicSyncState(){
         var sh=vuoEl('vuo_mp_shuffle'); if(sh) sh.classList.toggle('on', !!vuoMusic.shuffle);
-        var ap=vuoEl('vuo_mp_autoplay'); if(ap) ap.classList.toggle('on', !!vuoCfg.autoplay);
-        var rp=vuoEl('vuo_mp_repeat'); if(rp) rp.classList.toggle('on', vuoMusic.repeat!=='off');
-        var rm=vuoEl('vuo_mp_repmode'); if(rm) rm.textContent = vuoMusic.repeat==='one'?vuoT('rep_one'):(vuoMusic.repeat==='all'?vuoT('rep_all'):vuoT('rep_off'));
+        var rp=vuoEl('vuo_mp_repeat'); if(rp){ rp.classList.toggle('on', vuoMusic.repeat!=='off'); rp.classList.toggle('vuo-rep-one', vuoMusic.repeat==='one'); }
         var cf=vuoEl('vuo_mp_crossfade'); if(cf) cf.classList.toggle('on', vuoCfg.crossfade>0);
+        var rt=vuoMusic.panel && vuoMusic.panel.querySelector('.vuo-mp-right'); if(rt) rt.classList.toggle('vuo-list-shut', !!vuoCfg.mpListShut);
+        var tp=vuoEl('vuo_mp_tip'); if(tp && tp._el) tp.textContent=vuoMpTipText(tp._el);
         vuoNpRefresh();
     }
     function vuoMusicToggleShuffle(){
@@ -1707,21 +1715,28 @@
 
     window.vuoSetMusic = function(tracks){ vuoMusic.tracks = tracks||[]; if(!vuoMusic.built) vuoMusicBuild(); vuoMusicRenderList(); };
 
-    var vuoCfg = { uiScale:0, dim:0.48, accentBlue:'35,135,237', accentGreen:'60,200,140', music:true, autoplay:false, bg:'', bgOn:[], bgSwap:30, bgFade:true, bgBlurOn:false, bgBlur:0, bganim:'none', liveBg:false, liveBgMap:'random', shuffle:false, repeat:'off', disabled:[], crossfade:0, stopOnJoin:false, npToast:true, customSounds:true, hoverStyle:'vuo', hoverBar:true, font:'', menuFontSize:24, menuSpacing:0.04, vol:0.7,
-                    menuLayout:'centered', menuAlign:'center', menuShade:true, loBtnX:0, loBtnY:0, loLogoX:0, loLogoY:0, loLogoScale:1, loLogoHide:false, logoIdle:true, textIdle:true, navIdle:true, navIconsOnly:false, loNavX:0, loNavY:0,
+    var vuoCfg = { uiScale:0, dim:0.48, panelOp:0.68, stFold:null, mpListShut:false, accentBlue:'17,148,240', accentGreen:'60,200,140', oneColor:false, accentGreenPrev:'', music:true, autoplay:false, bg:'', bgOn:[], bgSwap:30, bgFade:true, bgBlurOn:false, bgBlur:0, bganim:'none', liveBg:false, liveBgMap:'random', shuffle:false, repeat:'off', disabled:[], crossfade:0, stopOnJoin:false, npToast:true, customSounds:true, hoverStyle:'vuo', hoverBar:true, font:'', menuFontSize:24, menuSpacing:0.04, vol:0.7,
+                    menuLayout:'centered', menuAlign:'center', menuShade:true, menuShadeStr:0.5, loBtnX:0, loBtnY:0, loLogoX:0, loLogoY:0, loLogoScale:1, loLogoHide:false, loLogoAlign:null, logoIdle:true, textIdle:true, navIdle:true, navIconsOnly:false,
                     navPbX:0, navPbY:0, navGmX:0, navGmY:0, navGtX:0, navGtY:0, navLgX:0, navLgY:0,
                     navNwX:0, navNwY:0, navStX:0, navStY:0, navMuX:0, navMuY:0,
                     ldWidth:280, ldBar:7, ldText:13, ldPos:'right', ldY:0, ldInfoScale:1, ldInfoPos:'left', ldInfoY:100, updSeen:'', updOk:'' };
-    var vuoSt  = { built:false, open:false, panel:null, btn:null, bgs:[], defbgs:[], defOpen:false, cusOpen:false, navTarget:'all' };
+    var vuoSt  = { built:false, open:false, panel:null, btn:null, bgs:[], defbgs:[], defOpen:false, cusOpen:false, navTarget:'problems' };
     var VUO_VERSION = '1.5.1';
-    var VUO_BUILD = 20261119;
+    var VUO_BUILD = 20261124;
     var VUO_RELEASES = 'https://github.com/qudeowl/vanilla-ui-overhaul/releases/latest';
     var VUO_BUILD_URL = 'https://raw.githubusercontent.com/qudeowl/vanilla-ui-overhaul/main/build.txt';
     var vuoUpd = { latest:'', build:0, lua:null, state:'', cfg:false, ingame:false, el:null, okHide:false, okTimer:0, failTimer:0 };
     vuoApplyScale();
     window.addEventListener('resize', vuoApplyScale);
 
-    function vuoSaveCfg(){ try { if (typeof lua!=='undefined' && lua.Run) lua.Run("if cookie then cookie.Set('vuo_settings', %s) end", JSON.stringify(vuoCfg)); } catch(e){} }
+    function vuoSaveCfg(){ try { if (typeof lua!=='undefined' && lua.Run) lua.Run("if cookie then cookie.Set('vuo_settings', %s) end", JSON.stringify(vuoCfg)); } catch(e){} vuoSyncPush(); }
+    var vuoSyncLast=null;
+    function vuoSyncPush(){
+        var cl=function(v){ return String(v==null?'':v).replace(/[^\w,.\-]/g,''); };
+        var s='ab='+cl(vuoCfg.accentBlue)+' ag='+cl(vuoCfg.accentGreen)+' lay='+cl(vuoCfg.menuLayout||'centered')+' al='+cl(vuoCfg.menuAlign||vuoDefaultAlign())+' bar='+(vuoCfg.hoverBar?1:0)+' hov='+cl(vuoCfg.hoverStyle||'vuo')+' snd='+(vuoCfg.customSounds?1:0);
+        if(s===vuoSyncLast) return;
+        try { if (typeof lua!=='undefined' && lua.Run){ lua.Run("if GetConVar('vuo_sync') then RunConsoleCommand('vuo_sync', %s) end", s); vuoSyncLast=s; } } catch(e){}
+    }
 
     function vuoOpenURL(u){ if (typeof lua!=='undefined' && lua.Run){ try { lua.Run("if gui and gui.OpenURL then gui.OpenURL(%s) end", u); } catch(e){} } }
 
@@ -1754,16 +1769,21 @@
         vuoUpd.failTimer=setTimeout(function(){ if(vuoUpd.state==='checking') vuoUpd.state='fail'; }, 10000);
         var fallback=function(){ if(typeof lua!=='undefined' && lua.Run){ try { lua.Run("if VUO_FetchLatest then VUO_FetchLatest() end"); } catch(e){} } };
         if(typeof fetch!=='function') return fallback();
+        var fromBuild=function(){
+            return fetch(VUO_BUILD_URL, { cache:'no-store' })
+                .then(function(r){ if(!r.ok) throw r.status; return r.text(); })
+                .then(function(t){ var b=String(t||'').match(/^\s*(\d+(?:\.\d+)+)\s+\d{8}/); if(!b) throw 0; vuoSetBuild(t); vuoSetLatest(b[1]); });
+        };
         fetch('https://api.github.com/repos/qudeowl/vanilla-ui-overhaul/releases/latest', { cache:'no-store' })
             .then(function(r){ if(!r.ok) throw r.status; return r.json(); })
             .then(function(j){
-                var m=String((j && j.tag_name) || '').match(/\d+(?:\.\d+)+/); if(!m) return fallback();
+                var m=String((j && j.tag_name) || '').match(/\d+(?:\.\d+)+/); if(!m) throw 0;
                 return fetch(VUO_BUILD_URL, { cache:'no-store' })
                     .then(function(r){ return r.ok ? r.text() : ''; })
                     .catch(function(){ return ''; })
                     .then(function(t){ vuoSetBuild(t); vuoSetLatest(m[0]); });
             })
-            .catch(fallback);
+            .catch(function(){ return fromBuild().catch(fallback); });
     }
     setTimeout(vuoUpdCheck, 2000);
     function vuoUpdBuild(){
@@ -1831,6 +1851,8 @@
     document.addEventListener('mouseup',   function(){ if(vuoDrag){ vuoDrag=null; var d=vuoDragDone; vuoDragDone=null; if(vuoDragEl){ vuoDragEl.classList.remove('vuo-sliding'); vuoDragEl=null; } if(d) d(); } });
 
     function vuoApplyDim(){ var o=document.getElementById('gm_overlay'); if(o) o.style.setProperty('background','rgba(0,0,0,'+vuoCfg.dim+')','important'); }
+    function vuoPanelOp(){ var a=+vuoCfg.panelOp; return isFinite(a) && a>0 ? Math.max(0.3, Math.min(0.95, a)) : 0.68; }
+    function vuoApplyPanelOp(){ var a=vuoPanelOp(), r=document.documentElement.style; r.setProperty('--vuo-pop-a', String(a)); r.setProperty('--vuo-note-a', String(Math.round(a*0.7*1000)/1000)); }
     function vuoHslToRgb(h){
         var s=0.72, l=0.55; h=(((h%360)+360)%360)/360;
         function hp(p,q,t){ if(t<0)t+=1; if(t>1)t-=1; if(t<1/6)return p+(q-p)*6*t; if(t<1/2)return q; if(t<2/3)return p+(q-p)*(2/3-t)*6; return p; }
@@ -1846,7 +1868,7 @@
 
     function vuoApplyAccent(){
         var d=document.documentElement;
-        d.style.setProperty('--vuo-blue-rgb',  vuoCfg.accentBlue  || '35,135,237');
+        d.style.setProperty('--vuo-blue-rgb',  vuoCfg.accentBlue  || '17,148,240');
         d.style.setProperty('--vuo-green-rgb', vuoCfg.accentGreen || '60,200,140');
         var ex=document.getElementById('vuo_accent_css'); if(ex&&ex.parentNode) ex.parentNode.removeChild(ex);
     }
@@ -1951,23 +1973,24 @@
             'div[ng-controller="ControllerMain"] .options ul li:first-child img{transform:translate(calc('+(lx-bx)+'px + var(--vuo-idle-x, 0px)),calc('+(ly-by)+'px + var(--vuo-idle-y, 0px))) scale('+ls+');transform-origin:left center;}'+
             '#vuo_g10logo{transform:translate(calc('+lx+'px + var(--vuo-idle-x, 0px)),calc('+ly+'px + var(--vuo-idle-y, 0px))) scale('+ls+');}';
         if(vuoCfg.loLogoHide) css += 'div[ng-controller="ControllerMain"] .options ul li:first-child{display:none !important;}';
-        var navAllX=vuoOff('loNavX'), navAllY=vuoOff('loNavY');
+        document.body.classList.toggle('vuo-logo-off', !!vuoCfg.loLogoHide);
         var navList=[
-            ['#NavBar .button[ng-click="ToggleProblems()"]','navPbX','navPbY',1],
-            ['#NavBar .button[ng-click="ToggleGames()"]','navGmX','navGmY',1],
-            ['#NavBar .button[ng-click="ToggleGamemodes()"]','navGtX','navGtY',1],
-            ['#NavBar .button[ng-click="ToggleLanguage()"]','navLgX','navLgY',0],
-            ['#nf_news_btn','navNwX','navNwY',0],
-            ['#vuo_settings_btn','navStX','navStY',0],
-            ['#vuo_music_btn','navMuX','navMuY',0]
+            ['#NavBar .button[ng-click="ToggleProblems()"]','navPbX','navPbY'],
+            ['#NavBar .button[ng-click="ToggleGames()"]','navGmX','navGmY'],
+            ['#NavBar .button[ng-click="ToggleGamemodes()"]','navGtX','navGtY'],
+            ['#NavBar .button[ng-click="ToggleLanguage()"]','navLgX','navLgY'],
+            ['#nf_news_btn','navNwX','navNwY'],
+            ['#vuo_settings_btn','navStX','navStY'],
+            ['#vuo_music_btn','navMuX','navMuY']
         ];
         for(var ni=0;ni<navList.length;ni++){
-            var ix=(navList[ni][3]?navAllX:0)+vuoOff(navList[ni][1]), iy=(navList[ni][3]?navAllY:0)+vuoOff(navList[ni][2]);
+            var ix=vuoOff(navList[ni][1]), iy=vuoOff(navList[ni][2]);
             if(ix||iy) css += navList[ni][0]+'{--vuo-nx:'+ix+'px;--vuo-ny:'+iy+'px;}';
         }
         st.textContent = css;
         var van=(vuoCfg.menuLayout==='vanilla');
         document.body.classList.toggle('vuo-menu-shade', !!vuoCfg.menuShade);
+        vuoApplyShade();
         document.body.classList.toggle('vuo-layout-centered', !vuoCfg.menuLayout || vuoCfg.menuLayout==='centered');
         document.body.classList.toggle('vuo-layout-vanilla', van);
         document.body.classList.toggle('vuo-layout-vanillaright', vuoCfg.menuLayout==='vanillaright');
@@ -1979,6 +2002,10 @@
         var mal=vuoCfg.menuAlign||'center';
         document.body.classList.remove('vuo-malign-left','vuo-malign-center','vuo-malign-right');
         document.body.classList.add('vuo-malign-'+mal);
+        var lal=vuoCfg.loLogoAlign||vuoDefaultAlign();
+        document.body.classList.remove('vuo-lalign-left','vuo-lalign-center','vuo-lalign-right');
+        document.body.classList.add('vuo-lalign-'+lal);
+        vuoCinLogoFix(); vuoLogoEdgeApply();
         if(nfNewsBtn){ nfNewsBtn._vuoVanilla=van; nfNewsBtn._vuoVanillaRight=(vuoCfg.menuLayout==='vanillaright'); if(vuoCfg.menuLayout!=='cinematic'){ nfNewsBtn.style.left=van?'auto':'5px'; nfNewsBtn.style.right=van?'5px':'auto'; } }
     }
     function vuoDefaultAlign(lo){
@@ -1988,34 +2015,42 @@
         if(lo==='gmod10' || lo==='modern') return 'left';
         return 'center';
     }
-    function vuoApplyHover(){
+    var VUO_SHADE_PROFILE=[[0,0.94],[0.0625,0.94],[0.125,0.92],[0.25,0.82],[0.375,0.66],[0.5,0.47],[0.625,0.28],[0.75,0.12],[0.875,0.02],[1,0]];
+    function vuoShadeStr(){ var s=+vuoCfg.menuShadeStr; return isFinite(s) && s>=0 ? s : 0.5; }
+    function vuoApplyShade(){
+        var s=Math.min(1.5, vuoShadeStr()), lo=vuoCfg.menuLayout||'centered', pos, head;
+        if(lo==='vanilla' || lo==='gmod10' || lo==='vanillaright'){ head='linear-gradient('+(lo==='vanillaright'?'270deg':'90deg'); pos=function(t){ return Math.round(t*1024)+'px'; }; }
+        else if(lo==='cinematic' || lo==='modern'){ var ext=(lo==='cinematic'?32:55); head='linear-gradient(0deg'; pos=function(t){ return 'calc(var(--vuo-vh, 1vh) * '+(Math.round(t*ext*100)/100)+')'; }; }
+        else { head='radial-gradient(ellipse calc(var(--vuo-vw, 1vw) * 30) calc(var(--vuo-vh, 1vh) * 50) at 50% 50%'; pos=function(t){ return Math.round(t*1000)/10+'%'; }; }
+        var g=head;
+        for(var i=0;i<VUO_SHADE_PROFILE.length;i++){ var p=VUO_SHADE_PROFILE[i]; g+=', rgba(0,0,0,'+(Math.round(Math.min(1, p[1]*s)*1000)/1000)+') '+pos(p[0]); }
+        document.documentElement.style.setProperty('--vuo-shade-bg', g+')');
+    }    function vuoApplyHover(){
         var van=(vuoCfg.hoverStyle==='vanilla');
         document.body.classList.toggle('vuo-hover-vanilla', van);
         document.body.classList.toggle('vuo-hover-nobar', van || !vuoCfg.hoverBar || vuoCfg.menuLayout==='modern');
     }
-    function vuoApplyAll(){ vuoApplyScale(); vuoApplyDim(); vuoApplyAccent(); vuoApplyMusic(); vuoApplyBg(); vuoApplyFont(); vuoApplyLayout(); vuoApplyHover(); }
+    function vuoApplyAll(){ vuoApplyScale(); vuoApplyDim(); vuoApplyPanelOp(); vuoApplyAccent(); vuoApplyMusic(); vuoApplyBg(); vuoApplyFont(); vuoApplyLayout(); vuoApplyHover(); }
 
     function vuoNavKeys(){
-        var t=vuoSt.navTarget||'all';
-        if(t==='problems') return ['navPbX','navPbY'];
+        var t=vuoSt.navTarget||'problems';
         if(t==='games')    return ['navGmX','navGmY'];
         if(t==='gamemode') return ['navGtX','navGtY'];
         if(t==='lang')     return ['navLgX','navLgY'];
         if(t==='news')     return ['navNwX','navNwY'];
         if(t==='settings') return ['navStX','navStY'];
         if(t==='music')    return ['navMuX','navMuY'];
-        return ['loNavX','loNavY'];
+        return ['navPbX','navPbY'];
     }
     function vuoNavRange(axis){ return Math.max(200, axis==='y' ? vuoVH() : vuoVW()); }
     function vuoNavSels(t){
-        if(t==='problems') return ['#NavBar .button[ng-click="ToggleProblems()"]'];
         if(t==='games')    return ['#NavBar .button[ng-click="ToggleGames()"]'];
         if(t==='gamemode') return ['#NavBar .button[ng-click="ToggleGamemodes()"]'];
         if(t==='lang')     return ['#NavBar .button[ng-click="ToggleLanguage()"]'];
         if(t==='news')     return ['#nf_news_btn'];
         if(t==='settings') return ['#vuo_settings_btn'];
         if(t==='music')    return ['#vuo_music_btn'];
-        return ['#NavBar .button[ng-click="ToggleProblems()"]','#NavBar .button[ng-click="ToggleGames()"]','#NavBar .button[ng-click="ToggleGamemodes()"]'];
+        return ['#NavBar .button[ng-click="ToggleProblems()"]'];
     }
     var VUO_BTN_SEL='div[ng-controller="ControllerMain"] .options ul';
     var VUO_LOGO_SEL='div[ng-controller="ControllerMain"] .options ul li:first-child img';
@@ -2039,7 +2074,29 @@
             return near(60,50,17,148,240,255) && near(0,64,155,155,155,102) && near(200,64,255,255,255,255) && near(5,5,0,0,0,0);
         } catch(e){ return false; }
     }
-    function vuoLogoTick(){
+    function vuoCinLogoFix(){
+        var opts=document.querySelector('div[ng-controller="ControllerMain"] .options'), ul=opts ? opts.querySelector('ul') : null, lg=ul ? ul.querySelector('li:first-child') : null;
+        if(!lg) return;
+        if(vuoCfg.menuLayout!=='cinematic'){ if(lg._vuoCinLogo){ lg._vuoCinLogo=false; lg.style.removeProperty('left'); lg.style.removeProperty('right'); lg.style.removeProperty('width'); } return; }
+        var gl=Math.round((60-ul.offsetLeft-vuoOff('loBtnX'))*10)/10+'px', gw=Math.max(0, opts.clientWidth-120)+'px';
+        lg._vuoCinLogo=true;
+        if(lg.style.getPropertyValue('left')!==gl) lg.style.setProperty('left', gl, 'important');
+        if(lg.style.getPropertyValue('width')!==gw) lg.style.setProperty('width', gw, 'important');
+        if(lg.style.getPropertyValue('right')!=='auto') lg.style.setProperty('right', 'auto', 'important');
+    }
+    function vuoLogoEdge(){
+        var lal=vuoCfg.loLogoAlign||vuoDefaultAlign(); if(lal==='center') return 'center';
+        var lg=document.querySelector('div[ng-controller="ControllerMain"] .options ul li:first-child'), img=lg ? lg.querySelector('img') : null, wide=false;
+        if(img && img.offsetWidth && vuoCfg.menuLayout!=='cinematic'){
+            var cs=getComputedStyle(lg), cw=lg.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0);
+            wide=img.offsetWidth*(vuoCfg.loLogoScale||1) > cw+0.5;
+        }
+        return ((lal==='left')!==wide) ? 'start' : 'end';
+    }
+    function vuoLogoEdgeApply(){
+        var e=vuoLogoEdge(), b=document.body; if(b._vuoLedge===e) return;
+        b._vuoLedge=e; b.classList.remove('vuo-ledge-start','vuo-ledge-center','vuo-ledge-end'); b.classList.add('vuo-ledge-'+e);
+    }    function vuoLogoTick(){
         var img=document.querySelector(VUO_LOGO_SEL); if(!img) return;
         var src=img.getAttribute('src')||'';
         if(src!==VUO_LOGO_SVG && img._vuoPng!==src){
@@ -2047,6 +2104,7 @@
             img._vuoPng=src; img._vuoVanilla=vuoLogoVanilla(img);
         }
         var want=img._vuoVanilla && vuoZoom*(vuoCfg.loLogoScale||1)>1 && vuoLogoFontOk();
+        vuoLogoEdgeApply();
         if(want && src!==VUO_LOGO_SVG) img.setAttribute('src', VUO_LOGO_SVG);
         else if(!want && src===VUO_LOGO_SVG) img.setAttribute('src', img._vuoPng);
     }
@@ -2062,6 +2120,8 @@
         if(!on){
             for(var c=0;c<vuoCinEls.length;c++){ var cs=vuoCinEls[c].style; cs.position=''; cs.top=''; cs.margin=''; cs.zIndex=''; cs.left=''; cs.right=''; vuoCinEls[c]._vuoCin=false; }
             vuoCinEls=[];
+            var lg0=document.querySelector('div[ng-controller="ControllerMain"] .options ul > li:first-child');
+            if(lg0 && lg0._vuoCinLogo){ lg0._vuoCinLogo=false; lg0.style.removeProperty('left'); lg0.style.removeProperty('right'); lg0.style.removeProperty('width'); }
             return null;
         }
         var lis=document.querySelectorAll('div[ng-controller="ControllerMain"] .options ul > li'), seen=false;
@@ -2075,6 +2135,7 @@
         if(ul && ul.offsetWidth){
             var k=Math.round(Math.max(0.5, Math.min(1, (vuoVW()-120)/ul.offsetWidth))*1000)/1000;
             if(opts._vuoFit!==k){ opts._vuoFit=k; opts.style.setProperty('--vuo-cin-fit', String(k)); }
+            vuoCinLogoFix();
         }
         var q=function(c){ return document.querySelector('#NavBar .button[ng-click'+c+']'); };
         var lang=q('="ToggleLanguage()"'), right=Array.prototype.slice.call(document.querySelectorAll('#NavBar .group.center .button'));
@@ -2258,13 +2319,13 @@
         var hs=window.location.hash; vuoCinTick(hs==='#/' || hs==='#' || hs==='');
         vuoClampKeys('loBtnX','loBtnY',[VUO_BTN_SEL]);
         if(!vuoCfg.loLogoHide) vuoClampKeys('loLogoX','loLogoY',[vuoLogoSel()]);
-        var items=[['loNavX','loNavY','all'],['navPbX','navPbY','problems'],['navGmX','navGmY','games'],['navGtX','navGtY','gamemode'],['navLgX','navLgY','lang'],['navNwX','navNwY','news'],['navStX','navStY','settings'],['navMuX','navMuY','music']];
+        var items=[['navPbX','navPbY','problems'],['navGmX','navGmY','games'],['navGtX','navGtY','gamemode'],['navLgX','navLgY','lang'],['navNwX','navNwY','news'],['navStX','navStY','settings'],['navMuX','navMuY','music']];
         for(var i=0;i<items.length;i++) vuoClampKeys(items[i][0],items[i][1],vuoNavSels(items[i][2]));
     }
     var vuoResizeT=null;
     window.addEventListener('resize', function(){ if(!vuoSt.built) return; if(vuoResizeT) clearTimeout(vuoResizeT); vuoResizeT=setTimeout(function(){ vuoClampAll(); vuoStSync(); vuoSaveCfg(); }, 250); });
 
-    window.vuoApplySettings = function(s){ vuoUpd.cfg=true; if(s){ for(var k in vuoCfg){ if(s[k]!==undefined) vuoCfg[k]=s[k]; } if(s.menuAlign===undefined) vuoCfg.menuAlign=vuoDefaultAlign(); }
+    window.vuoApplySettings = function(s){ vuoUpd.cfg=true; if(s){ for(var k in vuoCfg){ if(s[k]!==undefined) vuoCfg[k]=s[k]; } if(s.menuAlign===undefined) vuoCfg.menuAlign=vuoDefaultAlign(); if(s.loLogoAlign===undefined && s.menuAlign) vuoCfg.loLogoAlign=s.menuAlign; if(vuoCfg.accentBlue==='35,135,237'){ vuoCfg.accentBlue='17,148,240'; if(vuoCfg.oneColor) vuoCfg.accentGreen=vuoCfg.accentBlue; } if(+s.loNavX || +s.loNavY){ ['navPb','navGm','navGt'].forEach(function(b){ vuoCfg[b+'X']=Math.round((+s[b+'X']||0)+(+s.loNavX||0)); vuoCfg[b+'Y']=Math.round((+s[b+'Y']||0)+(+s.loNavY||0)); }); } }
         if(!Array.isArray(vuoCfg.bgOn)) vuoCfg.bgOn=[];
         if(vuoCfg.bgOn.length===0 && vuoCfg.bg){ vuoCfg.bgOn=[vuoCfg.bg]; vuoCfg.bg=''; }
         if(!vuoSt.built) vuoStBuild();
@@ -2272,7 +2333,7 @@
         if(vuoCfg.vol!=null){ vuoMusic.vol=vuoCfg.vol; if(vuoMusic.players){ try{ vuoMusic.players[0].volume=vuoCfg.vol; vuoMusic.players[1].volume=vuoCfg.vol; }catch(e){} } vuoVolUi(); }
         vuoApplyAll();
         if(typeof vuoMusicSyncState==='function') vuoMusicSyncState();
-        vuoMusicRenderList(); vuoStSync();
+        vuoMusicRenderList(); vuoStSync(); vuoSyncPush();
         if(!vuoSt._clampInit){ vuoSt._clampInit=true; setTimeout(function(){ vuoClampAll(); vuoStSync(); vuoSaveCfg(); }, 1300); }
         if(vuoCfg.autoplay && vuoCfg.music && vuoMusic.audio && vuoMusic.tracks.length && vuoMusic.idx<0){ var fe=vuoRandomEnabled(); if(fe>=0) vuoMusicLoad(fe,true); } };
     function vuoRequestCfg(){
@@ -2432,6 +2493,15 @@
         o.wrap.classList.remove('vuo-open');
         if(o.list.parentNode) o.list.parentNode.removeChild(o.list);
     }
+    document.addEventListener('keydown', function(e){
+        if(e.key!=='Escape' && e.keyCode!==27) return;
+        var ae=document.activeElement;
+        if(ae && ae.id==='vuo_mp_search' && ae.value){ ae.value=''; vuoMusic.filter=''; vuoMusicRenderList(); e.preventDefault(); return; }
+        if(vuoNpIsOpen()){ vuoNpClose(); vuoUiPlay('back'); e.preventDefault(); return; }
+        if(vuoDd.open){ vuoDdClose(); vuoUiPlay('back'); e.preventDefault(); return; }
+        if(vuoSt.open){ vuoStToggle(); vuoUiPlay('back'); e.preventDefault(); return; }
+        if(vuoMusic.open){ if(ae && ae.blur) ae.blur(); vuoMusicToggle(); vuoUiPlay('back'); e.preventDefault(); }
+    });
     function vuoDdPlace(){
         var o=vuoDd.open; if(!o) return;
         var br=vuoRect(o.wrap), W=vuoVW(), H=vuoVH(), g=6;
@@ -2501,8 +2571,12 @@
           '<div class="vuo-st-body">'+
             '<div class="vuo-st-page vuo-on" data-p="appear">'+
               '<div class="vuo-st-cap vuo-st-caprow"><span data-l="cap_colors">Colors</span><span id="vuo_st_colreset" class="vuo-st-link vuo-st-capreset" data-l="reset">Reset</span></div>'+
-              '<div class="vuo-st-row"><span data-l="accent1">Primary accent</span><div id="vuo_st_hue_b" class="vuo-st-hue"><div id="vuo_st_hue_b_k" class="vuo-st-hueknob"></div></div></div>'+
-              '<div class="vuo-st-row"><span data-l="accent2">Secondary accent</span><div id="vuo_st_hue_g" class="vuo-st-hue"><div id="vuo_st_hue_g_k" class="vuo-st-hueknob"></div></div></div>'+
+              '<div id="vuo_st_presets" class="vuo-st-presets"></div>'+
+              '<div class="vuo-st-row vuo-st-colrow"><span data-l="accent1">Primary</span><label class="vuo-st-hex"><i id="vuo_st_hex_b_dot"></i><input id="vuo_st_hex_b" type="text" maxlength="7" spellcheck="false"></label></div>'+
+              '<div id="vuo_st_hue_b" class="vuo-st-hue vuo-st-huewide"><div id="vuo_st_hue_b_k" class="vuo-st-hueknob"></div></div>'+
+              '<div class="vuo-st-row vuo-st-colrow" id="vuo_st_acc2row"><span data-l="accent2">Secondary</span><label class="vuo-st-hex"><i id="vuo_st_hex_g_dot"></i><input id="vuo_st_hex_g" type="text" maxlength="7" spellcheck="false"></label></div>'+
+              '<div id="vuo_st_hue_g" class="vuo-st-hue vuo-st-huewide"><div id="vuo_st_hue_g_k" class="vuo-st-hueknob"></div></div>'+
+              '<div class="vuo-st-row"><span data-l="one_color">Use one color</span><div id="vuo_st_onecolor" class="vuo-st-toggle"></div></div>'+
               '<div class="vuo-st-cap vuo-st-caprow"><span data-l="cap_text">Text</span><span id="vuo_st_txtreset" class="vuo-st-link vuo-st-capreset" data-l="reset">Reset</span></div>'+
               '<div class="vuo-st-row"><span data-l="font">Font</span><select id="vuo_st_font" class="vuo-st-select"></select></div>'+
               '<div class="vuo-st-hint vuo-st-copy" id="vuo_st_fonthint" title="Click to copy the path from your Steam folder">Drop <b>.ttf / .otf</b> files into<br><b>garrysmod/materials/vuo_fonts/</b></div><div class="vuo-st-hint vuo-mp-msg" id="vuo_st_fontmsg"></div>'+
@@ -2513,10 +2587,12 @@
               '<div class="vuo-st-cap vuo-st-caprow"><span data-l="cap_display">Display</span><span id="vuo_st_dspreset" class="vuo-st-link vuo-st-capreset" data-l="reset">Reset</span></div>'+
               '<div class="vuo-st-row"><span data-l="ui_scale">UI scale</span><select id="vuo_st_uiscale" class="vuo-st-select"></select></div>'+
               '<div class="vuo-st-row"><span data-l="bg_dim">Background dim</span><div id="vuo_st_dim" class="vuo-st-slider"><div id="vuo_st_dimfill" class="vuo-st-sfill"></div></div></div>'+
+              '<div class="vuo-st-row"><span data-l="panel_op">Panel opacity</span><div id="vuo_st_panelop" class="vuo-st-slider"><div id="vuo_st_panelopfill" class="vuo-st-sfill"></div></div></div>'+
             '</div>'+
             '<div class="vuo-st-page" data-p="music">'+
               '<div class="vuo-st-cap" data-l="music">Music</div>'+
               '<div class="vuo-st-row"><span data-l="enable_music">Enable music player</span><div id="vuo_st_music" class="vuo-st-toggle"></div></div>'+
+              '<div class="vuo-st-row" id="vuo_st_autoplayrow"><span data-l="play_on_open">Play when the menu opens</span><div id="vuo_st_autoplay" class="vuo-st-toggle"></div></div>'+
               '<div class="vuo-st-row" id="vuo_st_stopjoinrow"><span data-l="stop_on_join">Stop music when joining</span><div id="vuo_st_stopjoin" class="vuo-st-toggle"></div></div>'+
               '<div class="vuo-st-row" id="vuo_st_nptoastrow"><span data-l="np_toast">Now playing popup</span><div id="vuo_st_nptoast" class="vuo-st-toggle"></div></div>'+
               '<div class="vuo-st-cap" data-l="cap_sounds">Sounds</div>'+
@@ -2527,9 +2603,13 @@
               '<div class="vuo-st-cap" data-l="cap_effects">Effects</div>'+
               '<div class="vuo-st-row" id="vuo_st_bganimrow"><span data-l="animation">Animation</span><div id="vuo_st_bganim" class="vuo-st-seg"><div class="vuo-st-segbtn" data-an="none" data-l="an_none">None</div><div class="vuo-st-segbtn" data-an="zoom" data-l="an_zoom">Zoom</div><div class="vuo-st-segbtn" data-an="pan" data-l="an_pan">Pan</div><div class="vuo-st-segbtn" data-an="float" data-l="an_float">Float</div></div></div>'+
               '<div class="vuo-st-hint" id="vuo_st_animlock" data-l="anim_locked" style="display:none">Background animation is paused while blur is on, since running both is heavy.</div>'+
-              '<div class="vuo-st-row" id="vuo_st_bgbluronrow"><span data-l="blur">Gaussian blur</span><div id="vuo_st_bgbluron" class="vuo-st-toggle"></div></div>'+
+              '<div class="vuo-st-row" id="vuo_st_bgbluronrow"><span data-l="blur">Blur</span><div id="vuo_st_bgbluron" class="vuo-st-toggle"></div></div>'+
               '<div class="vuo-st-row" id="vuo_st_bgblurrow"><span data-l="strength">Strength</span><div id="vuo_st_bgblur" class="vuo-st-slider"><div id="vuo_st_bgblurfill" class="vuo-st-sfill"></div></div></div>'+
-              '<div class="vuo-st-cap" data-l="cap_slideshow">Slideshow</div>'+
+              '<div class="vuo-st-hint" id="vuo_st_fxnote" data-l="fx_default" style="display:none">Animation and blur don&#39;t work on the game&#39;s own moving background. Pick an image below to use them.</div>'+
+              '<div class="vuo-st-cap vuo-st-caprow"><span data-l="cap_menu">Menu</span><span id="vuo_st_shadereset" class="vuo-st-link vuo-st-capreset" data-l="reset">Reset</span></div>'+
+              '<div class="vuo-st-row"><span data-l="menu_shade">Darken</span><div id="vuo_st_menushade" class="vuo-st-toggle"></div></div>'+
+              '<div class="vuo-st-row" id="vuo_st_shaderow"><span data-l="strength">Strength</span><div id="vuo_st_shade" class="vuo-st-slider"><div id="vuo_st_shadefill" class="vuo-st-sfill"></div></div></div>'+
+              '<div class="vuo-st-cap vuo-st-caprow"><span data-l="cap_slideshow">Slideshow</span><span id="vuo_st_slidereset" class="vuo-st-link vuo-st-capreset" data-l="reset">Reset</span></div>'+
               '<div class="vuo-st-row" id="vuo_st_bgswaprow"><span data-l="swap_interval">Swap interval</span><div id="vuo_st_bgswap" class="vuo-st-slider"><div id="vuo_st_bgswapfill" class="vuo-st-sfill"></div></div></div>'+
               '<div class="vuo-st-row" id="vuo_st_bgfaderow"><span data-l="crossfade">Crossfade</span><div id="vuo_st_bgfade" class="vuo-st-toggle"></div></div>'+
               '<div class="vuo-st-cap" data-l="cap_livebg">Live background</div>'+
@@ -2544,21 +2624,21 @@
             '<div class="vuo-st-page" data-p="layout">'+
               '<div class="vuo-st-cap" data-l="menu_layout">Menu layout</div>'+
               '<div class="vuo-st-row"><span data-l="preset">Preset</span><select id="vuo_st_preset" class="vuo-st-select"><option value="centered" data-l="lo_centered">Centered</option><option value="vanilla" data-l="lo_vanilla">Vanilla</option><option value="vanillaright" data-l="lo_vanillaright">Vanilla Right</option><option value="gmod10">GMod 10</option><option value="cinematic" data-l="lo_cinematic">Horizontal</option><option value="modern" data-l="lo_modern">Modern</option></select></div>'+
-              '<div class="vuo-st-row"><span data-l="menu_shade">Darken behind menu</span><div id="vuo_st_menushade" class="vuo-st-toggle"></div></div>'+
               '<div class="vuo-st-cap vuo-st-caprow"><span data-l="main_menu_text">Main menu text</span><span id="vuo_st_btnreset" class="vuo-st-link vuo-st-capreset" data-l="reset">Reset</span></div>'+
               '<div class="vuo-st-row"><span data-l="idle_anim">Idle animation</span><div id="vuo_st_textidle" class="vuo-st-toggle"></div></div>'+
               '<div class="vuo-st-row"><span data-l="horizontal">Horizontal</span><div id="vuo_st_btnx" class="vuo-st-slider"><div id="vuo_st_btnxfill" class="vuo-st-sfill"></div></div></div>'+
               '<div class="vuo-st-row"><span data-l="vertical">Vertical</span><div id="vuo_st_btny" class="vuo-st-slider"><div id="vuo_st_btnyfill" class="vuo-st-sfill"></div></div></div>'+
               '<div class="vuo-st-row"><span data-l="alignment">Alignment</span><div id="vuo_st_malign" class="vuo-st-seg"><div class="vuo-st-segbtn" data-al="left" data-l="al_left">Left</div><div class="vuo-st-segbtn" data-al="center" data-l="al_center">Center</div><div class="vuo-st-segbtn" data-al="right" data-l="al_right">Right</div></div></div>'+
               '<div class="vuo-st-cap vuo-st-caprow"><span data-l="logo">Logo</span><span id="vuo_st_logoreset" class="vuo-st-link vuo-st-capreset" data-l="reset">Reset</span></div>'+
-              '<div class="vuo-st-row"><span data-l="show_logo">Show logo</span><div id="vuo_st_logohide" class="vuo-st-toggle"></div></div>'+
+              '<div class="vuo-st-row"><span data-l="show_logo">Show</span><div id="vuo_st_logohide" class="vuo-st-toggle"></div></div>'+
               '<div class="vuo-st-row" id="vuo_st_logoidlerow"><span data-l="idle_anim">Idle animation</span><div id="vuo_st_logoidle" class="vuo-st-toggle"></div></div>'+
               '<div class="vuo-st-row"><span data-l="horizontal">Horizontal</span><div id="vuo_st_logox" class="vuo-st-slider"><div id="vuo_st_logoxfill" class="vuo-st-sfill"></div></div></div>'+
               '<div class="vuo-st-row"><span data-l="vertical">Vertical</span><div id="vuo_st_logoy" class="vuo-st-slider"><div id="vuo_st_logoyfill" class="vuo-st-sfill"></div></div></div>'+
+              '<div class="vuo-st-row" id="vuo_st_lalignrow"><span data-l="alignment">Alignment</span><div id="vuo_st_lalign" class="vuo-st-seg"><div class="vuo-st-segbtn" data-la="left" data-l="al_left">Left</div><div class="vuo-st-segbtn" data-la="center" data-l="al_center">Center</div><div class="vuo-st-segbtn" data-la="right" data-l="al_right">Right</div></div></div>'+
               '<div class="vuo-st-row"><span data-l="size">Size</span><div id="vuo_st_logos" class="vuo-st-slider"><div id="vuo_st_logosfill" class="vuo-st-sfill"></div></div></div>'+
               '<div class="vuo-st-cap vuo-st-caprow"><span data-l="navbar">Navbar</span><span id="vuo_st_navreset" class="vuo-st-link vuo-st-capreset" data-l="reset">Reset</span></div>'+
               '<div class="vuo-st-row"><span data-l="idle_anim">Idle animation</span><div id="vuo_st_navidle" class="vuo-st-toggle"></div></div>'+
-              '<div class="vuo-st-row"><span data-l="target">Target</span><select id="vuo_st_navtarget" class="vuo-st-select"><option value="all" data-l="t_all">All</option><option value="problems" data-l="t_problems">Problems</option><option value="games" data-l="t_games">Games</option><option value="gamemode" data-l="t_gamemode">Gamemode</option><option value="lang" data-l="t_lang">Language</option><option value="news" data-l="t_news">News</option><option value="settings" data-l="settings">Settings</option><option value="music" data-l="music">Music</option></select></div>'+
+              '<div class="vuo-st-row"><span data-l="nav_button">Button</span><select id="vuo_st_navtarget" class="vuo-st-select"><option value="problems" data-l="t_problems">Problems</option><option value="games" data-l="t_games">Games</option><option value="gamemode" data-l="t_gamemode">Gamemode</option><option value="lang" data-l="t_lang">Language</option><option value="news" data-l="t_news">News</option><option value="settings" data-l="settings">Settings</option><option value="music" data-l="music">Music</option></select></div>'+
               '<div class="vuo-st-row"><span data-l="horizontal">Horizontal</span><div id="vuo_st_navx" class="vuo-st-slider"><div id="vuo_st_navxfill" class="vuo-st-sfill"></div></div></div>'+
               '<div class="vuo-st-row"><span data-l="vertical">Vertical</span><div id="vuo_st_navy" class="vuo-st-slider"><div id="vuo_st_navyfill" class="vuo-st-sfill"></div></div></div>'+
               '<div class="vuo-st-row"><span data-l="icons_only">Icons only</span><div id="vuo_st_navicons" class="vuo-st-toggle"></div></div>'+
@@ -2566,14 +2646,14 @@
                 '<div class="vuo-st-cap vuo-st-caprow"><span data-l="loading_screen">Loading screen</span><span id="vuo_st_ldreset" class="vuo-st-link vuo-st-capreset" data-l="reset">Reset</span></div>'+
                 '<div class="vuo-st-subcap" data-l="progress_bar">Progress bar</div>'+
                 '<div class="vuo-st-row"><span data-l="width">Width</span><div id="vuo_st_ldw" class="vuo-st-slider"><div id="vuo_st_ldwfill" class="vuo-st-sfill"></div></div></div>'+
-                '<div class="vuo-st-row"><span data-l="bar_thickness">Bar thickness</span><div id="vuo_st_ldb" class="vuo-st-slider"><div id="vuo_st_ldbfill" class="vuo-st-sfill"></div></div></div>'+
+                '<div class="vuo-st-row"><span data-l="bar_thickness">Thickness</span><div id="vuo_st_ldb" class="vuo-st-slider"><div id="vuo_st_ldbfill" class="vuo-st-sfill"></div></div></div>'+
                 '<div class="vuo-st-row"><span data-l="text_size">Text size</span><div id="vuo_st_ldt" class="vuo-st-slider"><div id="vuo_st_ldtfill" class="vuo-st-sfill"></div></div></div>'+
-                '<div class="vuo-st-row"><span data-l="position">Position</span><div id="vuo_st_ldpos" class="vuo-st-seg"><div class="vuo-st-segbtn" data-lp="left" data-l="al_left">Left</div><div class="vuo-st-segbtn" data-lp="center" data-l="al_center">Center</div><div class="vuo-st-segbtn" data-lp="right" data-l="al_right">Right</div></div></div>'+
-                '<div class="vuo-st-row"><span data-l="vertical_pos">Vertical position</span><div id="vuo_st_ldy" class="vuo-st-slider"><div id="vuo_st_ldyfill" class="vuo-st-sfill"></div></div></div>'+
+                '<div class="vuo-st-row"><span data-l="alignment">Alignment</span><div id="vuo_st_ldpos" class="vuo-st-seg"><div class="vuo-st-segbtn" data-lp="left" data-l="al_left">Left</div><div class="vuo-st-segbtn" data-lp="center" data-l="al_center">Center</div><div class="vuo-st-segbtn" data-lp="right" data-l="al_right">Right</div></div></div>'+
+                '<div class="vuo-st-row"><span data-l="vertical">Vertical</span><div id="vuo_st_ldy" class="vuo-st-slider"><div id="vuo_st_ldyfill" class="vuo-st-sfill"></div></div></div>'+
                 '<div class="vuo-st-subcap" data-l="server_info">Server info</div>'+
                 '<div class="vuo-st-row"><span data-l="size">Size</span><div id="vuo_st_ldis" class="vuo-st-slider"><div id="vuo_st_ldisfill" class="vuo-st-sfill"></div></div></div>'+
-                '<div class="vuo-st-row"><span data-l="position">Position</span><div id="vuo_st_ldipos" class="vuo-st-seg"><div class="vuo-st-segbtn" data-lip="left" data-l="al_left">Left</div><div class="vuo-st-segbtn" data-lip="center" data-l="al_center">Center</div><div class="vuo-st-segbtn" data-lip="right" data-l="al_right">Right</div></div></div>'+
-                '<div class="vuo-st-row"><span data-l="vertical_pos">Vertical position</span><div id="vuo_st_ldiy" class="vuo-st-slider"><div id="vuo_st_ldiyfill" class="vuo-st-sfill"></div></div></div>'+
+                '<div class="vuo-st-row"><span data-l="alignment">Alignment</span><div id="vuo_st_ldipos" class="vuo-st-seg"><div class="vuo-st-segbtn" data-lip="left" data-l="al_left">Left</div><div class="vuo-st-segbtn" data-lip="center" data-l="al_center">Center</div><div class="vuo-st-segbtn" data-lip="right" data-l="al_right">Right</div></div></div>'+
+                '<div class="vuo-st-row"><span data-l="vertical">Vertical</span><div id="vuo_st_ldiy" class="vuo-st-slider"><div id="vuo_st_ldiyfill" class="vuo-st-sfill"></div></div></div>'+
               '</div>'+
             '</div>'+
             '<div class="vuo-st-page" data-p="about">'+
@@ -2585,10 +2665,18 @@
           '</div>';
         document.body.appendChild(p); vuoSt.panel=p;
         vuoLocApply();
+        p.addEventListener('click', function(e){
+            var c=e.target.closest('.vuo-st-cap'); if(!c || e.target.closest('.vuo-st-link')) return;
+            var k=vuoCapKey(c); if(!k) return;
+            var fl=vuoFoldList().slice(), i=fl.indexOf(k);
+            if(i>=0) fl.splice(i,1); else fl.push(k);
+            vuoCfg.stFold=fl; vuoFoldApply(); vuoSaveCfg();
+            vuoUiPlay(i>=0 ? 'accept' : 'back');
+        });
 
         vuoWrapSounds();
         vuoPanelSounds(p,
-            '.vuo-st-tab,.vuo-sw,.vuo-st-segbtn,.vuo-st-toggle,.vuo-st-link,.vuo-st-folder,.vuo-st-bg,.vuo-st-close,.vuo-dd-btn',
+            '.vuo-st-tab,.vuo-sw,.vuo-st-segbtn,.vuo-st-toggle,.vuo-st-link,.vuo-st-folder,.vuo-st-bg,.vuo-st-close,.vuo-dd-btn,.vuo-st-preset',
             '.vuo-st-tab,.vuo-sw,.vuo-st-segbtn,.vuo-st-link');
         var vuoSels=p.querySelectorAll('select.vuo-st-select'); for(var si=0;si<vuoSels.length;si++) vuoDropdown(vuoSels[si]);
         var tabs=p.querySelectorAll('.vuo-st-tab');
@@ -2596,8 +2684,10 @@
         vuoEl('vuo_st_close').addEventListener('click', function(){ vuoUiPlay('back'); vuoStToggle(); });
 
         vuoSliderBind('vuo_st_dim', function(f){ vuoCfg.dim=Math.round(f*0.85*1000)/1000; vuoApplyDim(); });
-        var ba=vuoEl('vuo_st_bganim'); if(ba){ var bb=ba.querySelectorAll('.vuo-st-segbtn'); for(var k=0;k<bb.length;k++){ bb[k].addEventListener('click', function(){ if(vuoAnimLocked()) return; vuoCfg.bganim=this.getAttribute('data-an'); vuoApplyBg(); vuoStSync(); vuoSaveCfg(); }); } }
+        vuoSliderBind('vuo_st_panelop', function(f){ vuoCfg.panelOp=Math.round((0.3+f*0.65)*1000)/1000; vuoApplyPanelOp(); });
+        var ba=vuoEl('vuo_st_bganim'); if(ba){ var bb=ba.querySelectorAll('.vuo-st-segbtn'); for(var k=0;k<bb.length;k++){ bb[k].addEventListener('click', function(){ if(vuoAnimLocked() || !vuoBgOn().length) return; vuoCfg.bganim=this.getAttribute('data-an'); vuoApplyBg(); vuoStSync(); vuoSaveCfg(); }); } }
         vuoEl('vuo_st_music').addEventListener('click', function(){ vuoCfg.music=!vuoCfg.music; vuoApplyMusic(); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.music ? 'accept' : 'back'); });
+        vuoEl('vuo_st_autoplay').addEventListener('click', function(){ if(!vuoCfg.music) return; vuoMusicToggleAutoplay(); });
         vuoEl('vuo_st_stopjoin').addEventListener('click', function(){ if(!vuoCfg.music) return; vuoCfg.stopOnJoin=!vuoCfg.stopOnJoin; vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.stopOnJoin ? 'accept' : 'back'); });
         vuoEl('vuo_st_nptoast').addEventListener('click', function(){ if(!vuoCfg.music) return; vuoCfg.npToast=(vuoCfg.npToast===false); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.npToast ? 'accept' : 'back'); });
         vuoEl('vuo_st_sounds').addEventListener('click', function(){ vuoCfg.customSounds=!vuoCfg.customSounds; vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.customSounds ? 'accept' : 'back'); });
@@ -2611,6 +2701,14 @@
         vuoSliderBind('vuo_st_fspace', function(f){ vuoCfg.menuSpacing=Math.round(f*0.2*1000)/1000; vuoApplyFont(); });
         vuoHueBind('vuo_st_hue_b','vuo_st_hue_b_k','blue');
         vuoHueBind('vuo_st_hue_g','vuo_st_hue_g_k','green');
+        vuoHexBind('vuo_st_hex_b','blue');
+        vuoHexBind('vuo_st_hex_g','green');
+        vuoStBuildPresets();
+        vuoEl('vuo_st_onecolor').addEventListener('click', function(){
+            if(vuoCfg.oneColor){ vuoCfg.oneColor=false; vuoCfg.accentGreen=vuoCfg.accentGreenPrev||'60,200,140'; }
+            else { vuoCfg.oneColor=true; vuoCfg.accentGreenPrev=vuoCfg.accentGreen; vuoCfg.accentGreen=vuoCfg.accentBlue; }
+            vuoApplyAccent(); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.oneColor ? 'accept' : 'back');
+        });
 
         vuoSliderBind('vuo_st_bgswap', function(f){ vuoCfg.bgSwap=Math.round(5+f*115); vuoApplyBg(); });
         vuoEl('vuo_st_bgfade').addEventListener('click', function(){ vuoCfg.bgFade=(vuoCfg.bgFade===false); vuoApplyBg(); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.bgFade!==false ? 'accept' : 'back'); });
@@ -2624,13 +2722,17 @@
         vuoSliderBind('vuo_st_logox', function(f){ vuoCfg.loLogoX=Math.round((f*2-1)*1000); vuoApplyLayout(); vuoClampKeys('loLogoX','loLogoY',[vuoLogoSel()], true); });
         vuoSliderBind('vuo_st_logoy', function(f){ vuoCfg.loLogoY=Math.round((f*2-1)*1000); vuoApplyLayout(); vuoClampKeys('loLogoX','loLogoY',[vuoLogoSel()], true); });
         vuoSliderBind('vuo_st_logos', function(f){ vuoCfg.loLogoScale=Math.round((0.3+f*2.7)*100)/100; vuoApplyLayout(); vuoClampKeys('loLogoX','loLogoY',[vuoLogoSel()], true); });
-        vuoSliderBind('vuo_st_navx',  function(f){ var nk=vuoNavKeys(); vuoCfg[nk[0]]=Math.round((f*2-1)*vuoNavRange('x')); vuoApplyLayout(); vuoClampKeys(nk[0],nk[1],vuoNavSels(vuoSt.navTarget||'all'), true); });
-        vuoSliderBind('vuo_st_navy',  function(f){ var nk=vuoNavKeys(); vuoCfg[nk[1]]=Math.round((f*2-1)*vuoNavRange('y')); vuoApplyLayout(); vuoClampKeys(nk[0],nk[1],vuoNavSels(vuoSt.navTarget||'all'), true); });
+        vuoSliderBind('vuo_st_navx',  function(f){ var nk=vuoNavKeys(); vuoCfg[nk[0]]=Math.round((f*2-1)*vuoNavRange('x')); vuoApplyLayout(); vuoClampKeys(nk[0],nk[1],vuoNavSels(vuoSt.navTarget||'problems'), true); });
+        vuoSliderBind('vuo_st_navy',  function(f){ var nk=vuoNavKeys(); vuoCfg[nk[1]]=Math.round((f*2-1)*vuoNavRange('y')); vuoApplyLayout(); vuoClampKeys(nk[0],nk[1],vuoNavSels(vuoSt.navTarget||'problems'), true); });
         vuoEl('vuo_st_navtarget').addEventListener('change', function(){ vuoSt.navTarget=this.value; vuoStSync(); });
         vuoEl('vuo_st_navicons').addEventListener('click', function(){ vuoCfg.navIconsOnly=!vuoCfg.navIconsOnly; vuoApplyLayout(); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.navIconsOnly ? 'accept' : 'back'); });
+        vuoSliderBind('vuo_st_shade', function(f){ vuoCfg.menuShadeStr=Math.round(f*150)/100; vuoApplyShade(); });
+        vuoEl('vuo_st_slidereset').addEventListener('click', function(){ vuoCfg.bgSwap=30; vuoCfg.bgFade=true; vuoApplyBg(); vuoStSync(); vuoSaveCfg(); });
+        vuoEl('vuo_st_shadereset').addEventListener('click', function(){ vuoCfg.menuShade=true; vuoCfg.menuShadeStr=0.5; vuoApplyLayout(); vuoStSync(); vuoSaveCfg(); });
         vuoEl('vuo_st_menushade').addEventListener('click', function(){ vuoCfg.menuShade=!vuoCfg.menuShade; vuoApplyLayout(); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.menuShade ? 'accept' : 'back'); });
         vuoEl('vuo_st_navidle').addEventListener('click', function(){ vuoCfg.navIdle=!vuoCfg.navIdle; vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.navIdle ? 'accept' : 'back'); });
-        var vuoStPreset=vuoEl('vuo_st_preset'); if(vuoStPreset) vuoStPreset.addEventListener('change', function(){ vuoCfg.menuLayout=this.value; vuoCfg.menuAlign=vuoDefaultAlign(); vuoApplyLayout(); vuoApplyHover(); vuoClampAll(); vuoStSync(); vuoSaveCfg(); vuoReplayIn(); });
+        var vuoStPreset=vuoEl('vuo_st_preset'); if(vuoStPreset) vuoStPreset.addEventListener('change', function(){ vuoCfg.menuLayout=this.value; vuoCfg.menuAlign=vuoDefaultAlign(); vuoCfg.loLogoAlign=null; vuoApplyLayout(); vuoApplyHover(); vuoClampAll(); vuoStSync(); vuoSaveCfg(); vuoReplayIn(); });
+        var vuoStLalign=vuoEl('vuo_st_lalign'); if(vuoStLalign){ var lab=vuoStLalign.querySelectorAll('.vuo-st-segbtn'); for(var lk=0;lk<lab.length;lk++){ lab[lk].addEventListener('click', function(){ vuoCfg.loLogoAlign=this.getAttribute('data-la'); vuoApplyLayout(); vuoStSync(); vuoSaveCfg(); vuoUiPlay('accept'); }); } }
         var vuoStMalign=vuoEl('vuo_st_malign'); if(vuoStMalign){ var mab=vuoStMalign.querySelectorAll('.vuo-st-segbtn'); for(var mk=0;mk<mab.length;mk++){ mab[mk].addEventListener('click', function(){ vuoCfg.menuAlign=this.getAttribute('data-al'); vuoApplyLayout(); vuoStSync(); vuoSaveCfg(); vuoUiPlay('accept'); }); } }
         vuoEl('vuo_st_logohide').addEventListener('click', function(){ vuoCfg.loLogoHide=!vuoCfg.loLogoHide; vuoApplyLayout(); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.loLogoHide ? 'back' : 'accept'); });
         vuoEl('vuo_st_logoidle').addEventListener('click', function(){ if(vuoCfg.loLogoHide) return; vuoCfg.logoIdle=!vuoCfg.logoIdle; vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.logoIdle ? 'accept' : 'back'); });
@@ -2650,12 +2752,12 @@
             vuoStLdSec.addEventListener('mouseenter', function(){ vuoLd.hover=true; vuoLdPreviewShow(); });
             vuoStLdSec.addEventListener('mouseleave', function(){ vuoLd.hover=false; vuoLdPreviewHide(); });
         }
-        vuoEl('vuo_st_colreset').addEventListener('click', function(){ vuoCfg.accentBlue='35,135,237'; vuoCfg.accentGreen='60,200,140'; vuoApplyAccent(); vuoStSync(); vuoSaveCfg(); });
+        vuoEl('vuo_st_colreset').addEventListener('click', function(){ vuoCfg.accentBlue='17,148,240'; vuoCfg.accentGreen='60,200,140'; vuoCfg.oneColor=false; vuoCfg.accentGreenPrev=''; vuoApplyAccent(); vuoStSync(); vuoSaveCfg(); });
         vuoEl('vuo_st_txtreset').addEventListener('click', function(){ vuoCfg.font=''; vuoCfg.menuFontSize=24; vuoCfg.menuSpacing=0.04; vuoCfg.hoverStyle='vuo'; vuoCfg.hoverBar=true; vuoApplyFont(); vuoApplyHover(); vuoClampAll(); vuoStSync(); vuoSaveCfg(); });
-        vuoEl('vuo_st_dspreset').addEventListener('click', function(){ vuoCfg.uiScale=0; vuoCfg.dim=0.48; vuoApplyScale(); vuoApplyDim(); vuoClampAll(); vuoStSync(); vuoSaveCfg(); });
+        vuoEl('vuo_st_dspreset').addEventListener('click', function(){ vuoCfg.uiScale=0; vuoCfg.dim=0.48; vuoCfg.panelOp=0.68; vuoApplyScale(); vuoApplyDim(); vuoApplyPanelOp(); vuoClampAll(); vuoStSync(); vuoSaveCfg(); });
         vuoEl('vuo_st_btnreset').addEventListener('click', function(){ vuoCfg.loBtnX=0; vuoCfg.loBtnY=0; vuoCfg.menuAlign=vuoDefaultAlign(); vuoCfg.textIdle=true; vuoClampAll(); vuoStSync(); vuoSaveCfg(); });
-        vuoEl('vuo_st_logoreset').addEventListener('click', function(){ vuoCfg.loLogoX=0; vuoCfg.loLogoY=0; vuoCfg.loLogoScale=1; vuoCfg.loLogoHide=false; vuoCfg.logoIdle=true; vuoClampAll(); vuoStSync(); vuoSaveCfg(); });
-        vuoEl('vuo_st_navreset').addEventListener('click', function(){ vuoCfg.loNavX=0; vuoCfg.loNavY=0; vuoCfg.navPbX=0; vuoCfg.navPbY=0; vuoCfg.navGmX=0; vuoCfg.navGmY=0; vuoCfg.navGtX=0; vuoCfg.navGtY=0; vuoCfg.navLgX=0; vuoCfg.navLgY=0; vuoCfg.navNwX=0; vuoCfg.navNwY=0; vuoCfg.navStX=0; vuoCfg.navStY=0; vuoCfg.navMuX=0; vuoCfg.navMuY=0; vuoCfg.navIconsOnly=false; vuoCfg.navIdle=true; vuoClampAll(); vuoStSync(); vuoSaveCfg(); });
+        vuoEl('vuo_st_logoreset').addEventListener('click', function(){ vuoCfg.loLogoX=0; vuoCfg.loLogoY=0; vuoCfg.loLogoScale=1; vuoCfg.loLogoHide=false; vuoCfg.logoIdle=true; vuoCfg.loLogoAlign=null; vuoApplyLayout(); vuoClampAll(); vuoStSync(); vuoSaveCfg(); });
+        vuoEl('vuo_st_navreset').addEventListener('click', function(){ vuoCfg.navPbX=0; vuoCfg.navPbY=0; vuoCfg.navGmX=0; vuoCfg.navGmY=0; vuoCfg.navGtX=0; vuoCfg.navGtY=0; vuoCfg.navLgX=0; vuoCfg.navLgY=0; vuoCfg.navNwX=0; vuoCfg.navNwY=0; vuoCfg.navStX=0; vuoCfg.navStY=0; vuoCfg.navMuX=0; vuoCfg.navMuY=0; vuoCfg.navIconsOnly=false; vuoCfg.navIdle=true; vuoClampAll(); vuoStSync(); vuoSaveCfg(); });
         var vuoStAuthor=vuoEl('vuo_st_author'); if(vuoStAuthor) vuoStAuthor.addEventListener('click', function(){ vuoOpenURL('https://steamcommunity.com/id/qudeowl'); });
         vuoEl('vuo_st_gh').addEventListener('click', function(){ vuoOpenURL('https://github.com/qudeowl/vanilla-ui-overhaul'); });
         vuoEl('vuo_st_updcheck').addEventListener('click', vuoUpdCheck);
@@ -2699,18 +2801,63 @@
     }
     function vuoStToggle(){ if(!vuoSt.panel) return; vuoSt.open=!vuoSt.open; if(vuoSt.open) vuoCloseTopPanels('settings'); else { vuoLd.hover=false; vuoLdPreviewHide(true); } if(vuoSt.open) vuoPositionPanel(vuoSt.panel, vuoSt.btn); vuoSt.panel.classList.toggle('vuo-open', vuoSt.open); if(vuoSt.btn){ vuoSt.btn.classList.toggle('nf-active', vuoSt.open); vuoSt.btn.style.opacity=vuoSt.open?'1':'0.45'; } }
     function vuoStTab(t){ var p=vuoSt.panel; if(!p) return; if(t!=='layout'){ vuoLd.hover=false; vuoLdPreviewHide(true); } var a=p.querySelectorAll('.vuo-st-tab'); for(var i=0;i<a.length;i++){ a[i].classList.toggle('vuo-on', a[i].getAttribute('data-t')===t); } var b=p.querySelectorAll('.vuo-st-page'); for(var j=0;j<b.length;j++){ b[j].classList.toggle('vuo-on', b[j].getAttribute('data-p')===t); } }
+    var VUO_PRESETS=[['1194f0','3cc88c'],['2387ed','23c8e6'],['e23b3b','ff7a45'],['9b5cff','45c8ff'],['ffae34','ff5a45'],['22c08a','8ad4ff'],['ff5c8a','ffae34'],['8aa0c0','c0ccdd']];
+    function vuoHexToRgb(h, short){
+        var m=String(h||'').replace(/\s/g,'').replace(/^#/,'');
+        if(short && /^[0-9a-f]{3}$/i.test(m)) m=m.replace(/(.)/g,'$1$1');
+        if(!/^[0-9a-f]{6}$/i.test(m)) return null;
+        return parseInt(m.substr(0,2),16)+','+parseInt(m.substr(2,2),16)+','+parseInt(m.substr(4,2),16);
+    }
+    function vuoRgbToHex(s){
+        var a=String(s||'').split(','), o='#';
+        for(var i=0;i<3;i++){ var v=Math.max(0, Math.min(255, Math.round(+a[i]||0))).toString(16); o+=(v.length<2?'0':'')+v; }
+        return o.toUpperCase();
+    }
+    function vuoSetAccent(slot, rgb){
+        if(slot==='blue'){ vuoCfg.accentBlue=rgb; if(vuoCfg.oneColor) vuoCfg.accentGreen=rgb; }
+        else if(!vuoCfg.oneColor) vuoCfg.accentGreen=rgb;
+        vuoApplyAccent();
+    }
     function vuoHueBind(barId, knobId, slot){
         var bar=vuoEl(barId), kn=vuoEl(knobId); if(!bar||!kn) return;
         vuoDragBind(bar, function(f){
-            var rgb=vuoHslToRgb(f*360);
-            if(slot==='blue') vuoCfg.accentBlue=rgb; else vuoCfg.accentGreen=rgb;
-            kn.style.left=(f*100)+'%'; kn.style.background='rgb('+rgb+')';
-            vuoApplyAccent();
+            vuoSetAccent(slot, vuoHslToRgb(f*360));
+            vuoStRenderAccents();
+            kn.style.left=(f*100)+'%';
         }, vuoSaveCfg);
     }
+    function vuoHexBind(id, slot){
+        var inp=vuoEl(id); if(!inp) return;
+        inp.addEventListener('input', function(){ var rgb=vuoHexToRgb(this.value); if(rgb){ vuoSetAccent(slot, rgb); vuoStRenderAccents(); } });
+        inp.addEventListener('change', function(){ var rgb=vuoHexToRgb(this.value, true); if(rgb) vuoSetAccent(slot, rgb); vuoStRenderAccents(); vuoSaveCfg(); });
+        inp.addEventListener('blur', function(){ vuoStRenderAccents(); });
+        inp.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.keyCode===13) this.blur(); });
+    }
+    function vuoStBuildPresets(){
+        var w=vuoEl('vuo_st_presets'); if(!w) return;
+        var h=''; for(var i=0;i<VUO_PRESETS.length;i++) h+='<span class="vuo-st-preset" data-i="'+i+'" style="background:linear-gradient(135deg,#'+VUO_PRESETS[i][0]+' 50%,#'+VUO_PRESETS[i][1]+' 50%)"></span>';
+        w.innerHTML=h;
+        w.addEventListener('click', function(e){
+            var c=e.target.closest('.vuo-st-preset'); if(!c) return;
+            var p=VUO_PRESETS[+c.getAttribute('data-i')]; if(!p || vuoCfg.oneColor) return;
+            vuoCfg.accentBlue=vuoHexToRgb(p[0]); vuoCfg.accentGreen=vuoHexToRgb(p[1]);
+            vuoApplyAccent(); vuoStSync(); vuoSaveCfg(); vuoUiPlay('accept');
+        });
+    }
     function vuoStRenderAccents(){
-        var pairs=[['vuo_st_hue_b_k', vuoCfg.accentBlue||'35,135,237'],['vuo_st_hue_g_k', vuoCfg.accentGreen||'60,200,140']];
-        for(var i=0;i<pairs.length;i++){ var k=vuoEl(pairs[i][0]); if(!k) continue; k.style.left=(vuoRgbToHue(pairs[i][1])/360*100)+'%'; k.style.background='rgb('+pairs[i][1]+')'; }
+        var one=!!vuoCfg.oneColor, b=vuoCfg.accentBlue||'17,148,240', g=(one ? vuoCfg.accentGreenPrev : vuoCfg.accentGreen)||'60,200,140';
+        var pairs=[['vuo_st_hue_b_k','vuo_st_hex_b','vuo_st_hex_b_dot',b],['vuo_st_hue_g_k','vuo_st_hex_g','vuo_st_hex_g_dot',g]];
+        for(var i=0;i<pairs.length;i++){
+            var k=vuoEl(pairs[i][0]); if(k){ k.style.left=(vuoRgbToHue(pairs[i][3])/360*100)+'%'; k.style.background='rgb('+pairs[i][3]+')'; }
+            var inp=vuoEl(pairs[i][1]); if(inp && document.activeElement!==inp){ var hx=vuoRgbToHex(pairs[i][3]); if(inp.value!==hx) inp.value=hx; }
+            var dot=vuoEl(pairs[i][2]); if(dot) dot.style.background='rgb('+pairs[i][3]+')';
+        }
+        var bh=vuoRgbToHex(b), gh=vuoRgbToHex(g), ch=document.querySelectorAll('.vuo-st-preset');
+        for(var j=0;j<ch.length;j++){ var p=VUO_PRESETS[j]; ch[j].classList.toggle('vuo-sel', !!p && bh==='#'+p[0].toUpperCase() && gh==='#'+p[1].toUpperCase()); }
+        var pw=vuoEl('vuo_st_presets'); if(pw) pw.classList.toggle('vuo-st-off', one);
+        var oc=vuoEl('vuo_st_onecolor'); if(oc) oc.classList.toggle('vuo-on', one);
+        var r2=vuoEl('vuo_st_acc2row'); if(r2) r2.classList.toggle('vuo-st-off', one);
+        var h2=vuoEl('vuo_st_hue_g'); if(h2) h2.classList.toggle('vuo-st-off', one);
     }
     function vuoStRenderScale(){
         var sel=vuoEl('vuo_st_uiscale'); if(!sel) return;
@@ -2724,10 +2871,25 @@
         for(var j=0;j<VUO_SCALES.length;j++){ var d=Math.abs(VUO_SCALES[j]-cur); if(d<bd){ bd=d; best=VUO_SCALES[j]; } }
         sel.value=String(best);
     }
+    var VUO_FOLD_DEF=['main_menu_text','logo','navbar','loading_screen'];
+    function vuoFoldList(){ return Array.isArray(vuoCfg.stFold) ? vuoCfg.stFold : VUO_FOLD_DEF; }
+    function vuoCapKey(c){ var s=c.hasAttribute('data-l') ? c : c.querySelector('[data-l]'); return s ? s.getAttribute('data-l') : ''; }
+    function vuoFoldApply(){
+        if(!vuoSt.panel) return;
+        var caps=vuoSt.panel.querySelectorAll('.vuo-st-cap'), fl=vuoFoldList();
+        for(var i=0;i<caps.length;i++){
+            var c=caps[i], k=vuoCapKey(c); if(!k) continue;
+            var shut=fl.indexOf(k)>=0;
+            c.classList.add('vuo-st-foldable'); c.classList.toggle('vuo-st-shut', shut);
+            for(var n=c.nextElementSibling; n && !n.classList.contains('vuo-st-cap') && !n.querySelector('.vuo-st-cap'); n=n.nextElementSibling) n.classList.toggle('vuo-st-folded', shut);
+        }
+    }
     function vuoStSync(){
         if(!vuoSt.panel) return;
+        vuoFoldApply();
         vuoStRenderScale();
         var df=vuoEl('vuo_st_dimfill'); if(df) df.style.width=((vuoCfg.dim/0.85)*100)+'%';
+        var pf=vuoEl('vuo_st_panelopfill'); if(pf) pf.style.width=(((vuoPanelOp()-0.3)/0.65)*100)+'%';
         vuoStRenderAccents();
         var m=vuoEl('vuo_st_music'); if(m) m.classList.toggle('vuo-on', !!vuoCfg.music);
         var sj=vuoEl('vuo_st_stopjoin'); if(sj) sj.classList.toggle('vuo-on', !!vuoCfg.music && !!vuoCfg.stopOnJoin);
@@ -2741,22 +2903,23 @@
         var hbLock=(hv==='vanilla' || vuoCfg.menuLayout==='modern');
         var hb=vuoEl('vuo_st_hoverbar'); if(hb) hb.classList.toggle('vuo-on', !hbLock && !!vuoCfg.hoverBar);
         var hbr=vuoEl('vuo_st_hoverbarrow'); if(hbr) hbr.classList.toggle('vuo-st-off', hbLock);
-        var ap=vuoEl('vuo_st_autoplay'); if(ap) ap.classList.toggle('vuo-on', !!vuoCfg.autoplay);
-        var ea=vuoAnimEff(), alock=vuoAnimLocked(), lv=!!vuoCfg.liveBg;
+        var ap=vuoEl('vuo_st_autoplay'); if(ap) ap.classList.toggle('vuo-on', !!vuoCfg.music && !!vuoCfg.autoplay);
+        var apr=vuoEl('vuo_st_autoplayrow'); if(apr) apr.classList.toggle('vuo-st-off', !vuoCfg.music);
+        var ea=vuoAnimEff(), alock=vuoAnimLocked(), lv=!!vuoCfg.liveBg, nOn=(vuoCfg.bgOn||[]).length, hasBg=nOn>0;
         var ba=vuoEl('vuo_st_bganim'); if(ba){ var bb=ba.querySelectorAll('.vuo-st-segbtn'); for(var i=0;i<bb.length;i++){ bb[i].classList.toggle('vuo-sel', bb[i].getAttribute('data-an')===ea); } }
-        var bar=vuoEl('vuo_st_bganimrow'); if(bar) bar.classList.toggle('vuo-st-off', alock || lv);
-        var bsr=vuoEl('vuo_st_bgswaprow'); if(bsr) bsr.classList.toggle('vuo-st-off', lv);
-        var bfr=vuoEl('vuo_st_bgfaderow'); if(bfr) bfr.classList.toggle('vuo-st-off', lv);
+        var bar=vuoEl('vuo_st_bganimrow'); if(bar) bar.classList.toggle('vuo-st-off', alock || lv || !hasBg);
+        var bsr=vuoEl('vuo_st_bgswaprow'); if(bsr) bsr.classList.toggle('vuo-st-off', lv || nOn<2);
+        var bfr=vuoEl('vuo_st_bgfaderow'); if(bfr) bfr.classList.toggle('vuo-st-off', lv || nOn<2);
         var bgl=vuoEl('vuo_st_bglist'); if(bgl) bgl.classList.toggle('vuo-st-off', lv);
-        var alk=vuoEl('vuo_st_animlock'); if(alk) alk.style.display = alock ? 'block' : 'none';
+        var alk=vuoEl('vuo_st_animlock'); if(alk) alk.style.display = (alock && hasBg && !lv) ? 'block' : 'none';
         var f;
         f=vuoEl('vuo_st_bgswapfill'); if(f) f.style.width=(((vuoCfg.bgSwap||30)-5)/115*100)+'%';
         f=vuoEl('vuo_st_bgblurfill'); if(f) f.style.width=((vuoCfg.bgBlur||0)*100)+'%';
-        var hasBg=!!(vuoCfg.bgOn && vuoCfg.bgOn.length);
         var bo=vuoEl('vuo_st_bgbluron'); if(bo) bo.classList.toggle('vuo-on', !!vuoCfg.bgBlurOn && hasBg);
         var bor=vuoEl('vuo_st_bgbluronrow'); if(bor) bor.classList.toggle('vuo-st-off', !hasBg || lv);
         var brw=vuoEl('vuo_st_bgblurrow'); if(brw) brw.classList.toggle('vuo-st-off', !hasBg || !vuoCfg.bgBlurOn || lv);
-        var cf=vuoEl('vuo_st_bgfade'); if(cf) cf.classList.toggle('vuo-on', vuoCfg.bgFade!==false);
+        var bnt=vuoEl('vuo_st_fxnote'); if(bnt) bnt.style.display = (!hasBg && !lv) ? 'block' : 'none';
+        var cf=vuoEl('vuo_st_bgfade'); if(cf) cf.classList.toggle('vuo-on', vuoCfg.bgFade!==false && !lv && nOn>=2);
         var lbt=vuoEl('vuo_st_livebg'); if(lbt) lbt.classList.toggle('vuo-on', !!vuoCfg.liveBg);
         var lmr=vuoEl('vuo_st_livemaprow'); if(lmr) lmr.classList.toggle('vuo-st-off', !vuoCfg.liveBg);
         var lms=vuoEl('vuo_st_livemap'); if(lms && lms.value!==(vuoCfg.liveBgMap||'random')) lms.value=vuoCfg.liveBgMap||'random';
@@ -2770,11 +2933,15 @@
         var nk=vuoNavKeys();
         f=vuoEl('vuo_st_navxfill');  if(f) f.style.width=Math.max(0,Math.min(100,((vuoCfg[nk[0]]||0)/vuoNavRange('x')+1)/2*100))+'%';
         f=vuoEl('vuo_st_navyfill');  if(f) f.style.width=Math.max(0,Math.min(100,((vuoCfg[nk[1]]||0)/vuoNavRange('y')+1)/2*100))+'%';
-        var nt=vuoEl('vuo_st_navtarget'); if(nt) nt.value=vuoSt.navTarget||'all';
+        var nt=vuoEl('vuo_st_navtarget'); if(nt) nt.value=vuoSt.navTarget||'problems';
         var ni=vuoEl('vuo_st_navicons'); if(ni) ni.classList.toggle('vuo-on', !!vuoCfg.navIconsOnly);
         var nid=vuoEl('vuo_st_navidle'); if(nid) nid.classList.toggle('vuo-on', !!vuoCfg.navIdle);
         var msh=vuoEl('vuo_st_menushade'); if(msh) msh.classList.toggle('vuo-on', !!vuoCfg.menuShade);
+        var shf=vuoEl('vuo_st_shadefill'); if(shf) shf.style.width=(Math.max(0, Math.min(1.5, vuoShadeStr()))/1.5*100)+'%';
+        var shr=vuoEl('vuo_st_shaderow'); if(shr) shr.classList.toggle('vuo-st-off', !vuoCfg.menuShade);
         var lh=vuoEl('vuo_st_logohide'); if(lh) lh.classList.toggle('vuo-on', !vuoCfg.loLogoHide);
+        var la2=vuoEl('vuo_st_lalign'); if(la2){ var laeff=vuoCfg.loLogoAlign||vuoDefaultAlign(), laseg=la2.querySelectorAll('.vuo-st-segbtn'); for(var ls=0;ls<laseg.length;ls++){ laseg[ls].classList.toggle('vuo-sel', laseg[ls].getAttribute('data-la')===laeff); } }
+        var lalr=vuoEl('vuo_st_lalignrow'); if(lalr) lalr.classList.toggle('vuo-st-off', !!vuoCfg.loLogoHide || vuoCfg.menuLayout==='gmod10');
         var lid=vuoEl('vuo_st_logoidle'); if(lid) lid.classList.toggle('vuo-on', !vuoCfg.loLogoHide && !!vuoCfg.logoIdle);
         var lidr=vuoEl('vuo_st_logoidlerow'); if(lidr) lidr.classList.toggle('vuo-st-off', !!vuoCfg.loLogoHide);
         var tid=vuoEl('vuo_st_textidle'); if(tid) tid.classList.toggle('vuo-on', !!vuoCfg.textIdle);

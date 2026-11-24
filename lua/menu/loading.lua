@@ -45,7 +45,7 @@ end
 
 local function nfStyleInjectJS()
 	local cfg = nfReadSettings()
-	local rgb = "35,135,237"
+	local rgb = "17,148,240"
 	if ( isstring( cfg.accentBlue ) and string.match( cfg.accentBlue, "^%s*%d+%s*,%s*%d+%s*,%s*%d+%s*$" ) ) then
 		rgb = cfg.accentBlue
 	end
@@ -90,7 +90,7 @@ local function nfStyleInjectJS()
 
 	return "(function(){var id='vuo_accent_style';var s=document.getElementById(id);" ..
 		   "if(!s){s=document.createElement('style');s.id=id;(document.head||document.documentElement).appendChild(s);}" ..
-		   "s.textContent=" .. string.format( "%q", css ) .. ";})();"
+		   "s.textContent=" .. string.format( "%q", css ) .. ";document.documentElement.classList.add('vuo-ld-on');})();"
 end
 
 local PANEL = {}
@@ -129,8 +129,9 @@ function PANEL:ShowURL( url, force )
 		end
 	end
 
-	self.HTML.OnDocumentReady = function()
+	self.HTML.OnDocumentReady = function( html )
 		self.nfInjected = false
+		if ( IsValid( html ) ) then html:RunJavascript( nfStyleInjectJS() ) end
 	end
 
 	self.HTML:OpenURL( url )
@@ -187,7 +188,7 @@ local _nfCSS = [[
 #nf_cancel:hover{background:rgba(255,255,255,0.10);border-color:rgba(255,255,255,0.24);color:#fff}
 #nf_cancel:active{background:rgba(255,255,255,0.16)}
 #nf_track{width:100%;height:var(--ld-bar,7px);background:rgba(255,255,255,0.07);border-radius:9999px;overflow:hidden}
-#nf_fill{height:100%;width:0%;border-radius:9999px;background:rgba(var(--vuo-a,35,135,237),0.95);box-shadow:0 0 10px rgba(var(--vuo-a,35,135,237),0.70);transition:width 0.40s cubic-bezier(0.4,0,0.2,1)}
+#nf_fill{height:100%;width:0%;border-radius:9999px;background:rgba(var(--vuo-a,17,148,240),0.95);box-shadow:0 0 10px rgba(var(--vuo-a,17,148,240),0.70);transition:width 0.40s cubic-bezier(0.4,0,0.2,1)}
 ]]
 
 local _nfInjectJS = [[
@@ -640,27 +641,30 @@ end
 
 function VUO_FetchLatest()
 	if ( not isfunction( HTTP ) ) then return end
+	local function fetchBuild( v )
+		HTTP( {
+			url = "https://raw.githubusercontent.com/qudeowl/vanilla-ui-overhaul/main/build.txt",
+			method = "GET",
+			success = function( c, b )
+				if ( not IsValid( pnlMainMenu ) ) then return end
+				local bv, bn = string.match( c == 200 and b or "", "^%s*(%d+%.[%d%.]*%d)%s+(%d%d%d%d%d%d%d%d)" )
+				if ( bv ) then pnlMainMenu:Call( "if(window.vuoSetBuild){vuoSetBuild('" .. bv .. " " .. bn .. "');}" ) end
+				v = v or bv
+				if ( v ) then pnlMainMenu:Call( "if(window.vuoSetLatest){vuoSetLatest('" .. v .. "');}" ) end
+			end,
+			failed = function()
+				if ( v and IsValid( pnlMainMenu ) ) then pnlMainMenu:Call( "if(window.vuoSetLatest){vuoSetLatest('" .. v .. "');}" ) end
+			end,
+		} )
+	end
 	HTTP( {
 		url = "https://api.github.com/repos/qudeowl/vanilla-ui-overhaul/releases/latest",
 		method = "GET",
 		success = function( code, body )
-			if ( code ~= 200 or not isstring( body ) or not IsValid( pnlMainMenu ) ) then return end
-			local tag = string.match( body, "\"tag_name\"%s*:%s*\"([^\"]*)\"" )
-			local v = tag and string.match( tag, "%d+%.[%d%.]*%d" )
-			if ( not v ) then return end
-			local function done( b )
-				if ( not IsValid( pnlMainMenu ) ) then return end
-				local bv, bn = string.match( b or "", "^%s*(%d+%.[%d%.]*%d)%s+(%d%d%d%d%d%d%d%d)" )
-				if ( bv ) then pnlMainMenu:Call( "if(window.vuoSetBuild){vuoSetBuild('" .. bv .. " " .. bn .. "');}" ) end
-				pnlMainMenu:Call( "if(window.vuoSetLatest){vuoSetLatest('" .. v .. "');}" )
-			end
-			HTTP( {
-				url = "https://raw.githubusercontent.com/qudeowl/vanilla-ui-overhaul/main/build.txt",
-				method = "GET",
-				success = function( c, b ) done( c == 200 and b or nil ) end,
-				failed = function() done() end,
-			} )
+			local tag = code == 200 and isstring( body ) and string.match( body, "\"tag_name\"%s*:%s*\"([^\"]*)\"" )
+			fetchBuild( tag and string.match( tag, "%d+%.[%d%.]*%d" ) or nil )
 		end,
+		failed = function() fetchBuild() end,
 	} )
 end
 
@@ -920,6 +924,8 @@ do
 		end )
 	end )
 end
+
+CreateConVar( "vuo_sync", "", FCVAR_DONTRECORD )
 
 do
 	CreateConVar( "vuo_livebg_map", "", FCVAR_DONTRECORD )
