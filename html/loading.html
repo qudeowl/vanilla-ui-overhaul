@@ -33,7 +33,29 @@
 				width: var(--ld-w, 280px);
 			}
 
+			#nf_head {
+				display: flex;
+				align-items: baseline;
+				gap: 10px;
+				min-width: 0;
+			}
+
+			#nf_count {
+				display: none;
+				flex-shrink: 0;
+				font-size: calc(var(--ld-text, 13px) * 0.85);
+				font-weight: 500;
+				color: rgba(210, 225, 248, 0.60);
+				letter-spacing: 0.04em;
+				text-shadow: 0 1px 6px rgba(0, 0, 0, 0.90);
+				white-space: nowrap;
+				line-height: 1.4;
+				font-variant-numeric: tabular-nums;
+			}
+
 			#nf_status {
+				flex: 1 1 auto;
+				min-width: 0;
 				font-size: var(--ld-text, 13px);
 				font-weight: 500;
 				color: rgba(225, 238, 255, 0.90);
@@ -54,8 +76,8 @@
 				color: rgba(210, 225, 248, 0.85);
 				letter-spacing: 0.06em;
 				border-radius: 4px;
-				border: 1px solid rgba(255, 255, 255, 0.12);
-				background: rgba(255, 255, 255, 0.04);
+				border: 1px solid transparent;
+				background: rgba(255, 255, 255, 0.08);
 				display: flex;
 				align-items: center;
 				justify-content: center;
@@ -63,17 +85,16 @@
 				cursor: pointer;
 				user-select: none;
 				-webkit-user-select: none;
-				transition: background 0.15s, border-color 0.15s, color 0.15s;
+				transition: background 0.15s, color 0.15s;
 			}
 
 			#nf_cancel:hover {
-				background: rgba(255, 255, 255, 0.10);
-				border-color: rgba(255, 255, 255, 0.24);
+				background: rgba(255, 255, 255, 0.14);
 				color: #ffffff;
 			}
 
 			#nf_cancel:active {
-				background: rgba(255, 255, 255, 0.16);
+				background: rgba(255, 255, 255, 0.20);
 			}
 
 			#nf_track {
@@ -89,7 +110,6 @@
 				width: 0%;
 				border-radius: 9999px;
 				background: rgba(var(--vuo-a, 17, 148, 240), 0.95);
-				box-shadow: 0 0 10px rgba(var(--vuo-a, 17, 148, 240), 0.70);
 				transition: width 0.40s cubic-bezier(0.4, 0, 0.2, 1);
 			}
 
@@ -119,7 +139,10 @@
 
 		<div id="nf_loading">
 			<div id="nf_info">
-				<div id="nf_status">Connecting...</div>
+				<div id="nf_head">
+					<div id="nf_status">Connecting...</div>
+					<div id="nf_count"></div>
+				</div>
 				<div id="nf_track">
 					<div id="nf_fill"></div>
 				</div>
@@ -142,7 +165,15 @@
 
 			function SetLoadingFraction(f) {
 				var fill = document.getElementById('nf_fill');
-				if (fill) fill.style.width = (Math.max(0, Math.min(1, f)) * 100) + '%';
+				if (!fill) return;
+				f = Math.max(0, Math.min(1, f));
+				if (window.nfLdBlocks) {
+					var tr = document.getElementById('nf_track');
+					var per = (tr ? tr.offsetHeight : 7) * 1.6 + 3;
+					var n = tr ? Math.max(1, Math.round(tr.offsetWidth / per)) : 1;
+					f = Math.floor(f * n + 0.001) / n;
+				}
+				fill.style.width = (f * 100) + '%';
 			}
 
 			function SetStatusChanged(status) {
@@ -169,6 +200,17 @@
 				document.body.appendChild(frame);
 			}
 
+			function nfSetCount(a, b) {
+				var el = document.getElementById('nf_count');
+				if (!el) return;
+				if (b > 0) {
+					el.innerText = a + ' / ' + b;
+					el.style.display = 'block';
+				} else {
+					el.innerText = '';
+					el.style.display = 'none';
+				}
+			}
 			function SetFilesNeeded(n) {}
 			function SetFilesTotal(n) {
 				if (n > 0) document.getElementById('nf_status').innerText = window.nfTxtFiles || 'Downloading files...';

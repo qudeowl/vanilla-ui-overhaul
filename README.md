@@ -60,6 +60,7 @@ If your Garry's Mod folder isn't found automatically, set `GMOD_DIR` to it, for 
 1. Run the .bat (or the .sh on Linux)
 2. Select **3. Uninstall (Reset To Default)**
 3. Verify game files on Steam
+> You'll be asked whether to keep the music, backgrounds, fonts and sounds you added yourself. On Linux, `-r` keeps them.
 
 **Manual**
 
@@ -81,4 +82,6 @@ If your Garry's Mod folder isn't found automatically, set `GMOD_DIR` to it, for 
 ## Credits
 - Inspired by [TuPiDAn](https://steamcommunity.com/sharedfiles/filedetails/?id=3599195211)'s Dark Main Menu, [Remedy](https://steamcommunity.com/id/voidcubes/myworkshopfiles/)'s Theme Engine and [Portal](https://store.steampowered.com/bundle/234/Portal_Bundle/)
 - Linux Setup & Testing by [Tiddie](https://steamcommunity.com/id/Tiddster/) (Thank you for all your support from the beginning)
+- Flag icons from [flag-icons](https://github.com/lipis/flag-icons) (MIT License)
+- Included fonts Inter, Balsamiq Sans, Barlow and Quicksand are under the SIL Open Font License
 - Made by [Qude](https://steamcommunity.com/id/qudeowl/myworkshopfiles/?p=1&numperpage=30)

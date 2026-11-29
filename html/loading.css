@@ -76,7 +76,6 @@ body.dark {
     margin-left: auto;
     margin-right: auto;
     margin-bottom: 1.25em;
-    filter: drop-shadow(0 4px 24px rgba(var(--vuo-a, 17, 148, 240), 0.38));
 }
 
 @-webkit-keyframes walk {

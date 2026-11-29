@@ -66,7 +66,7 @@ end
 local function nfAccentBars()
 	local raw = nfSettingsRaw()
 	local cfg = raw and util.JSONToTable( raw )
-	if ( !istable( cfg ) ) then return true end
+	if ( !istable( cfg ) ) then return false end
 	return cfg.hoverStyle ~= "vanilla" and cfg.hoverBar ~= false and cfg.menuLayout ~= "modern"
 end
 
@@ -135,8 +135,11 @@ end
 
 local PANEL = {}
 
+local nfActivePanel
+
 function PANEL:Init()
 
+	nfActivePanel = self
 	local accBlue, accGreen = nfReadAccents()
 	local function PRIMARY( a )   return Color( accBlue[1],  accBlue[2],  accBlue[3],  a ) end
 	local function SECONDARY( a ) return Color( accGreen[1], accGreen[2], accGreen[3], a ) end
@@ -148,13 +151,9 @@ function PANEL:Init()
 	local barsOn = nfAccentBars()
 	local function nfPlay( f ) if ( sndOn ) then surface.PlaySound( f ) end end
 	self._nfPlay = nfPlay
-	self._openedAt = SysTime()
 
-	self:SetSize( ScrW(), ScrH() )
 	self:MakePopup()
-
 	self:SetAlpha( 0 )
-	self:AlphaTo( 255, 0.28, 0 )
 	nfPlay( "vuo_sounds/menu_accept.wav" )
 
 	self.ErrorPanels  = {}
@@ -166,19 +165,63 @@ function PANEL:Init()
 	local margin = 25
 	local panelH = ( ScrH() - 55 ) - ( margin * 2 )
 
-	ProblemsFrame:SetSize( panelW, panelH )
 	local px, py = ScrW() - panelW - margin, margin
+	local gap, keepTop, anchorRight = 6, true, true
 	if ( istable( VUO_ProblemsBtn ) and #VUO_ProblemsBtn == 4 ) then
 		local bl, bt, brr, bb = VUO_ProblemsBtn[1], VUO_ProblemsBtn[2], VUO_ProblemsBtn[3], VUO_ProblemsBtn[4]
-		local gap = 6
 		px = brr - panelW
-		if ( px < gap ) then px = bl end
+		if ( px < gap ) then px = bl; anchorRight = false end
 		px = math.Clamp( px, gap, ScrW() - panelW - gap )
 		py = bb + gap
-		if ( py + panelH > ScrH() - gap ) then py = bt - panelH - gap end
+		if ( py + panelH > ScrH() - gap ) then py = bt - panelH - gap; keepTop = false end
 		py = math.Clamp( py, gap, ScrH() - panelH - gap )
 	end
-	ProblemsFrame:SetPos( px, py )
+	local boxes = {}
+	if ( istable( VUO_MenuBoxes ) ) then
+		for _, b in ipairs( VUO_MenuBoxes ) do
+			if ( istable( b ) and #b == 4 ) then boxes[ #boxes + 1 ] = { b[1] - 32, b[2] - 32, b[3] + 32, b[4] + 32 } end
+		end
+	end
+	local function blocked( x1, y1, x2, y2 )
+		for _, b in ipairs( boxes ) do
+			if ( x1 < b[3] and x2 > b[1] and y1 < b[4] and y2 > b[2] ) then return true end
+		end
+		return false
+	end
+	if ( blocked( px, py, px + panelW, py + panelH ) ) then
+		local minW, minH = 240, 160
+		local ax = anchorRight and ( px + panelW ) or px
+		local ay = keepTop and py or ( py + panelH )
+		local xs, ys = { anchorRight and px or ( px + panelW ) }, { keepTop and ( py + panelH ) or py }
+		for _, b in ipairs( boxes ) do
+			xs[ #xs + 1 ] = b[1]; xs[ #xs + 1 ] = b[3]
+			ys[ #ys + 1 ] = b[2]; ys[ #ys + 1 ] = b[4]
+		end
+		local best, nx, ny, nw, nh = 0
+		for _, fx in ipairs( xs ) do
+			local x1, x2 = fx, ax
+			if ( not anchorRight ) then x1, x2 = ax, fx end
+			local w = x2 - x1
+			if ( w >= minW and w <= panelW ) then
+				for _, fy in ipairs( ys ) do
+					local y1, y2 = ay, fy
+					if ( not keepTop ) then y1, y2 = fy, ay end
+					local h = y2 - y1
+					if ( h >= minH and h <= panelH and w * h > best and not blocked( x1, y1, x2, y2 ) ) then
+						best, nx, ny, nw, nh = w * h, x1, y1, w, h
+					end
+				end
+			end
+		end
+		if ( nx ) then px, py, panelW, panelH = nx, ny, nw, nh end
+	end
+	self:SetSize( panelW, panelH )
+	self._nfX, self._nfY = px, py
+	self._nfDy = keepTop and -8 or 8
+	self._nfAnim = { 0, 1, SysTime() }
+	self:SetPos( px, py + self._nfDy )
+	ProblemsFrame:SetSize( panelW, panelH )
+	ProblemsFrame:SetPos( 0, 0 )
 	ProblemsFrame.OnRemove = function() self:Remove() end
 
 	ProblemsFrame.Paint = function( frm, w, h )
@@ -315,23 +358,43 @@ function PANEL:Init()
 
 end
 
+local function nfBezier( t, x1, y1, x2, y2 )
+	local u = t
+	for _ = 1, 8 do
+		local iu = 1 - u
+		local dx = 3 * iu * iu * x1 + 6 * iu * u * ( x2 - x1 ) + 3 * u * u * ( 1 - x2 )
+		if ( dx > 0.000001 ) then
+			u = math.Clamp( u - ( 3 * iu * iu * u * x1 + 3 * iu * u * u * x2 + u * u * u - t ) / dx, 0, 1 )
+		end
+	end
+	local iu = 1 - u
+	return 3 * iu * iu * u * y1 + 3 * iu * u * u * y2 + u * u * u
+end
+
 function PANEL:FadeRemove()
 	if ( self._nfClosing ) then return end
 	self._nfClosing = true
 	if ( self._nfPlay ) then self._nfPlay( "vuo_sounds/menu_back.wav" ) end
-	self:AlphaTo( 0, 0.50, 0, function()
-		if ( IsValid( self ) ) then self:Remove() end
-	end )
-end
-
-function PANEL:OnMousePressed( mcode )
-	if ( mcode == MOUSE_LEFT ) then
-		if ( SysTime() - ( self._openedAt or 0 ) < 0.25 ) then return end
-		self:FadeRemove()
-	end
+	self:SetMouseInputEnabled( false )
+	self:SetKeyboardInputEnabled( false )
+	self._nfAnim = { self._nfV or 1, 0, SysTime() }
 end
 
 function PANEL:Think()
+	local a = self._nfAnim
+	if ( a ) then
+		local closing = self._nfClosing
+		local t = math.Clamp( ( SysTime() - a[3] ) / ( closing and 0.14 or 0.18 ), 0, 1 )
+		local e = closing and nfBezier( t, 0, 0, 0.58, 1 ) or nfBezier( t, 0.25, 0.1, 0.25, 1 )
+		local v = a[1] + ( a[2] - a[1] ) * e
+		self._nfV = v
+		self:SetAlpha( v * 255 )
+		if ( self._nfX ) then self:SetPos( self._nfX, self._nfY + ( self._nfDy or -8 ) * ( 1 - v ) ) end
+		if ( t >= 1 ) then
+			self._nfAnim = nil
+			if ( self._nfClosing ) then self:Remove() return end
+		end
+	end
 	if ( input.IsKeyDown( KEY_ESCAPE ) and !IsInGame() ) then
 		self:FadeRemove()
 	end
@@ -393,6 +456,10 @@ function PANEL:ReceivedProblem( uid, prob )
 		self:InvalidateLayout()
 	end
 	pnl:ReceivedProblem( uid, prob )
+end
+
+function VUO_CloseProblems()
+	if ( IsValid( nfActivePanel ) ) then nfActivePanel:FadeRemove() end
 end
 
 vgui.Register( "ProblemsPanel", PANEL, "EditablePanel" )

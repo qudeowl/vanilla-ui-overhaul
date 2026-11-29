@@ -70,6 +70,17 @@ local function nfStyleInjectJS()
 		end
 	end
 
+	if ( cfg.ldStyle == "square" or cfg.ldStyle == "blocks" ) then
+		css = css .. "#nf_loading,#nf_track,#nf_fill,#nf_cancel{border-radius:0 !important}"
+	end
+	if ( cfg.ldStyle == "blocks" ) then
+		css = css .. "#nf_track{width:calc(100% + 3px) !important;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 3px),transparent calc(100% - 3px));-webkit-mask-size:calc(var(--ld-bar,7px) * 1.6 + 3px) 100%;-webkit-mask-repeat:round}"
+	end
+
+	if ( cfg.ldInfoCorner == "square" ) then
+		css = css .. ".server_info{border-radius:0 !important}"
+	end
+
 	if ( cfg.ldPos == "left" ) then
 		css = css .. "#nf_loading{left:24px !important;right:auto !important}"
 	elseif ( cfg.ldPos == "center" ) then
@@ -90,7 +101,7 @@ local function nfStyleInjectJS()
 
 	return "(function(){var id='vuo_accent_style';var s=document.getElementById(id);" ..
 		   "if(!s){s=document.createElement('style');s.id=id;(document.head||document.documentElement).appendChild(s);}" ..
-		   "s.textContent=" .. string.format( "%q", css ) .. ";document.documentElement.classList.add('vuo-ld-on');})();"
+		   "s.textContent=" .. string.format( "%q", css ) .. ";document.documentElement.classList.add('vuo-ld-on');window.nfLdBlocks=" .. ( cfg.ldStyle == "blocks" and "true" or "false" ) .. ";})();"
 end
 
 local PANEL = {}
@@ -181,14 +192,16 @@ function PANEL:RunJavascript( str )
 end
 
 local _nfCSS = [[
-#nf_loading{position:fixed;right:24px;top:calc(28px + (var(--vuo-vh,1vh) * 100 - 56px) * var(--ld-y,1));transform:translateY(calc(-100% * var(--ld-y,1)));background:rgba(0,0,0,0.70);border:1px solid rgba(255,255,255,0.05);border-radius:10px;padding:14px 16px 12px 16px;display:flex;flex-direction:row;align-items:center;gap:12px;z-index:2147483647;pointer-events:none;font-family:'Roboto','Segoe UI','Noto Sans','Helvetica Neue',Arial,sans-serif;box-shadow:0 4px 24px rgba(0,0,0,0.60),inset 0 1px 0 rgba(255,255,255,0.04)}
+#nf_loading{position:fixed;right:24px;top:calc(28px + (var(--vuo-vh,1vh) * 100 - 56px) * var(--ld-y,1));transform:translateY(calc(-100% * var(--ld-y,1)));background:rgba(0,0,0,0.70);border:1px solid rgba(255,255,255,0.05);border-radius:5px;padding:14px 16px 12px 16px;display:flex;flex-direction:row;align-items:center;gap:12px;z-index:2147483647;pointer-events:none;font-family:'Roboto','Segoe UI','Noto Sans','Helvetica Neue',Arial,sans-serif;box-shadow:0 4px 24px rgba(0,0,0,0.60),inset 0 1px 0 rgba(255,255,255,0.04)}
 #nf_info{display:flex;flex-direction:column;gap:10px;width:var(--ld-w,280px)}
-#nf_status{font-size:var(--ld-text,13px);font-weight:500;color:rgba(225,238,255,0.90);letter-spacing:0.06em;text-shadow:0 1px 6px rgba(0,0,0,0.90);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
-#nf_cancel{font-size:calc(var(--ld-text,13px) * 0.77);width:6.6em;height:2.2em;flex-shrink:0;font-weight:500;color:rgba(210,225,248,0.85);letter-spacing:0.06em;border-radius:4px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-select:none;transition:background 0.15s,border-color 0.15s,color 0.15s}
-#nf_cancel:hover{background:rgba(255,255,255,0.10);border-color:rgba(255,255,255,0.24);color:#fff}
-#nf_cancel:active{background:rgba(255,255,255,0.16)}
+#nf_head{display:flex;align-items:baseline;gap:10px;min-width:0}
+#nf_count{display:none;flex-shrink:0;font-size:calc(var(--ld-text,13px) * 0.85);font-weight:500;color:rgba(210,225,248,0.60);letter-spacing:0.04em;text-shadow:0 1px 6px rgba(0,0,0,0.90);white-space:nowrap;line-height:1.4;font-variant-numeric:tabular-nums}
+#nf_status{flex:1 1 auto;min-width:0;font-size:var(--ld-text,13px);font-weight:500;color:rgba(225,238,255,0.90);letter-spacing:0.06em;text-shadow:0 1px 6px rgba(0,0,0,0.90);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+#nf_cancel{font-size:calc(var(--ld-text,13px) * 0.77);width:6.6em;height:2.2em;flex-shrink:0;font-weight:500;color:rgba(210,225,248,0.85);letter-spacing:0.06em;border-radius:4px;border:1px solid transparent;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-select:none;transition:background 0.15s,color 0.15s}
+#nf_cancel:hover{background:rgba(255,255,255,0.14);color:#fff}
+#nf_cancel:active{background:rgba(255,255,255,0.20)}
 #nf_track{width:100%;height:var(--ld-bar,7px);background:rgba(255,255,255,0.07);border-radius:9999px;overflow:hidden}
-#nf_fill{height:100%;width:0%;border-radius:9999px;background:rgba(var(--vuo-a,17,148,240),0.95);box-shadow:0 0 10px rgba(var(--vuo-a,17,148,240),0.70);transition:width 0.40s cubic-bezier(0.4,0,0.2,1)}
+#nf_fill{height:100%;width:0%;border-radius:9999px;background:rgba(var(--vuo-a,17,148,240),0.95);transition:width 0.40s cubic-bezier(0.4,0,0.2,1)}
 ]]
 
 local _nfInjectJS = [[
@@ -197,12 +210,13 @@ local _nfInjectJS = [[
   var s=document.createElement('style');s.textContent=]] .. string.format("%q", _nfCSS) .. [[;
   document.head&&document.head.appendChild(s);
   var d=document.createElement('div');d.id='nf_loading';
-  d.innerHTML='<div id="nf_info"><div id="nf_status">Connecting...</div><div id="nf_track"><div id="nf_fill"></div></div></div><div id="nf_cancel">Cancel</div>';
+  d.innerHTML='<div id="nf_info"><div id="nf_head"><div id="nf_status">Connecting...</div><div id="nf_count"></div></div><div id="nf_track"><div id="nf_fill"></div></div></div><div id="nf_cancel">Cancel</div>';
   document.body&&document.body.appendChild(d);
   var c=document.getElementById('nf_cancel');
   if(c)c.addEventListener('click',function(){document.title='NF_CANCEL';setTimeout(function(){document.title='Loading..';},400);});
-  window.SetLoadingFraction=function(f){var el=document.getElementById('nf_fill');if(el)el.style.width=(Math.max(0,Math.min(1,f))*100)+'%';};
+  window.SetLoadingFraction=function(f){var el=document.getElementById('nf_fill');if(!el)return;f=Math.max(0,Math.min(1,f));if(window.nfLdBlocks){var tr=document.getElementById('nf_track');var per=(tr?tr.offsetHeight:7)*1.6+3;var n=tr?Math.max(1,Math.round(tr.offsetWidth/per)):1;f=Math.floor(f*n+0.001)/n;}el.style.width=(f*100)+'%';};
   window.SetStatusChanged=function(t){var el=document.getElementById('nf_status');if(el&&t)el.innerText=t;};
+  window.nfSetCount=function(a,b){var el=document.getElementById('nf_count');if(!el)return;if(b>0){el.innerText=a+' / '+b;el.style.display='block';}else{el.innerText='';el.style.display='none';}};
 })();
 ]]
 
@@ -318,6 +332,11 @@ function PANEL:OnActivate()
 	self.nfInjected          = false
 	self.nfLastStatus        = "Connecting..."
 	self.nfLastFraction      = 0
+	self.nfNeed              = {}
+	self.nfNeedN             = 0
+	self.nfDone              = {}
+	self.nfDoneN             = 0
+	self.nfCounting          = false
 
 end
 
@@ -362,6 +381,9 @@ function PANEL:Think()
 		self:RunJavascript( "window.nfTxtFiles='" .. NF_Text( "files_downloading", "Downloading files..." ):JavascriptSafe() .. "';var c=document.getElementById('nf_cancel');if(c)c.innerText='" .. NF_Text( "cancel", "Cancel" ):JavascriptSafe() .. "';" )
 		self:RunJavascript( "if(window.SetStatusChanged) SetStatusChanged('" .. s:JavascriptSafe() .. "')" )
 		self:RunJavascript( "if(window.SetLoadingFraction) SetLoadingFraction(" .. fr .. ")" )
+		if ( self.nfCounting ) then
+			self:RunJavascript( "if(window.nfSetCount) nfSetCount(" .. math.min( self.nfDoneN or 0, self.nfNeedN or 0 ) .. "," .. ( self.nfNeedN or 0 ) .. ")" )
+		end
 		self.nfInjected = true
 	elseif self.nfInjected && IsValid( self.HTML ) && self.HTML:IsLoading() then
 		self.nfInjected = false
@@ -380,10 +402,16 @@ function PANEL:StatusChanged( strStatus )
 
 	self:RunJavascript( "if(window.SetStatusChanged) SetStatusChanged('" .. NF_TranslateStatus( strStatus ):JavascriptSafe() .. "')" )
 
+	if ( self.nfCounting and ( ( f and f > 0.25 ) or _nfStatusKeys[ string.Trim( strStatus ) ] ) ) then
+		self.nfCounting = false
+		self:RunJavascript( "if(window.nfSetCount) nfSetCount(0,0)" )
+	end
+
 	local matchedFileName = string.match( strStatus, "%w+/%w+ [-] (.+) is downloading" )
 	if ( matchedFileName ) then
 
 		self:RunJavascript( "if ( window.DownloadingFile ) DownloadingFile( '" .. matchedFileName:JavascriptSafe() .. "' )" )
+		self:NFCountFile( matchedFileName )
 
 		return
 
@@ -402,10 +430,27 @@ function PANEL:StatusChanged( strStatus )
 		local fileName = string.gsub( strStatus, "Downloading ", "" )
 
 		self:RunJavascript( "if ( window.DownloadingFile ) DownloadingFile( '" .. fileName:JavascriptSafe() .. "' )" )
+		self:NFCountFile( fileName )
 
 		return
 
 	end
+
+end
+
+function PANEL:NFCountFile( name )
+
+	local key = string.lower( string.Trim( name or "" ) )
+	if ( !self.nfNeed or !self.nfNeed[ key ] ) then return end
+
+	self.nfDone = self.nfDone or {}
+	if ( !self.nfDone[ key ] ) then
+		self.nfDone[ key ] = true
+		self.nfDoneN = ( self.nfDoneN or 0 ) + 1
+	end
+
+	self.nfCounting = true
+	self:RunJavascript( "if(window.nfSetCount) nfSetCount(" .. math.min( self.nfDoneN or 0, self.nfNeedN or 0 ) .. "," .. ( self.nfNeedN or 0 ) .. ")" )
 
 end
 
@@ -434,6 +479,9 @@ function PANEL:RefreshDownloadables()
 	self.Downloadables = GetDownloadables()
 	if ( !self.Downloadables ) then return end
 
+	self.nfNeed = self.nfNeed or {}
+	self.nfNeedN = self.nfNeedN or 0
+
 	local iDownloading = 0
 	local iFileCount = 0
 	for k, v in pairs( self.Downloadables ) do
@@ -442,8 +490,17 @@ function PANEL:RefreshDownloadables()
 		v = string.gsub( v, "%.ztmp", "" )
 		v = string.gsub( v, "\\", "/" )
 
-		iDownloading = iDownloading + self:FileNeedsDownload( v )
+		local iNeeds = self:FileNeedsDownload( v )
+		iDownloading = iDownloading + iNeeds
 		iFileCount = iFileCount + 1
+
+		if ( iNeeds == 1 ) then
+			local key = string.lower( v )
+			if ( !self.nfNeed[ key ] ) then
+				self.nfNeed[ key ] = true
+				self.nfNeedN = self.nfNeedN + 1
+			end
+		end
 
 	end
 
@@ -574,7 +631,7 @@ end
 
 do
 	local BG_FOLDER     = "materials/vuo_backgrounds"
-	local BG_EXTS       = { "*.png", "*.jpg", "*.jpeg" }
+	local BG_EXTS       = { "*.png", "*.jpg", "*.jpeg", "*.webm" }
 
 	local function vuoBackgrounds()
 		local out = {}
@@ -615,7 +672,7 @@ do
 		local parts = {}
 		for _, fn in ipairs( vuoBackgrounds() ) do
 			parts[ #parts + 1 ] = "{name:\"" .. string.gsub( string.StripExtension( fn ), "_", " " ):JavascriptSafe() ..
-								  "\",url:\"asset://garrysmod/" .. BG_FOLDER .. "/" .. fn .. "\"}"
+								  "\",url:\"" .. ( "asset://garrysmod/" .. BG_FOLDER .. "/" .. fn ):JavascriptSafe() .. "\"}"
 		end
 		local dparts = {}
 		for _, b in ipairs( vuoDefaultBackgrounds() ) do
@@ -815,8 +872,8 @@ do
 					on = cfg.bgOn,
 					opts = {
 						swap   = cfg.bgSwap,
-						anim   = ( not cfg.bgBlurOn and cfg.bganim ) or "none",
-						zoom   = ( not cfg.bgBlurOn and cfg.bganim and cfg.bganim ~= "none" ) and true or false,
+						anim   = cfg.bganim or "none",
+						zoom   = ( cfg.bganim and cfg.bganim ~= "none" ) and true or false,
 						cssmode = ( cfg.bgBlurOn and ( tonumber( cfg.bgBlur ) or 0 ) > 0 ) or false,
 						fade   = cfg.bgFade,
 					},
@@ -921,6 +978,19 @@ do
 		pcall( function()
 			pnlMainMenu:Call( string.format( "if(window.vuoGameState){vuoGameState(%s,%s);}",
 				loading and "true" or "false", ingame and "true" or "false" ) )
+		end )
+	end )
+end
+
+do
+	local last = nil
+	timer.Create( "VUO_MenuShown", 0.1, 0, function()
+		if ( not IsValid( pnlMainMenu ) ) then return end
+		local shown = not ( IsInGame() and isfunction( gui.IsGameUIVisible ) and not gui.IsGameUIVisible() )
+		if ( shown == last ) then return end
+		last = shown
+		pcall( function()
+			pnlMainMenu:Call( "if(window.vuoSetUiShown){vuoSetUiShown(" .. ( shown and "true" or "false" ) .. ");}" )
 		end )
 	end )
 end

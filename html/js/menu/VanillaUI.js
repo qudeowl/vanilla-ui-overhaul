@@ -8,22 +8,39 @@
         var _toggle = $.fn.toggle;
         var _hide   = $.fn.hide;
 
-        function nfFadeClose(el, ms) {
-            el.css('animation', 'none');
-            el.stop(true, true).fadeOut(ms, function() {
-                $(this).css('animation', '');
+        function nfFadeClose(el) {
+            el.each(function() {
+                var e = this;
+                if (e.classList.contains('vuo-pop-closing')) return;
+                e.classList.add('vuo-pop-closing');
+                if (window.vuoBadgeFit) window.vuoBadgeFit();
+                clearTimeout(e._vuoCloseT);
+                e._vuoCloseT = setTimeout(function() {
+                    e.classList.remove('vuo-pop-closing');
+                    _hide.call($(e));
+                }, 150);
             });
+        }
+        function nfCancelClose(e) {
+            clearTimeout(e._vuoCloseT);
+            e.classList.remove('vuo-pop-closing');
+        }
+        function nfPopDir(e) {
+            var r = e.getBoundingClientRect();
+            e.style.setProperty('--vuo-pop-dy', ((r.top + r.bottom) / 2 > (window.innerHeight || 1080) / 2 ? 8 : -8) + 'px');
         }
 
         $.fn.toggle = function() {
             if (arguments.length === 0 && this.is('ul.popup')) {
                 return this.each(function() {
                     var el = $(this);
-                    if (el.is(':visible')) {
-                        nfFadeClose(el, 450);
+                    if (el.is(':visible') && !this.classList.contains('vuo-pop-closing')) {
+                        nfFadeClose(el);
                     } else {
-                        el.css('animation', '');
+                        nfCancelClose(this);
                         el.stop(true, true).show();
+                        nfPopDir(this);
+                        if (window.vuoBadgeFit) requestAnimationFrame(window.vuoBadgeFit);
                     }
                 });
             }
@@ -32,9 +49,8 @@
 
         $.fn.hide = function() {
             if (arguments.length === 0 && this.is('ul.popup') && this.is(':visible')) {
-                var el = this;
-                el.each(function() { nfFadeClose($(this), 450); });
-                return el;
+                nfFadeClose(this);
+                return this;
             }
             return _hide.apply(this, arguments);
         };
@@ -265,8 +281,13 @@
         document.body.appendChild(btn);
         positionNewsBtn();
 
-        var _lastState = null;
+        var _lastState = null, vuoTickN = 0;
+        window.vuoUiHidden = false;
+        window.vuoSetUiShown = function(v){ window.vuoUiHidden = !v; vuoTickN = 0; vuoBgVideoTick(); };
         setInterval(function() {
+            vuoBgVideoTick();
+            if (vuoSt.open) vuoVidThumbScan();
+            if (window.vuoUiHidden && (++vuoTickN % 10) !== 0) return;
 
             var hash = window.location.hash;
             var onMain = (hash === '#/' || hash === '#' || hash === '');
@@ -296,6 +317,13 @@
                     var lgCode = vuoNavLang();
                     var lgName = nfLangNames[lgCode] || lgCode.toUpperCase();
                     if (lgSpan.textContent !== lgName) lgSpan.textContent = lgName;
+                    if (langBtn._vuoFlag !== lgCode) {
+                        langBtn._vuoFlag = lgCode;
+                        var lgOld = langBtn.querySelector(':scope > .vuo-flags'); if (lgOld) langBtn.removeChild(lgOld);
+                        var lgFl = vuoFlagsEl(lgCode); if (lgFl) langBtn.insertBefore(lgFl, langBtn.firstChild);
+                        langBtn.classList.toggle('vuo-lang-svg', !!lgFl);
+                        langBtn.classList.toggle('vuo-lang-dual', !!lgFl && lgFl.children.length > 1);
+                    }
                 }
                 langBtn.style.whiteSpace = 'nowrap';
 
@@ -343,6 +371,7 @@
                     if (!onMain) ll.style.display = 'none';
                     llOpen = onMain && (getComputedStyle(ll).display !== 'none');
                     if (llOpen) vuoPositionPanel(ll, langBtn);
+                    nfLangLabels();
                 }
 
                 langBtn.classList.toggle('nf-active', llOpen);
@@ -393,8 +422,8 @@
                     vuoMusic.btn.style.right = Math.round(5 + gW2 + VUO_NAV_GAP) + 'px';
                 }
                 if (onMain) {
-                    if (vuoSt.open) vuoPositionPanel(vuoSt.panel, vuoSt.btn);
-                    if (vuoMusic.open) { vuoMusicWide(); vuoPositionPanel(vuoMusic.panel, vuoMusic.btn); }
+                    if (vuoSt.open) { vuoStFitSegs(); vuoPositionPanel(vuoSt.panel, vuoSt.btn); }
+                    if (vuoMusic.open) { vuoMusicWide(); vuoMusicFitH(); vuoPositionPanel(vuoMusic.panel, vuoMusic.btn); }
                 }
                 vuoUpdTick(onMain);
                 vuoToastTick(onMain);
@@ -437,6 +466,7 @@
                 vPops[vp_i]._vuoWasOpen = vpOpen;
             }
             if (vPopOpened) vuoCloseTopPanels('popup');
+            vuoBadgeFit();
 
             var ubs = document.querySelectorAll('.ugc_settings_button');
             for (var ub_i = 0; ub_i < ubs.length; ub_i++) {
@@ -561,20 +591,23 @@
         no_tracks:     {'en':'No tracks found.','bg':'Няма намерени песни.','cs':'Žádné skladby.','da':'Ingen numre fundet.','de':'Keine Titel gefunden.','el':'Δεν βρέθηκαν κομμάτια.','en-pt':'No shanties found, arr.','es-es':'No se encontraron pistas.','et':'Lugusid ei leitud.','fi':'Kappaleita ei löytynyt.','fr':'Aucune piste trouvée.','he':'לא נמצאו שירים.','hr':'Nema pjesama.','hu':'Nincs találat.','it':'Nessun brano trovato.','ja':'トラックが見つかりません','ko':'트랙이 없습니다','lt':'Takelių nerasta.','nl':'Geen nummers gevonden.','no':'Ingen spor funnet.','pl':'Nie znaleziono utworów.','pt-br':'Nenhuma faixa encontrada.','pt-pt':'Nenhuma faixa encontrada.','ru':'Треки не найдены.','sk':'Žiadne skladby.','sv-se':'Inga spår hittades.','th':'ไม่พบเพลง','tr':'Parça bulunamadı.','uk':'Треки не знайдено.','vi':'Không tìm thấy bài hát.','zh-cn':'未找到曲目','zh-tw':'找不到曲目'},
         drop_audio:    {'en':'Drop {fmt} files into','bg':'Постави {fmt} файлове в','cs':'Vlož soubory {fmt} do','da':'Læg {fmt}-filer i','de':'{fmt}-Dateien ablegen in','el':'Βάλε αρχεία {fmt} στο','es-es':'Suelta archivos {fmt} en','et':'Aseta {fmt} failid kausta','fi':'Pudota {fmt}-tiedostot kansioon','fr':'Déposez des fichiers {fmt} dans','he':'הכנס קבצי {fmt} אל','hr':'Ubaci {fmt} datoteke u','hu':'Tegyél {fmt} fájlokat ide:','it':'Trascina file {fmt} in','ja':'{fmt} ファイルをここへ:','ko':'{fmt} 파일을 넣기:','lt':'Įkelk {fmt} failus į','nl':'Zet {fmt}-bestanden in','no':'Legg {fmt}-filer i','pl':'Umieść pliki {fmt} w','pt-br':'Coloque arquivos {fmt} em','pt-pt':'Coloca ficheiros {fmt} em','ru':'Закинь файлы {fmt} в','sk':'Vlož súbory {fmt} do','sv-se':'Lägg {fmt}-filer i','th':'วางไฟล์ {fmt} ใน','tr':'{fmt} dosyalarını şu klasöre bırak:','uk':'Поклади файли {fmt} до','vi':'Đặt tệp {fmt} vào','zh-cn':'将 {fmt} 文件放入','zh-tw':'將 {fmt} 檔案放入'},
         no_match:      {'en':'No tracks match your search.','bg':'Няма съвпадения.','cs':'Nic nenalezeno.','da':'Ingen match.','de':'Keine Treffer.','el':'Καμία αντιστοιχία.','en-pt':'No shanties match, arr.','es-es':'Ninguna pista coincide.','et':'Vasteid pole.','fi':'Ei osumia.','fr':'Aucune piste ne correspond.','he':'אין התאמות.','hr':'Nema podudaranja.','hu':'Nincs találat.','it':'Nessun brano corrisponde.','ja':'一致するトラックがありません','ko':'일치하는 트랙이 없습니다','lt':'Atitikmenų nėra.','nl':'Geen nummers gevonden.','no':'Ingen treff.','pl':'Brak pasujących utworów.','pt-br':'Nenhuma faixa corresponde.','pt-pt':'Nenhuma faixa corresponde.','ru':'Ничего не найдено.','sk':'Nič sa nenašlo.','sv-se':'Inga träffar.','th':'ไม่พบเพลงที่ตรงกัน','tr':'Aramanla eşleşen parça yok.','uk':'Нічого не знайдено.','vi':'Không có bài phù hợp.','zh-cn':'没有匹配的曲目','zh-tw':'沒有符合的曲目'},
+        st_search:     {'en':'Search…','bg':'Търсене…','cs':'Hledat…','da':'Søg…','de':'Suchen…','el':'Αναζήτηση…','en-pt':'Seek…','es-es':'Buscar…','et':'Otsi…','fi':'Hae…','fr':'Rechercher…','he':'חיפוש…','hr':'Pretraži…','hu':'Keresés…','it':'Cerca…','ja':'検索…','ko':'검색…','lt':'Ieškoti…','nl':'Zoeken…','no':'Søk…','pl':'Szukaj…','pt-br':'Pesquisar…','pt-pt':'Pesquisar…','ru':'Поиск…','sk':'Hľadať…','sv-se':'Sök…','th':'ค้นหา…','tr':'Ara…','uk':'Пошук…','vi':'Tìm kiếm…','zh-cn':'搜索…','zh-tw':'搜尋…'},
+        st_noresult:   {'en':'No matches','bg':'Няма съвпадения','cs':'Žádné výsledky','da':'Ingen resultater','de':'Keine Treffer','el':'Κανένα αποτέλεσμα','en-pt':'Nothin’ found','es-es':'Sin resultados','et':'Vasteid pole','fi':'Ei tuloksia','fr':'Aucun résultat','he':'אין תוצאות','hr':'Nema rezultata','hu':'Nincs találat','it':'Nessun risultato','ja':'該当なし','ko':'결과 없음','lt':'Nieko nerasta','nl':'Geen resultaten','no':'Ingen treff','pl':'Brak wyników','pt-br':'Nenhum resultado','pt-pt':'Sem resultados','ru':'Ничего не найдено','sk':'Žiadne výsledky','sv-se':'Inga träffar','th':'ไม่พบผลลัพธ์','tr':'Sonuç yok','uk':'Нічого не знайдено','vi':'Không có kết quả','zh-cn':'无匹配结果','zh-tw':'無相符結果'},
         copied:        {'en':'Copied! Paste it into your file manager\'s address bar','bg':'Копирано! Постави в адресната лента','cs':'Zkopírováno! Vlož do adresního řádku','da':'Kopieret! Indsæt i mappelinjen','de':'Kopiert! In die Ordner-Adressleiste einfügen','el':'Αντιγράφηκε! Επικόλλησε στη γραμμή φακέλου','en-pt':'Copied! Paste in yer chart bar, arr','es-es':'¡Copiado! Pega en la barra de carpetas','et':'Kopeeritud! Kleebi kausta ribale','fi':'Kopioitu! Liitä kansiopalkkiin','fr':'Copié ! Collez dans la barre de dossier','he':'הועתק! הדבק בשורת התיקייה','hr':'Kopirano! Zalijepi u adresnu traku','hu':'Másolva! Illeszd be a mappasávba','it':'Copiato! Incolla nella barra delle cartelle','ja':'コピーしました！フォルダーバーに貼り付け','ko':'복사됨! 폴더 주소창에 붙여넣기','lt':'Nukopijuota! Įklijuok į aplanko juostą','nl':'Gekopieerd! Plak in de adresbalk','no':'Kopiert! Lim inn i mappelinjen','pl':'Skopiowano! Wklej w pasku folderu','pt-br':'Copiado! Cole na barra de pastas','pt-pt':'Copiado! Cola na barra de pastas','ru':'Скопировано! Вставь в адресную строку папки','sk':'Skopírované! Vlož do adresného riadka','sv-se':'Kopierat! Klistra in i mappfältet','th':'คัดลอกแล้ว! วางในแถบโฟลเดอร์','tr':'Kopyalandı! Steam klasörü adres çubuğuna yapıştır','uk':'Скопійовано! Встав у адресний рядок','vi':'Đã sao chép! Dán vào thanh thư mục','zh-cn':'已复制！粘贴到文件夹地址栏','zh-tw':'已複製！貼上到資料夾位址列'},
         watch_yt:      {'en':'Watch on YouTube','bg':'Гледай в YouTube','cs':'Přehrát na YouTube','da':'Se på YouTube','de':'Auf YouTube ansehen','el':'Δες στο YouTube','en-pt':'Spy it on YeTube','es-es':'Ver en YouTube','et':"Vaata YouTube'is",'fi':'Katso YouTubesta','fr':'Voir sur YouTube','he':'צפה ביוטיוב','hr':'Gledaj na YouTubeu','hu':'Megnézés YouTube-on','it':'Guarda su YouTube','ja':'YouTubeで見る','ko':'YouTube에서 보기','lt':'Žiūrėti YouTube','nl':'Bekijk op YouTube','no':'Se på YouTube','pl':'Obejrzyj na YouTube','pt-br':'Assistir no YouTube','pt-pt':'Ver no YouTube','ru':'Смотреть на YouTube','sk':'Pozrieť na YouTube','sv-se':'Se på YouTube','th':'ดูบน YouTube','tr':"YouTube'da izle",'uk':'Дивитися на YouTube','vi':'Xem trên YouTube','zh-cn':'在 YouTube 观看','zh-tw':'在 YouTube 觀看'},
         tab_appear:    {'en':'Appearance','bg':'Външен вид','cs':'Vzhled','da':'Udseende','de':'Aussehen','el':'Εμφάνιση','en-pt':'Looks','es-es':'Apariencia','et':'Välimus','fi':'Ulkoasu','fr':'Apparence','he':'מראה','hr':'Izgled','hu':'Megjelenés','it':'Aspetto','ja':'外観','ko':'모양','lt':'Išvaizda','nl':'Uiterlijk','no':'Utseende','pl':'Wygląd','pt-br':'Aparência','pt-pt':'Aparência','ru':'Вид','sk':'Vzhľad','sv-se':'Utseende','th':'รูปลักษณ์','tr':'Görünüm','uk':'Вигляд','vi':'Giao diện','zh-cn':'外观','zh-tw':'外觀'},
         tab_bg:        {'en':'Background','bg':'Фон','cs':'Pozadí','da':'Baggrund','de':'Hintergrund','el':'Φόντο','en-pt':'Backdrop','es-es':'Fondo','et':'Taust','fi':'Tausta','fr':'Fond','he':'רקע','hr':'Pozadina','hu':'Háttér','it':'Sfondo','ja':'背景','ko':'배경','lt':'Fonas','nl':'Achtergrond','no':'Bakgrunn','pl':'Tło','pt-br':'Fundo','pt-pt':'Fundo','ru':'Фон','sk':'Pozadie','sv-se':'Bakgrund','th':'พื้นหลัง','tr':'Arka plan','uk':'Тло','vi':'Nền','zh-cn':'背景','zh-tw':'背景'},
         tab_layout:    {'en':'Layout','bg':'Подредба','cs':'Rozložení','el':'Διάταξη','es-es':'Diseño','et':'Paigutus','fi':'Asettelu','fr':'Disposition','he':'פריסה','hr':'Raspored','hu':'Elrendezés','ja':'レイアウト','ko':'레이아웃','lt':'Išdėstymas','nl':'Indeling','no':'Oppsett','pl':'Układ','ru':'Макет','sk':'Rozloženie','th':'เลย์เอาต์','tr':'Düzen','uk':'Макет','vi':'Bố cục','zh-cn':'布局','zh-tw':'版面'},
         made_by:       {'en':'Made by','bg':'Създадено от','cs':'Vytvořil','da':'Lavet af','de':'Erstellt von','el':'Δημιουργήθηκε από','en-pt':'Crafted by','es-es':'Creado por','et':'Autor','fi':'Tekijä','fr':'Créé par','he':'נוצר על ידי','hr':'Izradio','hu':'Készítette','it':'Creato da','ja':'制作','ko':'제작','lt':'Sukūrė','nl':'Gemaakt door','no':'Laget av','pl':'Autor','pt-br':'Feito por','pt-pt':'Feito por','ru':'Автор','sk':'Vytvoril','sv-se':'Skapad av','th':'สร้างโดย','tr':'Yapan','uk':'Автор','vi':'Thực hiện bởi','zh-cn':'制作者','zh-tw':'製作者'},
-        about_desc:    {'en':'A redesigned main menu. Choose your own fonts, backgrounds, music and layout.','bg':'Преработено главно меню. Избери свои шрифтове, фонове, музика и подредба.','cs':'Přepracované hlavní menu. Zvol si vlastní písma, pozadí, hudbu a rozložení.','da':'En redesignet hovedmenu. Vælg dine egne skrifttyper, baggrunde, musik og layout.','de':'Ein neu gestaltetes Hauptmenü. Wähle eigene Schriftarten, Hintergründe, Musik und Layouts.','el':'Ανασχεδιασμένο κεντρικό μενού. Διάλεξε δικές σου γραμματοσειρές, φόντα, μουσική και διάταξη.','en-pt':'A refitted main menu. Pick yer own fonts, backdrops, shanties and layout.','es-es':'Un menú principal rediseñado. Elige tus propias fuentes, fondos, música y diseño.','et':'Ümber kujundatud peamenüü. Vali oma fondid, taustad, muusika ja paigutus.','fi':'Uudistettu päävalikko. Valitse omat fontit, taustat, musiikki ja asettelu.','fr':'Un menu principal repensé. Choisissez vos polices, fonds, musiques et dispositions.','he':'תפריט ראשי מעוצב מחדש. בחר גופנים, רקעים, מוזיקה ופריסה משלך.','hr':'Redizajnirani glavni izbornik. Odaberi vlastite fontove, pozadine, glazbu i raspored.','hu':'Újratervezett főmenü. Válassz saját betűtípusokat, háttereket, zenét és elrendezést.','it':'Un menu principale ridisegnato. Scegli font, sfondi, musica e disposizione.','ja':'再デザインされたメインメニュー。フォント、背景、音楽、レイアウトを自由に選べます。','ko':'새롭게 디자인한 메인 메뉴. 글꼴, 배경, 음악, 레이아웃을 직접 고르세요.','lt':'Perkurtas pagrindinis meniu. Pasirink savo šriftus, fonus, muziką ir išdėstymą.','nl':'Een opnieuw ontworpen hoofdmenu. Kies je eigen lettertypen, achtergronden, muziek en indeling.','no':'En redesignet hovedmeny. Velg dine egne skrifttyper, bakgrunner, musikk og oppsett.','pl':'Przeprojektowane menu główne. Wybierz własne czcionki, tła, muzykę i układ.','pt-br':'Um menu principal redesenhado. Escolha suas próprias fontes, fundos, músicas e layout.','pt-pt':'Um menu principal redesenhado. Escolhe as tuas fontes, fundos, músicas e disposição.','ru':'Переработанное главное меню. Выбирай свои шрифты, фоны, музыку и макет.','sk':'Prepracované hlavné menu. Zvoľ si vlastné písma, pozadia, hudbu a rozloženie.','sv-se':'En omdesignad huvudmeny. Välj egna typsnitt, bakgrunder, musik och layout.','th':'เมนูหลักที่ออกแบบใหม่ เลือกฟอนต์ พื้นหลัง เพลง และเลย์เอาต์ได้เอง','tr':'Yeniden tasarlanmış bir ana menü. Yazı tiplerini, arka planları, müziği ve düzeni kendin seç.','uk':'Перероблене головне меню. Обирай власні шрифти, тла, музику та компонування.','vi':'Menu chính được thiết kế lại. Tự chọn phông chữ, hình nền, nhạc và bố cục.','zh-cn':'重新设计的主菜单。自由选择字体、背景、音乐和布局。','zh-tw':'重新設計的主選單。自由選擇字型、背景、音樂和版面。'},
-        gh_page:       {'en':'GitHub page','bg':'GitHub страница','cs':'Stránka na GitHubu','da':'GitHub-side','de':'GitHub-Seite','el':'Σελίδα GitHub','en-pt':'GitHub port','es-es':'Página de GitHub','et':'GitHubi leht','fi':'GitHub-sivu','fr':'Page GitHub','he':'עמוד GitHub','hr':'GitHub stranica','hu':'GitHub oldal','it':'Pagina GitHub','ja':'GitHub ページ','ko':'GitHub 페이지','lt':'GitHub puslapis','nl':'GitHub-pagina','no':'GitHub-side','pl':'Strona GitHub','pt-br':'Página do GitHub','pt-pt':'Página do GitHub','ru':'Страница GitHub','sk':'Stránka na GitHube','sv-se':'GitHub-sida','th':'หน้า GitHub','tr':'GitHub sayfası','uk':'Сторінка GitHub','vi':'Trang GitHub','zh-cn':'GitHub 页面','zh-tw':'GitHub 頁面'},
-        steam_page:    {'en':'Steam page','bg':'Steam страница','cs':'Stránka na Steamu','da':'Steam-side','de':'Steam-Seite','el':'Σελίδα Steam','en-pt':'Steam port','es-es':'Página de Steam','et':'Steami leht','fi':'Steam-sivu','fr':'Page Steam','he':'עמוד Steam','hr':'Steam stranica','hu':'Steam oldal','it':'Pagina Steam','ja':'Steam ページ','ko':'Steam 페이지','lt':'Steam puslapis','nl':'Steam-pagina','no':'Steam-side','pl':'Strona Steam','pt-br':'Página da Steam','pt-pt':'Página da Steam','ru':'Страница Steam','sk':'Stránka na Steame','sv-se':'Steam-sida','th':'หน้า Steam','tr':'Steam sayfası','uk':'Сторінка Steam','vi':'Trang Steam','zh-cn':'Steam 页面','zh-tw':'Steam 頁面'},
+        about_desc:    {'en':'A redesigned main menu. Pick your own layout, fonts, backgrounds and music.','bg':'Преработено главно меню. Избери своя подредба, шрифтове, фонове и музика.','cs':'Přepracované hlavní menu. Zvol si vlastní rozložení, písma, pozadí a hudbu.','da':'En redesignet hovedmenu. Vælg dit eget layout, skrifttyper, baggrunde og musik.','de':'Ein neu gestaltetes Hauptmenü. Wähle dein eigenes Layout, Schriftarten, Hintergründe und Musik.','el':'Ανασχεδιασμένο κεντρικό μενού. Διάλεξε δική σου διάταξη, γραμματοσειρές, φόντα και μουσική.','en-pt':'A refitted main menu. Pick yer own layout, fonts, backdrops and shanties.','es-es':'Un menú principal rediseñado. Elige tu propio diseño, fuentes, fondos y música.','et':'Ümber kujundatud peamenüü. Vali oma paigutus, fondid, taustad ja muusika.','fi':'Uudistettu päävalikko. Valitse oma asettelu, fontit, taustat ja musiikki.','fr':'Un menu principal repensé. Choisissez votre disposition, vos polices, vos fonds et votre musique.','he':'תפריט ראשי מעוצב מחדש. בחר פריסה, גופנים, רקעים ומוזיקה משלך.','hr':'Redizajnirani glavni izbornik. Odaberi vlastiti raspored, fontove, pozadine i glazbu.','hu':'Újratervezett főmenü. Válassz saját elrendezést, betűtípusokat, háttereket és zenét.','it':'Un menu principale ridisegnato. Scegli disposizione, font, sfondi e musica.','ja':'再デザインされたメインメニュー。レイアウト、フォント、背景、音楽を自由に選べます。','ko':'새롭게 디자인한 메인 메뉴. 레이아웃, 글꼴, 배경, 음악을 직접 고르세요.','lt':'Perkurtas pagrindinis meniu. Pasirink savo išdėstymą, šriftus, fonus ir muziką.','nl':'Een opnieuw ontworpen hoofdmenu. Kies je eigen indeling, lettertypen, achtergronden en muziek.','no':'En redesignet hovedmeny. Velg ditt eget oppsett, skrifttyper, bakgrunner og musikk.','pl':'Przeprojektowane menu główne. Wybierz własny układ, czcionki, tła i muzykę.','pt-br':'Um menu principal redesenhado. Escolha seu próprio layout, fontes, fundos e músicas.','pt-pt':'Um menu principal redesenhado. Escolhe a tua disposição, fontes, fundos e músicas.','ru':'Переработанное главное меню. Выбирай свой макет, шрифты, фоны и музыку.','sk':'Prepracované hlavné menu. Zvoľ si vlastné rozloženie, písma, pozadia a hudbu.','sv-se':'En omdesignad huvudmeny. Välj egen layout, typsnitt, bakgrunder och musik.','th':'เมนูหลักที่ออกแบบใหม่ เลือกเลย์เอาต์ ฟอนต์ พื้นหลัง และเพลงได้เอง','tr':'Yeniden tasarlanmış bir ana menü. Düzeni, yazı tiplerini, arka planları ve müziği istediğin gibi seç.','uk':'Перероблене головне меню. Обирай власне компонування, шрифти, тла та музику.','vi':'Menu chính được thiết kế lại. Tự chọn bố cục, phông chữ, hình nền và nhạc.','zh-cn':'重新设计的主菜单。自由选择布局、字体、背景和音乐。','zh-tw':'重新設計的主選單。自由選擇版面、字型、背景和音樂。'},
+        about_thanks:  {'en':'Thanks for all the support so far!','bg':'Благодаря за цялата подкрепа досега!','cs':'Díky za veškerou dosavadní podporu!','da':'Tak for al støtten indtil nu!','de':'Danke für all die Unterstützung bisher!','el':'Ευχαριστώ για όλη τη στήριξη μέχρι τώρα!','en-pt':'Thanks fer all the support so far, mateys!','es-es':'¡Gracias por todo el apoyo hasta ahora!','et':'Aitäh kogu senise toetuse eest!','fi':'Kiitos kaikesta tuesta tähän asti!','fr':'Merci pour tout votre soutien jusqu\'ici !','he':'תודה על כל התמיכה עד היום!','hr':'Hvala na svoj dosadašnjoj podršci!','hu':'Köszönöm az eddigi támogatást!','it':'Grazie per tutto il supporto finora!','ja':'これまでの応援、本当にありがとうございます！','ko':'지금까지 보내주신 응원에 감사드립니다!','lt':'Ačiū už visą iki šiol suteiktą palaikymą!','nl':'Bedankt voor alle steun tot nu toe!','no':'Takk for all støtten så langt!','pl':'Dziękuję za całe dotychczasowe wsparcie!','pt-br':'Obrigado por todo o apoio até agora!','pt-pt':'Obrigado por todo o apoio até agora!','ru':'Спасибо за всю поддержку!','sk':'Ďakujem za všetku doterajšiu podporu!','sv-se':'Tack för allt stöd hittills!','th':'ขอบคุณสำหรับการสนับสนุนทั้งหมดที่ผ่านมา!','tr':'Bugüne kadarki tüm desteğiniz için teşekkürler!','uk':'Дякую за всю підтримку!','vi':'Cảm ơn mọi người đã ủng hộ suốt thời gian qua!','zh-cn':'感谢一直以来的支持！','zh-tw':'感謝一直以來的支持！'},
+        support:       {'en':'Support','bg':'Подкрепа','cs':'Podpořit','da':'Støt','de':'Unterstützen','el':'Υποστήριξη','en-pt':'Doubloons','es-es':'Apoyar','et':'Toeta','fi':'Tue','fr':'Soutenir','he':'תמיכה','hr':'Podrži','hu':'Támogatás','it':'Supporta','ja':'支援','ko':'후원','lt':'Paremti','nl':'Steunen','no':'Støtt','pl':'Wesprzyj','pt-br':'Apoiar','pt-pt':'Apoiar','ru':'Поддержать','sk':'Podporiť','sv-se':'Stöd','th':'สนับสนุน','tr':'Destek','uk':'Підтримати','vi':'Ủng hộ','zh-cn':'支持','zh-tw':'支持'},
         tab_about:     {'en':'About','bg':'Относно','cs':'Info','da':'Om','de':'Info','el':'Σχετικά','es-es':'Acerca de','et':'Teave','fi':'Tietoja','fr':'À propos','he':'אודות','hr':'Info','hu':'Névjegy','it':'Info','ja':'情報','ko':'정보','lt':'Apie','nl':'Over','no':'Om','pl':'Info','pt-br':'Sobre','pt-pt':'Sobre','ru':'О моде','sk':'Info','sv-se':'Om','th':'เกี่ยวกับ','tr':'Hakkında','uk':'Про мод','vi':'Giới thiệu','zh-cn':'关于','zh-tw':'關於'},
         panel_op:      {'en':'Panel opacity','bg':'Непрозрачност на панелите','cs':'Neprůhlednost panelů','da':'Panelernes dækkeevne','de':'Panel-Deckkraft','el':'Αδιαφάνεια πάνελ','es-es':'Opacidad de paneles','et':'Paneelide läbipaistmatus','fi':'Paneelien peittävyys','fr':'Opacité des panneaux','he':'אטימות לוחות','hr':'Neprozirnost ploča','hu':'Panelek átlátszatlansága','it':'Opacità pannelli','ja':'パネルの不透明度','ko':'패널 불투명도','lt':'Skydelių neskaidrumas','nl':'Paneeldekking','no':'Panelenes dekkevne','pl':'Krycie paneli','pt-br':'Opacidade dos painéis','pt-pt':'Opacidade dos painéis','ru':'Непрозрачность панелей','sk':'Nepriehľadnosť panelov','sv-se':'Panelernas opacitet','th':'ความทึบของแผง','tr':'Panel opaklığı','uk':'Непрозорість панелей','vi':'Độ mờ đục bảng','zh-cn':'面板不透明度','zh-tw':'面板不透明度'},
         bg_dim:        {'en':'Background dim','bg':'Затъмняване','cs':'Ztmavení pozadí','da':'Dæmp baggrund','de':'Abdunklung','el':'Σκοτείνιασμα','en-pt':'Dim the backdrop','es-es':'Oscurecer fondo','et':'Tausta tumendus','fi':'Taustan himmennys','fr':'Assombrissement','he':'עמעום רקע','hr':'Zatamnjenje','hu':'Háttér sötétítés','it':'Oscura sfondo','ja':'背景の暗さ','ko':'배경 어둡기','lt':'Fono tamsinimas','nl':'Achtergrond dimmen','no':'Demp bakgrunn','pl':'Przyciemnienie tła','pt-br':'Escurecer fundo','pt-pt':'Escurecer fundo','ru':'Затемнение фона','sk':'Stmavenie pozadia','sv-se':'Dämpa bakgrund','th':'ความมืดพื้นหลัง','tr':'Arka plan karartma','uk':'Затемнення тла','vi':'Làm tối nền','zh-cn':'背景变暗','zh-tw':'背景變暗'},
         accent1:       {'en':'Primary','bg':'Основен','cs':'Hlavní','da':'Primær','de':'Primär','el':'Κύριο','en-pt':'First','es-es':'Principal','et':'Põhi','fi':'Pää','fr':'Principale','he':'ראשי','hr':'Glavna','hu':'Elsődleges','it':'Primario','ja':'メイン','ko':'기본','lt':'Pagrindinė','nl':'Primair','no':'Primær','pl':'Główny','pt-br':'Primária','pt-pt':'Primária','ru':'Основной','sk':'Hlavná','sv-se':'Primär','th':'หลัก','tr':'Birincil','uk':'Основний','vi':'Chính','zh-cn':'主色','zh-tw':'主色'},
         accent2:       {'en':'Secondary','bg':'Втори','cs':'Vedlejší','da':'Sekundær','de':'Sekundär','el':'Δεύτερο','en-pt':'Second','es-es':'Secundario','et':'Lisa','fi':'Lisä','fr':'Secondaire','he':'משני','hr':'Sporedna','hu':'Másodlagos','it':'Secondario','ja':'サブ','ko':'보조','lt':'Antrinė','nl':'Secundair','no':'Sekundær','pl':'Dodatkowy','pt-br':'Secundária','pt-pt':'Secundária','ru':'Второй','sk':'Vedľajšia','sv-se':'Sekundär','th':'รอง','tr':'İkincil','uk':'Другий','vi':'Phụ','zh-cn':'次色','zh-tw':'次色'},
+        tip:           {'en':'Tip','bg':'Съвет','cs':'Tip','da':'Tip','de':'Tipp','el':'Συμβουλή','en-pt':'Hint','es-es':'Consejo','et':'Vihje','fi':'Vinkki','fr':'Astuce','he':'טיפ','hr':'Savjet','hu':'Tipp','it':'Suggerimento','ja':'ヒント','ko':'팁','lt':'Patarimas','nl':'Tip','no':'Tips','pl':'Wskazówka','pt-br':'Dica','pt-pt':'Dica','ru':'Совет','sk':'Tip','sv-se':'Tips','th':'เคล็ดลับ','tr':'İpucu','uk':'Порада','vi':'Mẹo','zh-cn':'提示','zh-tw':'提示'},
         one_color:     {'en':'Use one color','bg':'Един цвят','cs':'Jedna barva','da':'Brug én farve','de':'Nur eine Farbe','el':'Ένα χρώμα','es-es':'Usar un solo color','et':'Ühe värviga','fi':'Käytä yhtä väriä','fr':'Une seule couleur','he':'צבע אחד','hr':'Jedna boja','hu':'Egy szín','it':'Usa un solo colore','ja':'単色にする','ko':'한 가지 색 사용','lt':'Viena spalva','nl':'Eén kleur gebruiken','no':'Bruk én farge','pl':'Jeden kolor','pt-br':'Usar uma só cor','pt-pt':'Usar uma só cor','ru':'Один цвет','sk':'Jedna farba','sv-se':'Använd en färg','th':'ใช้สีเดียว','tr':'Tek renk kullan','uk':'Один колір','vi':'Dùng một màu','zh-cn':'使用单色','zh-tw':'使用單色'},
         font:          {'en':'Font','bg':'Шрифт','cs':'Písmo','da':'Skrifttype','de':'Schriftart','el':'Γραμματοσειρά','es-es':'Fuente','fi':'Fontti','fr':'Police','he':'גופן','hu':'Betűtípus','ja':'フォント','ko':'글꼴','lt':'Šriftas','nl':'Lettertype','no':'Skrift','pl':'Czcionka','pt-br':'Fonte','pt-pt':'Fonte','ru':'Шрифт','sk':'Písmo','sv-se':'Typsnitt','th':'ฟอนต์','tr':'Yazı tipi','uk':'Шрифт','vi':'Phông chữ','zh-cn':'字体','zh-tw':'字型'},
         ui_scale:      {'en':'UI scale','bg':'Мащаб','cs':'Měřítko rozhraní','da':'UI-skalering','de':'UI-Skalierung','el':'Κλίμακα UI','es-es':'Escala de la interfaz','et':'Liidese suurus','fi':'Käyttöliittymän koko','fr':'Échelle de l’interface','he':'קנה מידה','hr':'Veličina sučelja','hu':'Felület mérete','it':'Scala interfaccia','ja':'UIの拡大率','ko':'UI 크기','lt':'Sąsajos mastelis','nl':'UI-schaal','no':'UI-skalering','pl':'Skala interfejsu','pt-br':'Escala da interface','pt-pt':'Escala da interface','ru':'Масштаб интерфейса','sk':'Mierka rozhrania','sv-se':'UI-skala','th':'ขนาด UI','tr':'Arayüz ölçeği','uk':'Масштаб інтерфейсу','vi':'Tỷ lệ giao diện','zh-cn':'界面缩放','zh-tw':'介面縮放'},
@@ -586,33 +619,36 @@
         reset:         {'en':'Reset','bg':'Нулирай','cs':'Obnovit','da':'Nulstil','de':'Zurücksetzen','el':'Επαναφορά','es-es':'Restablecer','et':'Lähtesta','fi':'Palauta','fr':'Réinitialiser','he':'אפס','hr':'Vrati','hu':'Visszaállít','it':'Ripristina','ja':'リセット','ko':'초기화','lt':'Atstatyti','nl':'Herstel','no':'Tilbakestill','pl':'Resetuj','pt-br':'Redefinir','pt-pt':'Repor','ru':'Сброс','sk':'Obnoviť','sv-se':'Återställ','th':'รีเซ็ต','tr':'Sıfırla','uk':'Скинути','vi':'Đặt lại','zh-cn':'重置','zh-tw':'重置'},
         enable_music:  {'en':'Enable music player','bg':'Музикален плеър','cs':'Hudební přehrávač','da':'Musikafspiller','de':'Musikplayer','el':'Πρόγραμμα μουσικής','en-pt':'Shanty player','es-es':'Reproductor','et':'Muusikamängija','fi':'Musiikkisoitin','fr':'Lecteur de musique','he':'נגן מוזיקה','hr':'Reproduktor glazbe','hu':'Zenelejátszó','it':'Lettore musicale','ja':'音楽プレーヤー','ko':'음악 플레이어','lt':'Muzikos grotuvas','nl':'Muziekspeler','no':'Musikkspiller','pl':'Odtwarzacz muzyki','pt-br':'Player de música','pt-pt':'Leitor de música','ru':'Музыкальный плеер','sk':'Hudobný prehrávač','sv-se':'Musikspelare','th':'เครื่องเล่นเพลง','tr':'Müzik çalar','uk':'Музичний плеєр','vi':'Trình phát nhạc','zh-cn':'音乐播放器','zh-tw':'音樂播放器'},
         custom_sounds: {'en':'Portal 2 UI sounds','bg':'Portal 2 UI звуци','cs':'Zvuky UI z Portal 2','da':'Portal 2 UI-lyde','de':'Portal-2-UI-Sounds','el':'Ήχοι UI Portal 2','en-pt':'Portal 2 sounds, arr','es-es':'Sonidos UI de Portal 2','et':'Portal 2 UI helid','fi':'Portal 2 UI-äänet','fr':'Sons UI de Portal 2','he':'צלילי ממשק Portal 2','hr':'Portal 2 UI zvukovi','hu':'Portal 2 UI hangok','it':'Suoni UI di Portal 2','ja':'Portal 2 のUI音','ko':'Portal 2 UI 사운드','lt':'Portal 2 UI garsai','nl':'Portal 2 UI-geluiden','no':'Portal 2 UI-lyder','pl':'Dźwięki UI z Portal 2','pt-br':'Sons de UI do Portal 2','pt-pt':'Sons de UI do Portal 2','ru':'Звуки UI из Portal 2','sk':'Zvuky UI z Portal 2','sv-se':'Portal 2 UI-ljud','th':'เสียง UI จาก Portal 2','tr':'Portal 2 arayüz sesleri','uk':'Звуки UI з Portal 2','vi':'Âm thanh UI Portal 2','zh-cn':'Portal 2 界面音效','zh-tw':'Portal 2 介面音效'},
-        sounds_default:{'en':"Portal 2's menu sounds are used by default.",'bg':'По подразбиране се използват звуците от менюто на Portal 2.','cs':'Ve výchozím nastavení se používají zvuky menu z Portal 2.','da':'Som standard bruges menulydene fra Portal 2.','de':'Standardmäßig werden die Menü-Sounds aus Portal 2 verwendet.','el':'Από προεπιλογή χρησιμοποιούνται οι ήχοι μενού του Portal 2.','en-pt':"Portal 2's menu sounds be used by default, matey.",'es-es':'Por defecto se usan los sonidos del menú de Portal 2.','et':'Vaikimisi kasutatakse Portal 2 menüü helisid.','fi':'Oletuksena käytetään Portal 2:n valikkoääniä.','fr':'Par défaut, les sons de menu de Portal 2 sont utilisés.','he':'כברירת מחדל נעשה שימוש בצלילי התפריט של Portal 2.','hr':'Prema zadanim postavkama koriste se zvukovi izbornika iz Portal 2.','hu':'Alapértelmezetten a Portal 2 menühangjai szólnak.','it':'Per impostazione predefinita vengono usati i suoni del menu di Portal 2.','ja':'既定では Portal 2 のメニュー音を使用します。','ko':'기본적으로 Portal 2의 메뉴 사운드를 사용합니다.','lt':'Pagal numatytuosius nustatymus naudojami Portal 2 meniu garsai.','nl':'Standaard worden de menugeluiden van Portal 2 gebruikt.','no':'Som standard brukes menylydene fra Portal 2.','pl':'Domyślnie używane są dźwięki menu z Portal 2.','pt-br':'Por padrão, são usados os sons de menu do Portal 2.','pt-pt':'Por predefinição, são usados os sons de menu do Portal 2.','ru':'По умолчанию используются звуки меню из Portal 2.','sk':'Predvolene sa používajú zvuky menu z Portal 2.','sv-se':'Som standard används menyljuden från Portal 2.','th':'ค่าเริ่มต้นจะใช้เสียงเมนูจาก Portal 2','tr':'Varsayılan olarak Portal 2 menü sesleri kullanılır.','uk':'За замовчуванням використовуються звуки меню з Portal 2.','vi':'Mặc định sử dụng âm thanh menu của Portal 2.','zh-cn':'默认使用 Portal 2 的菜单音效。','zh-tw':'預設使用 Portal 2 的選單音效。'},
+        drop_sounds:   {'en':'Drop sounds named hover, click and back into','bg':'Постави звуци с имена hover, click и back в','cs':'Vlož zvuky pojmenované hover, click a back do','da':'Læg lyde med navnene hover, click og back i','de':'Sounds namens hover, click und back ablegen in','el':'Βάλε ήχους με ονόματα hover, click και back στο','en-pt':"Drop sounds named hover, click an' back in",'es-es':'Suelta sonidos llamados hover, click y back en','et':'Aseta helid nimedega hover, click ja back kausta','fi':'Pudota äänet nimillä hover, click ja back kansioon','fr':'Déposez des sons nommés hover, click et back dans','he':'הכנס צלילים בשמות hover, click ו-back אל','hr':'Ubaci zvukove nazvane hover, click i back u','hu':'hover, click és back nevű hangok ide:','it':'Trascina suoni chiamati hover, click e back in','ja':'hover・click・back という名前の音をここへ:','ko':'hover, click, back 이름의 사운드 넣기:','lt':'Įkelk garsus pavadinimais hover, click ir back į','nl':'Zet geluiden met de namen hover, click en back in','no':'Legg lyder med navnene hover, click og back i','pl':'Umieść dźwięki o nazwach hover, click i back w','pt-br':'Coloque sons chamados hover, click e back em','pt-pt':'Coloca sons chamados hover, click e back em','ru':'Закинь звуки с именами hover, click и back в','sk':'Vlož zvuky s názvami hover, click a back do','sv-se':'Lägg ljud med namnen hover, click och back i','th':'วางเสียงชื่อ hover, click และ back ใน','tr':'Sesleri hover, click ve back adıyla şuraya bırak:','uk':'Поклади звуки з назвами hover, click і back до','vi':'Đặt âm thanh tên hover, click và back vào','zh-cn':'将名为 hover、click、back 的音效放入','zh-tw':'將名為 hover、click、back 的音效放入'},
+        drop_fonts:    {'en':'Drop fonts into','bg':'Постави шрифтове в','cs':'Vlož písma do','da':'Læg skrifttyper i','de':'Schriftarten ablegen in','el':'Βάλε γραμματοσειρές στο','en-pt':"Drop yer letterin' in",'es-es':'Suelta fuentes en','et':'Aseta fondid kausta','fi':'Pudota fontit kansioon','fr':'Déposez des polices dans','he':'הכנס גופנים אל','hr':'Ubaci fontove u','hu':'Betűtípusok ide:','it':'Trascina font in','ja':'フォントをここへ:','ko':'글꼴 넣기:','lt':'Įkelk šriftus į','nl':'Zet lettertypen in','no':'Legg skrifttyper i','pl':'Umieść czcionki w','pt-br':'Coloque fontes em','pt-pt':'Coloca tipos de letra em','ru':'Закинь шрифты в','sk':'Vlož písma do','sv-se':'Lägg typsnitt i','th':'วางฟอนต์ใน','tr':'Fontları şuraya bırak:','uk':'Поклади шрифти до','vi':'Đặt phông chữ vào','zh-cn':'将字体放入','zh-tw':'將字型放入'},
         np_toast:      {'en':'Now playing popup','bg':'Известие за песента','cs':'Oznámení o skladbě','da':'Besked om nummeret','de':'Hinweis zum aktuellen Titel','el':'Ειδοποίηση κομματιού','es-es':'Aviso de la canción','et':'Loo teavitus','fi':'Nyt soi -ilmoitus','fr':'Notification du titre','he':'התראה על השיר','hr':'Obavijest o pjesmi','hu':'Most szól értesítés','it':'Avviso del brano','ja':'再生中の通知','ko':'재생 중 알림','lt':'Pranešimas apie dainą','nl':'Melding van het nummer','no':'Varsel om sangen','pl':'Powiadomienie o utworze','pt-br':'Aviso da música','pt-pt':'Aviso da música','ru':'Уведомление о треке','sk':'Oznámenie o skladbe','sv-se':'Avisering om låten','th':'แจ้งเตือนเพลงที่เล่น','tr':'Şimdi çalıyor bildirimi','uk':'Сповіщення про трек','vi':'Thông báo bài hát','zh-cn':'正在播放提示','zh-tw':'正在播放提示'},
+        show_tips:     {'en':'Show tips','bg':'Показвай съвети','cs':'Zobrazit tipy','da':'Vis tips','de':'Tipps anzeigen','el':'Εμφάνιση συμβουλών','en-pt':'Show hints','es-es':'Mostrar consejos','et':'Näita vihjeid','fi':'Näytä vinkit','fr':'Afficher les astuces','he':'הצג טיפים','hr':'Prikaži savjete','hu':'Tippek megjelenítése','it':'Mostra suggerimenti','ja':'ヒントを表示','ko':'팁 표시','lt':'Rodyti patarimus','nl':'Tips tonen','no':'Vis tips','pl':'Pokazuj wskazówki','pt-br':'Mostrar dicas','pt-pt':'Mostrar dicas','ru':'Показывать советы','sk':'Zobraziť tipy','sv-se':'Visa tips','th':'แสดงเคล็ดลับ','tr':'İpuçlarını göster','uk':'Показувати поради','vi':'Hiện mẹo','zh-cn':'显示提示','zh-tw':'顯示提示'},
         stop_on_join:  {'en':'Stop music when joining','bg':'Спри при влизане','cs':'Zastavit při připojení','da':'Stop ved tilslutning','de':'Beim Beitreten stoppen','el':'Διακοπή κατά τη σύνδεση','en-pt':'Belay the shanty when boardin\'','es-es':'Parar al entrar','et':'Peata liitumisel','fi':'Pysäytä liityttäessä','fr':'Arrêter en rejoignant','he':'עצור בהצטרפות','hr':'Zaustavi pri ulasku','hu':'Leállítás csatlakozáskor','it':'Ferma all\'ingresso','ja':'参加時に停止','ko':'접속 시 정지','lt':'Sustabdyti prisijungus','nl':'Stoppen bij deelnemen','no':'Stopp ved tilkobling','pl':'Zatrzymaj przy dołączaniu','pt-br':'Parar ao entrar','pt-pt':'Parar ao entrar','ru':'Стоп при входе','sk':'Zastaviť pri pripojení','sv-se':'Stoppa vid anslutning','th':'หยุดเมื่อเข้าร่วม','tr':'Katılırken durdur','uk':'Стоп при вході','vi':'Dừng khi tham gia','zh-cn':'加入时停止','zh-tw':'加入時停止'},
-        sounds_hint:   {'en':'Drop your own {snd} sounds into','bg':'Постави свои {snd} звуци в','cs':'Vlož vlastní zvuky {snd} do','da':'Læg dine egne {snd}-lyde i','de':'Eigene {snd}-Sounds ablegen in','el':'Βάλε τους ήχους {snd} στο','en-pt':'Stow yer {snd} sounds in','es-es':'Coloca tus sonidos {snd} en','et':'Aseta oma {snd} helid kausta','fi':'Pudota omat {snd}-äänet kansioon','fr':'Déposez vos sons {snd} dans','he':'הכנס צלילי {snd} משלך אל','hr':'Ubaci svoje {snd} zvukove u','hu':'Tedd a saját {snd} hangjaid ide:','it':'Metti i tuoi suoni {snd} in','ja':'自分の{snd}音をここへ:','ko':'나만의 {snd} 사운드를 넣기:','lt':'Įkelk savo {snd} garsus į','nl':'Zet je eigen {snd}-geluiden in','no':'Legg egne {snd}-lyder i','pl':'Umieść własne dźwięki {snd} w','pt-br':'Coloque seus sons {snd} em','pt-pt':'Coloca os teus sons {snd} em','ru':'Положи свои звуки {snd} в','sk':'Vlož vlastné zvuky {snd} do','sv-se':'Lägg egna {snd}-ljud i','th':'วางไฟล์เสียง {snd} ของคุณใน','tr':'Kendi {snd} seslerini şu klasöre bırak:','uk':'Поклади свої звуки {snd} до','vi':'Đặt âm thanh {snd} của bạn vào','zh-cn':'将自定义{snd}音效放入','zh-tw':'將自訂{snd}音效放入'},
         animation:     {'en':'Animation','bg':'Анимация','cs':'Animace','el':'Κίνηση','es-es':'Animación','et':'Animatsioon','fi':'Animaatio','he':'אנימציה','hr':'Animacija','hu':'Animáció','it':'Animazione','ja':'アニメーション','ko':'애니메이션','lt':'Animacija','nl':'Animatie','no':'Animasjon','pl':'Animacja','pt-br':'Animação','pt-pt':'Animação','ru':'Анимация','sk':'Animácia','sv-se':'Animering','th':'แอนิเมชัน','tr':'Animasyon','uk':'Анімація','vi':'Hoạt ảnh','zh-cn':'动画','zh-tw':'動畫'},
         an_none:       {'en':'None','bg':'Без','cs':'Žádná','da':'Ingen','de':'Keine','el':'Καμία','es-es':'No','et':'Puudub','fi':'Ei','fr':'Aucune','he':'ללא','hr':'Bez','hu':'Nincs','it':'No','ja':'なし','ko':'없음','lt':'Nėra','nl':'Geen','no':'Ingen','pl':'Brak','pt-br':'Não','pt-pt':'Não','ru':'Нет','sk':'Žiadna','sv-se':'Ingen','th':'ไม่มี','tr':'Yok','uk':'Немає','vi':'Không','zh-cn':'无','zh-tw':'無'},
-        an_zoom:       {'en':'Zoom','bg':'Зум','el':'Ζουμ','he':'זום','ja':'ズーム','ko':'줌','ru':'Зум','uk':'Зум','th':'ซูม','zh-cn':'缩放','zh-tw':'縮放'},
-        an_pan:        {'en':'Pan','he':'הזזה','ja':'パン','ko':'팬','ru':'Сдвиг','uk':'Зсув','th':'แพน','zh-cn':'平移','zh-tw':'平移'},
+        an_zoom:       {'en':'Zoom','bg':'Зум','cs':'Přiblížení','da':'Zoom','de':'Zoom','el':'Ζουμ','en-pt':'Spyglass','es-es':'Zoom','et':'Suum','fi':'Zoomaus','fr':'Zoom','he':'זום','hr':'Zumiranje','hu':'Nagyítás','it':'Zoom','ja':'ズーム','ko':'줌','lt':'Priartinti','nl':'Zoom','no':'Zoom','pl':'Zbliżenie','pt-br':'Zoom','pt-pt':'Zoom','ru':'Зум','sk':'Priblíženie','sv-se':'Zoom','th':'ซูม','tr':'Yaklaşma','uk':'Зум','vi':'Thu phóng','zh-cn':'缩放','zh-tw':'縮放'},
+        an_pan:        {'en':'Pan','bg':'Изместване','cs':'Posun','da':'Panorering','de':'Schwenk','el':'Μετατόπιση','en-pt':"Sweepin'",'es-es':'Desplazar','et':'Nihe','fi':'Panorointi','fr':'Balayage','he':'הזזה','hr':'Pomicanje','hu':'Pásztázás','it':'Panoramica','ja':'パン','ko':'팬','lt':'Slinkti','nl':'Pannen','no':'Panorering','pl':'Przesuw','pt-br':'Deslizar','pt-pt':'Deslizar','ru':'Сдвиг','sk':'Posun','sv-se':'Panorera','th':'แพน','tr':'Kayma','uk':'Зсув','vi':'Lia','zh-cn':'平移','zh-tw':'平移'},
         an_float:      {'en':'Float','bg':'Плаване','cs':'Vznos','da':'Svæv','de':'Schweben','el':'Αιώρηση','en-pt':"Driftin'",'es-es':'Flotar','et':'Hõljuv','fi':'Leijunta','fr':'Flottant','he':'ריחוף','hr':'Lebdenje','hu':'Lebegés','it':'Fluttua','ja':'浮遊','ko':'부유','lt':'Pleventi','nl':'Zwevend','no':'Svev','pl':'Dryf','pt-br':'Flutuar','pt-pt':'Flutuar','ru':'Парение','sk':'Vznos','sv-se':'Sväva','th':'ลอย','tr':'Süzülme','uk':'Ширяння','vi':'Lơ lửng','zh-cn':'漂浮','zh-tw':'漂浮'},
         swap_interval: {'en':'Swap interval','bg':'Интервал на смяна','cs':'Interval střídání','da':'Skifteinterval','de':'Wechselintervall','el':'Διάστημα εναλλαγής','es-es':'Intervalo de cambio','et':'Vahetusintervall','fi':'Vaihtoväli','fr':'Intervalle','he':'מרווח החלפה','hr':'Interval izmjene','hu':'Váltási időköz','it':'Intervallo cambio','ja':'切替間隔','ko':'전환 간격','lt':'Keitimo intervalas','nl':'Wisselinterval','no':'Bytteintervall','pl':'Interwał zmiany','pt-br':'Intervalo de troca','pt-pt':'Intervalo de troca','ru':'Интервал смены','sk':'Interval striedania','sv-se':'Bytesintervall','th':'ช่วงสลับภาพ','tr':'Değişim aralığı','uk':'Інтервал зміни','vi':'Chu kỳ đổi','zh-cn':'切换间隔','zh-tw':'切換間隔'},
         blur:          {'en':'Blur','bg':'Замъгляване','cs':'Rozostření','da':'Sløring','de':'Weichzeichner','el':'Θόλωμα','en-pt':'Fog o\' war','es-es':'Desenfoque','et':'Hägustus','fi':'Sumennus','fr':'Flou','he':'טשטוש','hr':'Zamućenje','hu':'Elmosás','it':'Sfocatura','ja':'ぼかし','ko':'흐림','lt':'Suliejimas','nl':'Vervaging','no':'Uskarphet','pl':'Rozmycie','pt-br':'Desfoque','pt-pt':'Desfoque','ru':'Размытие','sk':'Rozostrenie','sv-se':'Oskärpa','th':'เบลอ','tr':'Bulanıklık','uk':'Розмиття','vi':'Làm mờ','zh-cn':'模糊','zh-tw':'模糊'},
         fx_default:    {'en':'Animation and blur don\'t work on the game\'s own moving background. Pick an image below to use them.','bg':'Анимацията и замъгляването не работят върху собствения движещ се фон на играта. Изберете изображение по-долу, за да ги използвате.','cs':'Animace a rozostření nefungují na vlastním pohyblivém pozadí hry. Pro jejich použití vyberte obrázek níže.','da':'Animation og sløring virker ikke på spillets egen bevægelige baggrund. Vælg et billede nedenfor for at bruge dem.','de':'Animation und Weichzeichner funktionieren nicht mit dem bewegten Hintergrund des Spiels. Unten ein Bild wählen, um sie zu nutzen.','el':'Η κίνηση και το θόλωμα δεν λειτουργούν στο κινούμενο φόντο του ίδιου του παιχνιδιού. Επιλέξτε μια εικόνα παρακάτω για να τα χρησιμοποιήσετε.','en-pt':"The fog an' sway don't take to the game's own driftin' backdrop. Pick a picture below to use 'em.",'es-es':'La animación y el desenfoque no funcionan con el fondo animado propio del juego. Elige una imagen abajo para usarlos.','et':'Animatsioon ja hägustus ei tööta mängu enda liikuval taustal. Nende kasutamiseks vali allpool pilt.','fi':'Animaatio ja sumennus eivät toimi pelin omassa liikkuvassa taustassa. Valitse kuva alta käyttääksesi niitä.','fr':"L'animation et le flou ne fonctionnent pas sur le fond animé du jeu. Choisissez une image ci-dessous pour les utiliser.",'he':'האנימציה והטשטוש לא פועלים על הרקע הנע של המשחק עצמו. בחר תמונה למטה כדי להשתמש בהם.','hr':'Animacija i zamućenje ne rade na vlastitoj pokretnoj pozadini igre. Odaberi sliku ispod da ih koristiš.','hu':'Az animáció és az elmosás nem működik a játék saját mozgó hátterén. Válassz lent egy képet a használatukhoz.','it':"L'animazione e la sfocatura non funzionano sullo sfondo animato del gioco. Scegli un'immagine qui sotto per usarle.",'ja':'アニメーションとぼかしはゲーム標準の動く背景には効きません。使うには下から画像を選んでください。','ko':'애니메이션과 흐림은 게임 자체의 움직이는 배경에는 작동하지 않습니다. 사용하려면 아래에서 이미지를 선택하세요.','lt':'Animacija ir suliejimas neveikia su paties žaidimo judančiu fonu. Norėdami juos naudoti, pasirinkite paveikslėlį žemiau.','nl':'Animatie en vervaging werken niet op de eigen bewegende achtergrond van het spel. Kies hieronder een afbeelding om ze te gebruiken.','no':'Animasjon og uskarphet virker ikke på spillets egen bevegelige bakgrunn. Velg et bilde nedenfor for å bruke dem.','pl':'Animacja i rozmycie nie działają na własnym ruchomym tle gry. Wybierz obraz poniżej, aby ich użyć.','pt-br':'A animação e o desfoque não funcionam no fundo animado do próprio jogo. Escolha uma imagem abaixo para usá-los.','pt-pt':'A animação e o desfoque não funcionam no fundo animado do próprio jogo. Escolhe uma imagem abaixo para os usar.','ru':'Анимация и размытие не работают на собственном движущемся фоне игры. Выберите изображение ниже, чтобы их использовать.','sk':'Animácia a rozostrenie nefungujú na vlastnom pohyblivom pozadí hry. Ak ich chcete použiť, vyberte obrázok nižšie.','sv-se':'Animering och oskärpa fungerar inte på spelets egen rörliga bakgrund. Välj en bild nedan för att använda dem.','th':'แอนิเมชันและเบลอใช้ไม่ได้กับพื้นหลังเคลื่อนไหวของเกมเอง เลือกรูปภาพด้านล่างเพื่อใช้งาน','tr':'Animasyon ve bulanıklık oyunun kendi hareketli arka planında çalışmaz. Kullanmak için aşağıdan bir görsel seç.','uk':'Анімація та розмиття не працюють на власному рухомому тлі гри. Виберіть зображення нижче, щоб їх використати.','vi':'Hoạt ảnh và làm mờ không hoạt động trên nền động của chính trò chơi. Hãy chọn một hình ảnh bên dưới để dùng chúng.','zh-cn':'动画和模糊对游戏自带的动态背景无效。要使用它们，请在下方选择一张图片。','zh-tw':'動畫和模糊對遊戲內建的動態背景無效。要使用它們，請在下方選擇一張圖片。'},
-        anim_locked:   {'en':'Background animation is paused while blur is on, since running both is heavy.','bg':'Анимацията на фона е спряна, докато замъгляването е включено, защото двете заедно натоварват.','cs':'Animace pozadí je pozastavena, když je zapnuté rozostření, protože obojí naráz je náročné.','da':'Baggrundsanimationen er sat på pause, mens sløring er slået til, da begge dele samtidig er tungt.','de':'Die Hintergrund-Animation pausiert, solange der Weichzeichner aktiv ist, da beides zusammen sehr teuer ist.','el':'Η κίνηση φόντου είναι σε παύση όσο το θόλωμα είναι ενεργό, καθώς μαζί κοστίζουν πολύ.','en-pt':"Backdrop be still while the fog be up, for both at once be heavy goin'.",'es-es':'La animación del fondo se pausa con el desenfoque activo, porque juntos consumen mucho.','et':'Tausta animatsioon on hägustuse ajal peatatud, sest koos on need rasked.','fi':'Taustan animaatio on pysäytetty sumennuksen ollessa päällä, koska yhdessä ne kuormittavat.','fr':"L'animation du fond est en pause quand le flou est actif, car les deux ensemble coûtent cher.",'he':'אנימציית הרקע מושהית כשהטשטוש פעיל, מכיוון ששניהם יחד כבדים.','hr':'Animacija pozadine je pauzirana dok je zamućenje uključeno, jer su zajedno zahtjevni.','hu':'A háttéranimáció szünetel, amíg az elmosás be van kapcsolva, mert együtt sokat terhelnek.','it':"L'animazione dello sfondo è in pausa con la sfocatura attiva, perché insieme pesano molto.",'ja':'ぼかし有効中は背景アニメーションを停止します。同時に使うと重くなるためです。','ko':'흐림이 켜져 있는 동안 배경 애니메이션은 정지됩니다. 함께 사용하면 무겁기 때문입니다.','lt':'Fono animacija sustabdyta, kai įjungtas suliejimas, nes kartu jie stipriai apkrauna.','nl':'Achtergrondanimatie staat stil zolang vervaging aan is, omdat ze samen zwaar zijn.','no':'Bakgrunnsanimasjonen er satt på pause mens uskarphet er på, siden begge sammen er tungt.','pl':'Animacja tła jest wstrzymana przy włączonym rozmyciu, ponieważ razem mocno obciążają.','pt-br':'A animação do fundo fica pausada com o desfoque ligado, pois juntos pesam bastante.','pt-pt':'A animação do fundo fica em pausa com o desfoque ligado, pois juntos pesam bastante.','ru':'Анимация фона приостановлена, пока включено размытие, так как вместе они дорого обходятся.','sk':'Animácia pozadia je pozastavená, kým je zapnuté rozmazanie, pretože spolu sú náročné.','sv-se':'Bakgrundsanimeringen är pausad när oskärpa är på, eftersom de tillsammans är tunga.','th':'แอนิเมชันพื้นหลังหยุดชั่วคราวขณะเปิดเบลอ เพราะใช้พร้อมกันจะหนักเครื่อง','tr':'Bulanıklık açıkken arka plan animasyonu duraklatılır, çünkü ikisi birlikte performansı belirgin düşürüyor.','uk':'Анімація тла призупинена, поки увімкнено розмиття, оскільки разом вони дорого коштують.','vi':'Hoạt ảnh nền tạm dừng khi bật làm mờ, vì dùng cả hai rất nặng.','zh-cn':'开启模糊时暂停背景动画，因为两者同时运行开销很大。','zh-tw':'啟用模糊時暫停背景動畫，因為兩者同時運行開銷很大。'},
         strength:      {'en':'Strength','bg':'Сила','cs':'Síla','da':'Styrke','de':'Stärke','el':'Ένταση','en-pt':'Strength','es-es':'Intensidad','et':'Tugevus','fi':'Voimakkuus','fr':'Intensité','he':'עוצמה','hr':'Jačina','hu':'Erősség','it':'Intensità','ja':'強さ','ko':'강도','lt':'Stiprumas','nl':'Sterkte','no':'Styrke','pl':'Siła','pt-br':'Intensidade','pt-pt':'Intensidade','ru':'Сила','sk':'Sila','sv-se':'Styrka','th':'ความเข้ม','tr':'Şiddet','uk':'Сила','vi':'Cường độ','zh-cn':'强度','zh-tw':'強度'},
-        bg_hint:       {'en':'Enable any number of backgrounds. More than one will cycle on the swap interval. None enabled = the game\'s own backgrounds.','bg':'Включи колкото искаш фонове, няколко се сменят през интервала. Нито един = фоновете на играта.','cs':'Zapni libovolný počet pozadí, více se střídá podle intervalu. Žádné = vlastní pozadí hry.','da':'Aktivér så mange baggrunde du vil, flere skifter efter intervallet. Ingen = spillets egne baggrunde.','de':'Beliebig viele Hintergründe aktivieren, mehrere wechseln im Intervall. Keiner aktiv = die Hintergründe des Spiels.','el':'Ενεργοποίησε όσα φόντα θες, πολλά εναλλάσσονται στο διάστημα. Κανένα = τα φόντα του παιχνιδιού.','en-pt':'Hoist as many backdrops as ye like, several rotate on the interval. None = the game\'s own backdrops.','es-es':'Activa los fondos que quieras: varios rotan según el intervalo. Ninguno activo = los fondos del juego.','et':'Luba mistahes arv tausti, mitu vahetuvad intervalli järgi. Mitte ükski = mängu enda taustad.','fi':'Ota käyttöön niin monta taustaa kuin haluat, useat vaihtuvat vaihtovälin mukaan. Ei yhtään = pelin omat taustat.','fr':"Activez autant de fonds que vous voulez, plusieurs alternent selon l'intervalle. Aucun activé = les fonds du jeu.",'he':'הפעל כמה רקעים שתרצה, כמה מתחלפים לפי המרווח. אף אחד = הרקעים של המשחק.','hr':'Uključi koliko god pozadina želiš, više njih se izmjenjuje po intervalu. Nijedna = pozadine same igre.','hu':'Tetszőleges számú hátteret bekapcsolhatsz, több esetén az időköz szerint váltakoznak. Egy sem = a játék saját hátterei.','it':'Attiva quanti sfondi vuoi: più sfondi ruotano secondo l\'intervallo. Nessuno attivo = gli sfondi del gioco.','ja':'背景はいくつでも有効化できます。複数は切替間隔で入れ替わります。なし = ゲーム標準の背景。','ko':'배경을 원하는 만큼 켤 수 있습니다. 여러 개면 전환 간격마다 바뀝니다. 없으면 게임 기본 배경.','lt':'Įjunk kiek nori fonų, keli keičiasi pagal intervalą. Nė vieno = žaidimo fonai.','nl':'Schakel zoveel achtergronden in als je wilt, meerdere wisselen per interval. Geen actief = de achtergronden van het spel.','no':'Aktiver så mange bakgrunner du vil, flere bytter etter intervallet. Ingen = spillets egne bakgrunner.','pl':'Włącz dowolną liczbę teł, kilka zmienia się co interwał. Żadne = tła samej gry.','pt-br':'Ative quantos fundos quiser, vários alternam no intervalo. Nenhum ativo = fundos do próprio jogo.','pt-pt':'Ativa os fundos que quiseres, vários alternam no intervalo. Nenhum ativo = fundos do próprio jogo.','ru':'Включай сколько угодно фонов, несколько сменяются по интервалу. Ни одного = фоны самой игры.','sk':'Zapni ľubovoľný počet pozadí, viaceré sa striedajú podľa intervalu. Žiadne = vlastné pozadia hry.','sv-se':'Aktivera hur många bakgrunder du vill, flera växlar enligt intervallet. Ingen = spelets egna bakgrunder.','th':'เปิดใช้พื้นหลังได้ตามต้องการ หลายภาพจะสลับตามช่วงเวลา ไม่เปิดเลย = พื้นหลังของเกม','tr':'İstediğin kadar arka plan seçebilirsin, birden fazlası değişim aralığında sırayla döner. Hiçbiri seçili değilse oyunun kendi arka planları kullanılır.','uk':'Вмикай скільки завгодно фонів, кілька змінюються за інтервалом. Жодного = фони самої гри.','vi':'Bật bao nhiêu nền tùy ý, nhiều nền sẽ luân phiên theo chu kỳ. Không bật = nền mặc định của game.','zh-cn':'可启用任意数量的背景，多个背景按切换间隔轮换。全部关闭 = 游戏自带背景。','zh-tw':'可啟用任意數量的背景，多個背景依切換間隔輪換。全部關閉 = 遊戲內建背景。'},
+        bg_hint:       {'en':'Enable as many backgrounds as you like, or leave them all off to use the game\'s own.','bg':'Включи колкото искаш фонове или остави всички изключени, за да използваш тези на играта.','cs':'Zapni libovolný počet pozadí, nebo nech všechna vypnutá a použij vlastní pozadí hry.','da':'Aktivér så mange baggrunde du vil, eller lad dem alle være slået fra for at bruge spillets egne.','de':'Aktiviere beliebig viele Hintergründe oder lass alle aus, um die Hintergründe des Spiels zu nutzen.','el':'Ενεργοποίησε όσα φόντα θες ή άφησέ τα όλα κλειστά για να χρησιμοποιηθούν τα φόντα του παιχνιδιού.','en-pt':'Hoist as many backdrops as ye like, or leave \'em all down to use the game\'s own.','es-es':'Activa los fondos que quieras o déjalos todos desactivados para usar los del juego.','et':'Luba nii palju taustu kui soovid või jäta kõik välja, et kasutada mängu enda taustu.','fi':'Ota käyttöön niin monta taustaa kuin haluat tai jätä kaikki pois, niin peli käyttää omiaan.','fr':'Activez autant de fonds que vous voulez, ou laissez-les tous désactivés pour utiliser ceux du jeu.','he':'הפעל כמה רקעים שתרצה, או השאר את כולם כבויים כדי להשתמש ברקעים של המשחק.','hr':'Uključi koliko god pozadina želiš ili ih ostavi sve isključene za pozadine same igre.','hu':'Kapcsolj be annyi hátteret, amennyit szeretnél, vagy hagyd mindet kikapcsolva a játék saját háttereihez.','it':'Attiva quanti sfondi vuoi, oppure lasciali tutti spenti per usare quelli del gioco.','ja':'背景はいくつでも有効化でき、すべてオフにするとゲーム標準の背景になります。','ko':'배경을 원하는 만큼 켤 수 있고, 모두 끄면 게임 기본 배경이 사용됩니다.','lt':'Įjunk kiek nori fonų arba palik visus išjungtus ir naudok žaidimo fonus.','nl':'Schakel zoveel achtergronden in als je wilt, of laat ze allemaal uit om die van het spel te gebruiken.','no':'Aktiver så mange bakgrunner du vil, eller la alle være av for å bruke spillets egne.','pl':'Włącz dowolną liczbę teł albo zostaw wszystkie wyłączone, aby używać teł samej gry.','pt-br':'Ative quantos fundos quiser ou deixe todos desativados para usar os do próprio jogo.','pt-pt':'Ativa os fundos que quiseres ou deixa-os todos desativados para usar os do próprio jogo.','ru':'Включай сколько угодно фонов или оставь все выключенными, чтобы использовать фоны самой игры.','sk':'Zapni ľubovoľný počet pozadí alebo nechaj všetky vypnuté a použi vlastné pozadia hry.','sv-se':'Aktivera hur många bakgrunder du vill, eller låt alla vara av för att använda spelets egna.','th':'เปิดใช้พื้นหลังได้ตามต้องการ หรือปิดทั้งหมดเพื่อใช้พื้นหลังของเกม','tr':'İstediğin kadar arka plan seçebilir ya da hiçbirini seçmeyip oyunun kendi arka planlarını kullanabilirsin.','uk':'Вмикай скільки завгодно фонів або залиш усі вимкненими, щоб використовувати фони самої гри.','vi':'Bật bao nhiêu nền tùy ý, hoặc tắt hết để dùng nền mặc định của game.','zh-cn':'可启用任意数量的背景，全部关闭则使用游戏自带背景。','zh-tw':'可啟用任意數量的背景，全部關閉則使用遊戲內建背景。'},
         default_3d:    {'en':'Default','bg':'Стандартен','cs':'Výchozí','da':'Standard','de':'Standard','el':'Προεπιλογή','es-es':'Por defecto','et':'Vaikimisi','fi':'Oletus','fr':'Par défaut','he':'ברירת מחדל','hr':'Zadano','hu':'Alap','it':'Predefinito','ja':'デフォルト','ko':'기본','lt':'Numatytasis','nl':'Standaard','no':'Standard','pl':'Domyślne','pt-br':'Padrão','pt-pt':'Padrão','ru':'По умолчанию','sk':'Predvolené','sv-se':'Standard','th':'ค่าเริ่มต้น','tr':'Varsayılan','uk':'Типовий','vi':'Mặc định','zh-cn':'默认','zh-tw':'預設'},
         default_bgs:   {'en':'Default backgrounds','bg':'Вградени фонове','cs':'Výchozí pozadí','da':'Standardbaggrunde','de':'Standard-Hintergründe','el':'Προεπιλεγμένα φόντα','es-es':'Fondos por defecto','et':'Vaikimisi taustad','fi':'Oletustaustat','fr':'Fonds par défaut','he':'רקעים מובנים','hr':'Zadane pozadine','hu':'Alap hátterek','it':'Sfondi predefiniti','ja':'標準の背景','ko':'기본 배경','lt':'Numatytieji fonai','nl':'Standaardachtergronden','no':'Standardbakgrunner','pl':'Tła domyślne','pt-br':'Fundos padrão','pt-pt':'Fundos padrão','ru':'Стандартные фоны','sk':'Predvolené pozadia','sv-se':'Standardbakgrunder','th':'พื้นหลังเริ่มต้น','tr':'Varsayılan arka planlar','uk':'Типові фони','vi':'Nền mặc định','zh-cn':'默认背景','zh-tw':'預設背景'},
         custom:        {'en':'Custom','bg':'Свои','cs':'Vlastní','da':'Egne','de':'Eigene','el':'Δικά σου','es-es':'Personalizados','et':'Oma','fi':'Omat','fr':'Personnalisés','he':'מותאמים','hr':'Vlastite','hu':'Egyéni','it':'Personalizzati','ja':'カスタム','ko':'커스텀','lt':'Savi','nl':'Eigen','no':'Egne','pl':'Własne','pt-br':'Personalizados','pt-pt':'Personalizados','ru':'Свои','sk':'Vlastné','sv-se':'Egna','th':'กำหนดเอง','tr':'Özel','uk':'Власні','vi':'Tùy chỉnh','zh-cn':'自定义','zh-tw':'自訂'},
         on_word:       {'en':'on','bg':'вкл.','cs':'zap.','da':'til','de':'aktiv','el':'ενεργά','es-es':'activos','et':'sees','fi':'päällä','fr':'actifs','he':'פעיל','hr':'uklj.','hu':'aktív','it':'attivi','ja':'有効','ko':'켜짐','lt':'įj.','nl':'actief','no':'på','pl':'wł.','pt-br':'ativos','pt-pt':'ativos','ru':'вкл.','sk':'zap.','sv-se':'på','th':'เปิด','tr':'açık','uk':'увімк.','vi':'bật','zh-cn':'开启','zh-tw':'開啟'},
         add_images:    {'en':'Add more images to','bg':'Добави още изображения в','cs':'Přidej další obrázky do','da':'Tilføj flere billeder i','de':'Mehr Bilder ablegen in','el':'Πρόσθεσε εικόνες στο','en-pt':'Stash more picture-maps in','es-es':'Añade más imágenes en','et':'Lisa pilte kausta','fi':'Lisää kuvia kansioon','fr':'Ajoutez des images dans','he':'הוסף עוד תמונות אל','hr':'Dodaj još slika u','hu':'További képek ide:','it':'Aggiungi altre immagini in','ja':'画像を追加:','ko':'이미지 추가:','lt':'Pridėk paveikslėlių į','nl':'Voeg meer afbeeldingen toe in','no':'Legg til flere bilder i','pl':'Dodaj więcej obrazów do','pt-br':'Adicione mais imagens em','pt-pt':'Adiciona mais imagens em','ru':'Добавь изображения в','sk':'Pridaj ďalšie obrázky do','sv-se':'Lägg till fler bilder i','th':'เพิ่มรูปภาพลงใน','tr':'Şu klasöre resim ekle:','uk':'Додай зображення до','vi':'Thêm ảnh vào','zh-cn':'添加更多图片到','zh-tw':'加入更多圖片到'},
         drop_images:   {'en':'Drop images into','bg':'Постави изображения в','cs':'Vlož obrázky do','da':'Læg billeder i','de':'Bilder ablegen in','el':'Βάλε εικόνες στο','en-pt':'Drop yer picture-maps in','es-es':'Suelta imágenes en','et':'Aseta pildid kausta','fi':'Pudota kuvat kansioon','fr':'Déposez des images dans','he':'הכנס תמונות אל','hr':'Ubaci slike u','hu':'Képek ide:','it':'Trascina immagini in','ja':'画像をここへ:','ko':'이미지 넣기:','lt':'Įkelk paveikslėlius į','nl':'Zet afbeeldingen in','no':'Legg bilder i','pl':'Umieść obrazy w','pt-br':'Coloque imagens em','pt-pt':'Coloca imagens em','ru':'Закинь изображения в','sk':'Vlož obrázky do','sv-se':'Lägg bilder i','th':'วางรูปภาพใน','tr':'Resimleri şuraya bırak:','uk':'Поклади зображення до','vi':'Đặt ảnh vào','zh-cn':'将图片放入','zh-tw':'將圖片放入'},
+        bg_res:        {'en':'Best at 16:9, 1920×1080 or larger','bg':'Най-добре 16:9, 1920×1080 или повече','cs':'Nejlépe 16:9, 1920×1080 nebo větší','da':'Bedst i 16:9, 1920×1080 eller større','de':'Am besten 16:9, 1920×1080 oder größer','el':'Ιδανικά 16:9, 1920×1080 ή μεγαλύτερη','en-pt':'Best at 16:9, 1920×1080 or bigger','es-es':'Mejor en 16:9, 1920×1080 o más','et':'Parim 16:9, 1920×1080 või suurem','fi':'Parhaiten 16:9, 1920×1080 tai suurempi','fr':'Idéalement 16:9, 1920×1080 ou plus','he':'מומלץ 16:9, 1920×1080 ומעלה','hr':'Najbolje 16:9, 1920×1080 ili veće','hu':'Legjobb 16:9, 1920×1080 vagy nagyobb','it':'Ideale 16:9, 1920×1080 o superiore','ja':'16:9、1920×1080 以上がおすすめ','ko':'16:9, 1920×1080 이상 권장','lt':'Geriausia 16:9, 1920×1080 ar didesnė','nl':'Het best 16:9, 1920×1080 of groter','no':'Best i 16:9, 1920×1080 eller større','pl':'Najlepiej 16:9, 1920×1080 lub więcej','pt-br':'Ideal: 16:9, 1920×1080 ou maior','pt-pt':'Ideal: 16:9, 1920×1080 ou superior','ru':'Лучше 16:9, 1920×1080 или больше','sk':'Najlepšie 16:9, 1920×1080 alebo väčšie','sv-se':'Bäst i 16:9, 1920×1080 eller större','th':'ดีที่สุดที่ 16:9, 1920×1080 ขึ้นไป','tr':'En iyisi 16:9, 1920×1080 veya üstü','uk':'Найкраще 16:9, 1920×1080 або більше','vi':'Đẹp nhất ở 16:9, 1920×1080 trở lên','zh-cn':'最佳：16:9，1920×1080 或更高','zh-tw':'最佳：16:9，1920×1080 或更高'},
+        bg_video:      {'en':'Videos use more CPU. Animation, blur and the live background are off while a video is selected.','bg':'Видеата натоварват процесора повече. Докато е избрано видео, анимацията, размазването и живият фон са изключени.','cs':'Videa víc zatěžují procesor. Když je vybrané video, animace, rozmazání a živé pozadí jsou vypnuté.','da':'Videoer bruger mere CPU. Mens en video er valgt, er animation, sløring og levende baggrund slået fra.','de':'Videos brauchen mehr CPU. Solange ein Video ausgewählt ist, sind Animation, Unschärfe und Live-Hintergrund aus.','el':'Τα βίντεο επιβαρύνουν περισσότερο τον επεξεργαστή. Όσο είναι επιλεγμένο βίντεο, η κίνηση, το θόλωμα και το ζωντανό φόντο είναι απενεργοποιημένα.','en-pt':'Movin’ pictures work the ship harder. Sway, blur an’ the live backdrop be off while one be chosen.','es-es':'Los vídeos usan más CPU. Con un vídeo seleccionado, la animación, el desenfoque y el fondo en vivo están desactivados.','et':'Videod koormavad protsessorit rohkem. Kui video on valitud, on animatsioon, hägustus ja elav taust välja lülitatud.','fi':'Videot kuormittavat suoritinta enemmän. Kun video on valittuna, animaatio, sumennus ja elävä tausta ovat pois päältä.','fr':"Les vidéos sollicitent davantage le processeur. Quand une vidéo est sélectionnée, l'animation, le flou et le fond animé sont désactivés.",'he':'סרטונים מעמיסים יותר על המעבד. כשנבחר סרטון, אנימציה, טשטוש ורקע חי כבויים.','hr':'Videozapisi više opterećuju procesor. Dok je odabran videozapis, animacija, zamućenje i živa pozadina su isključeni.','hu':'A videók jobban terhelik a processzort. Amíg videó van kiválasztva, az animáció, az elmosás és az élő háttér ki van kapcsolva.','it':'I video usano più CPU. Con un video selezionato, animazione, sfocatura e sfondo dal vivo sono disattivati.','ja':'動画はCPU負荷が高くなります。動画を選択している間、アニメーション、ぼかし、ライブ背景はオフになります。','ko':'동영상은 CPU를 더 많이 사용합니다. 동영상을 선택한 동안 애니메이션, 흐림, 라이브 배경은 꺼집니다.','lt':'Vaizdo įrašai labiau apkrauna procesorių. Kol pasirinktas vaizdo įrašas, animacija, suliejimas ir gyvas fonas išjungti.','nl':"Video's gebruiken meer CPU. Zolang een video is gekozen, staan animatie, vervaging en de live-achtergrond uit.",'no':'Videoer bruker mer CPU. Mens en video er valgt, er animasjon, uskarphet og levende bakgrunn slått av.','pl':'Filmy bardziej obciążają procesor. Gdy wybrany jest film, animacja, rozmycie i tło na żywo są wyłączone.','pt-br':'Vídeos usam mais CPU. Com um vídeo selecionado, animação, desfoque e fundo ao vivo ficam desativados.','pt-pt':'Os vídeos usam mais CPU. Com um vídeo selecionado, a animação, o desfoque e o fundo ao vivo ficam desligados.','ru':'Видео сильнее нагружает процессор. Пока выбрано видео, анимация, размытие и живой фон отключены.','sk':'Videá viac zaťažujú procesor. Keď je vybrané video, animácia, rozmazanie a živé pozadie sú vypnuté.','sv-se':'Videor använder mer CPU. När en video är vald är animering, oskärpa och levande bakgrund avstängda.','th':'วิดีโอใช้ CPU มากกว่า ขณะเลือกวิดีโอ แอนิเมชัน เบลอ และพื้นหลังสดจะปิดอยู่','tr':'Videolar daha fazla işlemci kullanır. Video seçiliyken animasyon, bulanıklık ve canlı arka plan kapalıdır.','uk':'Відео сильніше навантажує процесор. Поки вибрано відео, анімація, розмиття й живий фон вимкнені.','vi':'Video tốn CPU hơn. Khi đang chọn video, hiệu ứng chuyển động, làm mờ và nền động sẽ tắt.','zh-cn':'视频会占用更多 CPU。选择视频时，动画、模糊和动态背景会关闭。','zh-tw':'影片會占用更多 CPU。選擇影片時，動畫、模糊和動態背景會關閉。'},
         menu_layout:   {'en':'Menu layout','bg':'Подредба на менюто','cs':'Rozložení menu','da':'Menulayout','de':'Menü-Layout','el':'Διάταξη μενού','es-es':'Diseño del menú','et':'Menüü paigutus','fi':'Valikon asettelu','fr':'Disposition du menu','he':'פריסת תפריט','hr':'Raspored izbornika','hu':'Menü elrendezés','it':'Layout menu','ja':'メニュー配置','ko':'메뉴 레이아웃','lt':'Meniu išdėstymas','nl':'Menu-indeling','no':'Menyoppsett','pl':'Układ menu','pt-br':'Layout do menu','pt-pt':'Layout do menu','ru':'Макет меню','sk':'Rozloženie menu','sv-se':'Menylayout','th':'เลย์เอาต์เมนู','tr':'Menü düzeni','uk':'Макет меню','vi':'Bố cục menu','zh-cn':'菜单布局','zh-tw':'選單版面'},
         cap_display:   {'en':'Display','bg':'Екран','cs':'Zobrazení','da':'Visning','de':'Anzeige','el':'Οθόνη','es-es':'Pantalla','et':'Kuva','fi':'Näyttö','fr':'Affichage','he':'תצוגה','hr':'Prikaz','hu':'Megjelenítés','it':'Schermo','ja':'表示','ko':'화면','lt':'Ekranas','nl':'Weergave','no':'Visning','pl':'Wyświetlanie','pt-br':'Exibição','pt-pt':'Ecrã','ru':'Экран','sk':'Zobrazenie','sv-se':'Visning','th':'การแสดงผล','tr':'Ekran','uk':'Екран','vi':'Hiển thị','zh-cn':'显示','zh-tw':'顯示'},
         cap_colors:    {'en':'Colors','bg':'Цветове','cs':'Barvy','da':'Farver','de':'Farben','el':'Χρώματα','es-es':'Colores','et':'Värvid','fi':'Värit','fr':'Couleurs','he':'צבעים','hr':'Boje','hu':'Színek','it':'Colori','ja':'カラー','ko':'색상','lt':'Spalvos','nl':'Kleuren','no':'Farger','pl':'Kolory','pt-br':'Cores','pt-pt':'Cores','ru':'Цвета','sk':'Farby','sv-se':'Färger','th':'สี','tr':'Renkler','uk':'Кольори','vi':'Màu sắc','zh-cn':'颜色','zh-tw':'顏色'},
         cap_text:      {'en':'Text','bg':'Текст','cs':'Text','da':'Tekst','de':'Text','el':'Κείμενο','es-es':'Texto','et':'Tekst','fi':'Teksti','fr':'Texte','he':'טקסט','hr':'Tekst','hu':'Szöveg','it':'Testo','ja':'テキスト','ko':'텍스트','lt':'Tekstas','nl':'Tekst','no':'Tekst','pl':'Tekst','pt-br':'Texto','pt-pt':'Texto','ru':'Текст','sk':'Text','sv-se':'Text','th':'ข้อความ','tr':'Metin','uk':'Текст','vi':'Văn bản','zh-cn':'文字','zh-tw':'文字'},
         cap_effects:   {'en':'Effects','bg':'Ефекти','cs':'Efekty','da':'Effekter','de':'Effekte','el':'Εφέ','es-es':'Efectos','et':'Efektid','fi':'Tehosteet','fr':'Effets','he':'אפקטים','hr':'Efekti','hu':'Effektek','it':'Effetti','ja':'エフェクト','ko':'효과','lt':'Efektai','nl':'Effecten','no':'Effekter','pl':'Efekty','pt-br':'Efeitos','pt-pt':'Efeitos','ru':'Эффекты','sk':'Efekty','sv-se':'Effekter','th':'เอฟเฟกต์','tr':'Efektler','uk':'Ефекти','vi':'Hiệu ứng','zh-cn':'效果','zh-tw':'效果'},
         cap_slideshow: {'en':'Slideshow','bg':'Слайдшоу','cs':'Prezentace','da':'Diasshow','de':'Diashow','el':'Προβολή','es-es':'Presentación','et':'Slaidiseanss','fi':'Diaesitys','fr':'Diaporama','he':'מצגת','hr':'Dijaprojekcija','hu':'Diavetítés','it':'Presentazione','ja':'スライドショー','ko':'슬라이드쇼','lt':'Skaidrės','nl':'Diavoorstelling','no':'Lysbildeserie','pl':'Pokaz slajdów','pt-br':'Apresentação','pt-pt':'Apresentação','ru':'Слайд-шоу','sk':'Prezentácia','sv-se':'Bildspel','th':'สไลด์โชว์','tr':'Slayt gösterisi','uk':'Слайдшоу','vi':'Trình chiếu','zh-cn':'幻灯片','zh-tw':'投影片'},
+        slideshow_hint: {'en':'When more than one image is selected, the background switches to the next one after each interval. Crossfade makes the switch smooth.','bg':'Когато са избрани няколко изображения, фонът преминава към следващото след всеки интервал. Кросфейдът прави смяната плавна.','cs':'Když je vybráno více obrázků, pozadí se po každém intervalu přepne na další. Prolínání změnu zjemní.','da':'Når der er valgt mere end ét billede, skifter baggrunden til det næste efter hvert interval. Overtoning gør skiftet blødt.','de':'Sind mehrere Bilder ausgewählt, wechselt der Hintergrund nach jedem Intervall zum nächsten. Die Überblendung macht den Wechsel weich.','el':'Όταν έχουν επιλεγεί περισσότερες από μία εικόνες, το φόντο αλλάζει στην επόμενη μετά από κάθε διάστημα. Η μετάβαση κάνει την αλλαγή ομαλή.','es-es':'Si hay más de una imagen seleccionada, el fondo pasa a la siguiente tras cada intervalo. El fundido cruzado suaviza el cambio.','et':'Kui valitud on mitu pilti, vahetub taust iga intervalli järel järgmise vastu. Üleminek muudab vahetuse sujuvaks.','fi':'Kun valittuna on useampi kuva, tausta vaihtuu seuraavaan jokaisen välin jälkeen. Ristihäivytys pehmentää vaihdon.','fr':'Si plusieurs images sont sélectionnées, le fond passe à la suivante à chaque intervalle. Le fondu enchaîné adoucit la transition.','he':'כשנבחרה יותר מתמונה אחת, הרקע עובר לתמונה הבאה אחרי כל מרווח. קרוספייד מרכך את המעבר.','hr':'Kad je odabrano više slika, pozadina nakon svakog intervala prelazi na sljedeću. Prijelaz čini izmjenu glatkom.','hu':'Ha több kép van kiválasztva, a háttér minden időköz után a következőre vált. Az áttűnés lággyá teszi a váltást.','it':'Con più immagini selezionate, lo sfondo passa alla successiva a ogni intervallo. La dissolvenza rende il cambio graduale.','ja':'複数の画像を選択すると、切替間隔ごとに背景が次の画像に切り替わります。クロスフェードで切り替えがなめらかになります。','ko':'이미지를 두 개 이상 선택하면 전환 간격마다 배경이 다음 이미지로 바뀝니다. 크로스페이드는 전환을 부드럽게 만듭니다.','lt':'Kai pasirinktas daugiau nei vienas paveikslėlis, fonas po kiekvieno intervalo pasikeičia į kitą. Perėjimas padaro keitimą sklandų.','nl':'Met meer dan één afbeelding geselecteerd wisselt de achtergrond na elk interval naar de volgende. Overvloeien maakt de wissel vloeiend.','no':'Når mer enn ett bilde er valgt, bytter bakgrunnen til det neste etter hvert intervall. Overtoning gjør byttet mykt.','pl':'Gdy wybrano więcej niż jeden obraz, tło po każdym interwale zmienia się na następne. Płynne przejście łagodzi zmianę.','pt-br':'Com mais de uma imagem selecionada, o fundo passa para a próxima a cada intervalo. A transição suave faz a troca sem cortes.','pt-pt':'Com mais de uma imagem selecionada, o fundo passa para a seguinte a cada intervalo. A transição suave faz a troca sem cortes.','ru':'Если выбрано несколько изображений, фон после каждого интервала меняется на следующее. Кроссфейд делает смену плавной.','sk':'Keď je vybraných viac obrázkov, pozadie sa po každom intervale prepne na ďalší. Prelínanie zmenu zjemní.','sv-se':'När fler än en bild är vald byter bakgrunden till nästa efter varje intervall. Övertoning gör bytet mjukt.','th':'เมื่อเลือกรูปภาพมากกว่าหนึ่งรูป พื้นหลังจะเปลี่ยนเป็นรูปถัดไปทุกช่วงเวลาที่ตั้งไว้ ครอสเฟดช่วยให้การเปลี่ยนนุ่มนวล','tr':'Birden fazla görsel seçiliyse arka plan her aralıkta bir sonrakine geçer. Çapraz geçiş bu değişimi yumuşatır.','uk':'Якщо вибрано кілька зображень, фон після кожного інтервалу змінюється на наступне. Кросфейд робить зміну плавною.','vi':'Khi chọn nhiều hơn một hình, hình nền sẽ chuyển sang hình tiếp theo sau mỗi chu kỳ. Chuyển tiếp giúp việc đổi hình mượt hơn.','zh-cn':'选择多张图片时，背景会在每个切换间隔后换到下一张。淡入淡出让切换更平滑。','zh-tw':'選擇多張圖片時，背景會在每個切換間隔後換到下一張。淡入淡出讓切換更平順。'},
         cap_images:    {'en':'Images','bg':'Изображения','cs':'Obrázky','da':'Billeder','de':'Bilder','el':'Εικόνες','es-es':'Imágenes','et':'Pildid','fi':'Kuvat','fr':'Images','he':'תמונות','hr':'Slike','hu':'Képek','it':'Immagini','ja':'画像','ko':'이미지','lt':'Paveikslėliai','nl':'Afbeeldingen','no':'Bilder','pl':'Obrazy','pt-br':'Imagens','pt-pt':'Imagens','ru':'Изображения','sk':'Obrázky','sv-se':'Bilder','th':'รูปภาพ','tr':'Görseller','uk':'Зображення','vi':'Hình ảnh','zh-cn':'图片','zh-tw':'圖片'},
         cap_livebg:    {'en':'Live background','bg':'Жив фон','cs':'Živé pozadí','da':'Levende baggrund','de':'Live-Hintergrund','el':'Ζωντανό φόντο','es-es':'Fondo en vivo','et':'Elav taust','fi':'Elävä tausta','fr':'Arrière-plan animé','he':'רקע חי','hr':'Živa pozadina','hu':'Élő háttér','it':'Sfondo dal vivo','ja':'ライブ背景','ko':'라이브 배경','lt':'Gyvas fonas','nl':'Live-achtergrond','no':'Levende bakgrunn','pl':'Żywe tło','pt-br':'Fundo ao vivo','pt-pt':'Fundo ao vivo','ru':'Живой фон','sk':'Živé pozadie','sv-se':'Levande bakgrund','th':'พื้นหลังสด','tr':'Canlı arka plan','uk':'Живий фон','vi':'Nền sống động','zh-cn':'实时背景','zh-tw':'即時背景'},
         livebg_on:     {'en':'Enable live background','bg':'Включи живия фон','cs':'Zapnout živé pozadí','da':'Slå levende baggrund til','de':'Live-Hintergrund aktivieren','el':'Ενεργοποίηση ζωντανού φόντου','es-es':'Activar fondo en vivo','et':'Luba elav taust','fi':'Ota elävä tausta käyttöön','fr':'Activer l’arrière-plan animé','he':'הפעל רקע חי','hr':'Uključi živu pozadinu','hu':'Élő háttér bekapcsolása','it':'Attiva sfondo dal vivo','ja':'ライブ背景を有効化','ko':'라이브 배경 사용','lt':'Įjungti gyvą foną','nl':'Live-achtergrond inschakelen','no':'Slå på levende bakgrunn','pl':'Włącz żywe tło','pt-br':'Ativar fundo ao vivo','pt-pt':'Ativar fundo ao vivo','ru':'Включить живой фон','sk':'Zapnúť živé pozadie','sv-se':'Aktivera levande bakgrund','th':'เปิดพื้นหลังสด','tr':'Canlı arka planı aç','uk':'Увімкнути живий фон','vi':'Bật nền sống động','zh-cn':'启用实时背景','zh-tw':'啟用即時背景'},
@@ -629,8 +665,8 @@
         lo_cinematic:  {'en':'Horizontal','bg':'Хоризонтален','cs':'Vodorovný','da':'Vandret','de':'Horizontal','el':'Οριζόντιο','es-es':'Horizontal','et':'Horisontaalne','fi':'Vaakasuora','fr':'Horizontal','he':'אופקי','hr':'Vodoravno','hu':'Vízszintes','it':'Orizzontale','ja':'横並び','ko':'가로형','lt':'Horizontalus','nl':'Horizontaal','no':'Vannrett','pl':'Poziomy','pt-br':'Horizontal','pt-pt':'Horizontal','ru':'Горизонтальный','sk':'Vodorovný','sv-se':'Horisontell','th':'แนวนอน','tr':'Yatay','uk':'Горизонтальний','vi':'Ngang','zh-cn':'横向','zh-tw':'橫向'},
         lo_modern:     {'en':'Modern','bg':'Модерен','cs':'Moderní','da':'Moderne','de':'Modern','el':'Μοντέρνο','es-es':'Moderno','et':'Kaasaegne','fi':'Moderni','fr':'Moderne','he':'מודרני','hr':'Moderno','hu':'Modern','it':'Moderno','ja':'モダン','ko':'모던','lt':'Modernus','nl':'Modern','no':'Moderne','pl':'Nowoczesny','pt-br':'Moderno','pt-pt':'Moderno','ru':'Современный','sk':'Moderný','sv-se':'Modern','th':'โมเดิร์น','tr':'Modern','uk':'Сучасний','vi':'Hiện đại','zh-cn':'现代','zh-tw':'現代'},
         main_menu_text:{'en':'Main menu text','bg':'Текст на менюто','cs':'Text menu','da':'Menutekst','de':'Menütext','el':'Κείμενο μενού','es-es':'Texto del menú','et':'Menüü tekst','fi':'Valikon teksti','fr':'Texte du menu','he':'טקסט תפריט','hr':'Tekst izbornika','hu':'Menü szöveg','it':'Testo del menu','ja':'メニュー文字','ko':'메뉴 텍스트','lt':'Meniu tekstas','nl':'Menutekst','no':'Menytekst','pl':'Tekst menu','pt-br':'Texto do menu','pt-pt':'Texto do menu','ru':'Текст меню','sk':'Text menu','sv-se':'Menytext','th':'ข้อความเมนู','tr':'Menü yazısı','uk':'Текст меню','vi':'Chữ menu','zh-cn':'菜单文字','zh-tw':'選單文字'},
-        horizontal:    {'en':'Horizontal','bg':'Хоризонтално','cs':'Vodorovně','da':'Vandret','el':'Οριζόντια','et':'Horisontaal','fi':'Vaaka','fr':'Horizontal','he':'אופקי','hr':'Vodoravno','hu':'Vízszintes','it':'Orizzontale','ja':'横','ko':'가로','lt':'Horizontaliai','nl':'Horizontaal','no':'Horisontal','pl':'Poziomo','ru':'Горизонталь','sk':'Vodorovne','sv-se':'Horisontell','th':'แนวนอน','tr':'Yatay','uk':'Горизонталь','vi':'Ngang','zh-cn':'水平','zh-tw':'水平'},
-        vertical:      {'en':'Vertical','bg':'Вертикално','cs':'Svisle','da':'Lodret','el':'Κάθετα','et':'Vertikaal','fi':'Pysty','he':'אנכי','hr':'Okomito','hu':'Függőleges','it':'Verticale','ja':'縦','ko':'세로','lt':'Vertikaliai','nl':'Verticaal','no':'Vertikal','pl':'Pionowo','ru':'Вертикаль','sk':'Zvisle','sv-se':'Vertikal','th':'แนวตั้ง','tr':'Dikey','uk':'Вертикаль','vi':'Dọc','zh-cn':'垂直','zh-tw':'垂直'},
+        horizontal:    {'en':'Horizontal','bg':'Хоризонтално','cs':'Vodorovně','da':'Vandret','de':'Horizontal','el':'Οριζόντια','et':'Horisontaal','fi':'Vaaka','fr':'Horizontal','he':'אופקי','hr':'Vodoravno','hu':'Vízszintes','it':'Orizzontale','ja':'横','ko':'가로','lt':'Horizontaliai','nl':'Horizontaal','no':'Horisontal','pl':'Poziomo','ru':'Горизонталь','sk':'Vodorovne','sv-se':'Horisontell','th':'แนวนอน','tr':'Yatay','uk':'Горизонталь','vi':'Ngang','zh-cn':'水平','zh-tw':'水平'},
+        vertical:      {'en':'Vertical','bg':'Вертикално','cs':'Svisle','da':'Lodret','de':'Vertikal','el':'Κάθετα','et':'Vertikaal','fi':'Pysty','he':'אנכי','hr':'Okomito','hu':'Függőleges','it':'Verticale','ja':'縦','ko':'세로','lt':'Vertikaliai','nl':'Verticaal','no':'Vertikal','pl':'Pionowo','ru':'Вертикаль','sk':'Zvisle','sv-se':'Vertikal','th':'แนวตั้ง','tr':'Dikey','uk':'Вертикаль','vi':'Dọc','zh-cn':'垂直','zh-tw':'垂直'},
         alignment:     {'en':'Alignment','bg':'Подравняване','cs':'Zarovnání','da':'Justering','de':'Ausrichtung','el':'Στοίχιση','es-es':'Alineación','et':'Joondus','fi':'Tasaus','fr':'Alignement','he':'יישור','hr':'Poravnanje','hu':'Igazítás','it':'Allineamento','ja':'配置','ko':'정렬','lt':'Lygiavimas','nl':'Uitlijning','no':'Justering','pl':'Wyrównanie','pt-br':'Alinhamento','pt-pt':'Alinhamento','ru':'Выравнивание','sk':'Zarovnanie','sv-se':'Justering','th':'การจัดแนว','tr':'Hizalama','uk':'Вирівнювання','vi':'Căn chỉnh','zh-cn':'对齐','zh-tw':'對齊'},
         al_left:       {'en':'Left','bg':'Ляво','cs':'Vlevo','da':'Venstre','de':'Links','el':'Αριστερά','es-es':'Izquierda','et':'Vasak','fi':'Vasen','fr':'Gauche','he':'שמאל','hr':'Lijevo','hu':'Balra','it':'Sinistra','ja':'左','ko':'왼쪽','lt':'Kairė','nl':'Links','no':'Venstre','pl':'Lewo','pt-br':'Esquerda','pt-pt':'Esquerda','ru':'Слева','sk':'Vľavo','sv-se':'Vänster','th':'ซ้าย','tr':'Sol','uk':'Ліворуч','vi':'Trái','zh-cn':'左','zh-tw':'左'},
         al_center:     {'en':'Center','bg':'Център','cs':'Střed','da':'Midt','de':'Mitte','el':'Κέντρο','es-es':'Centro','et':'Kesk','fi':'Keski','fr':'Centre','he':'מרכז','hr':'Sredina','hu':'Közép','it':'Centro','ja':'中央','ko':'가운데','lt':'Centras','nl':'Midden','no':'Midt','pl':'Środek','pt-br':'Centro','pt-pt':'Centro','ru':'Центр','sk':'Stred','sv-se':'Mitten','th':'กลาง','tr':'Orta','uk':'Центр','vi':'Giữa','zh-cn':'中','zh-tw':'中'},
@@ -654,6 +690,11 @@
         bar_thickness: {'en':'Thickness','bg':'Дебелина','cs':'Tloušťka','da':'Tykkelse','de':'Dicke','el':'Πάχος','es-es':'Grosor','et':'Paksus','fi':'Paksuus','fr':'Épaisseur','he':'עובי','hr':'Debljina','hu':'Vastagság','it':'Spessore','ja':'太さ','ko':'두께','lt':'Storis','nl':'Dikte','no':'Tykkelse','pl':'Grubość','pt-br':'Espessura','pt-pt':'Espessura','ru':'Толщина','sk':'Hrúbka','sv-se':'Tjocklek','th':'ความหนา','tr':'Kalınlık','uk':'Товщина','vi':'Độ dày','zh-cn':'粗细','zh-tw':'粗細'},
         text_size:     {'en':'Text size','bg':'Размер на текста','cs':'Velikost textu','da':'Tekststørrelse','de':'Textgröße','el':'Μέγεθος κειμένου','es-es':'Tamaño del texto','et':'Teksti suurus','fi':'Tekstin koko','fr':'Taille du texte','he':'גודל טקסט','hr':'Veličina teksta','hu':'Szövegméret','it':'Dimensione testo','ja':'テキストサイズ','ko':'텍스트 크기','lt':'Teksto dydis','nl':'Tekstgrootte','no':'Tekststørrelse','pl':'Rozmiar tekstu','pt-br':'Tamanho do texto','pt-pt':'Tamanho do texto','ru':'Размер текста','sk':'Veľkosť textu','sv-se':'Textstorlek','th':'ขนาดข้อความ','tr':'Metin boyutu','uk':'Розмір тексту','vi':'Cỡ văn bản','zh-cn':'文字大小','zh-tw':'文字大小'},
         progress_bar:  {'en':'Progress bar','bg':'Лента за напредък','cs':'Ukazatel průběhu','da':'Statuslinje','de':'Fortschrittsbalken','el':'Γραμμή προόδου','es-es':'Barra de progreso','et':'Edenemisriba','fi':'Edistymispalkki','fr':'Barre de progression','he':'סרגל התקדמות','hr':'Traka napretka','hu':'Folyamatjelző','it':'Barra di avanzamento','ja':'プログレスバー','ko':'진행률 표시줄','lt':'Eigos juosta','nl':'Voortgangsbalk','no':'Fremdriftslinje','pl':'Pasek postępu','pt-br':'Barra de progresso','pt-pt':'Barra de progresso','ru':'Полоса загрузки','sk':'Indikátor priebehu','sv-se':'Förloppsindikator','th':'แถบความคืบหน้า','tr':'İlerleme çubuğu','uk':'Смуга завантаження','vi':'Thanh tiến trình','zh-cn':'进度条','zh-tw':'進度列'},
+        ld_style:      {'en':'Style','bg':'Стил','cs':'Styl','da':'Stil','de':'Stil','el':'Στυλ','es-es':'Estilo','et':'Stiil','fi':'Tyyli','fr':'Style','he':'סגנון','hr':'Stil','hu':'Stílus','it':'Stile','ja':'スタイル','ko':'스타일','lt':'Stilius','nl':'Stijl','no':'Stil','pl':'Styl','pt-br':'Estilo','pt-pt':'Estilo','ru':'Стиль','sk':'Štýl','sv-se':'Stil','th':'สไตล์','tr':'Stil','uk':'Стиль','vi':'Kiểu','zh-cn':'样式','zh-tw':'樣式'},
+        ls_round:      {'en':'Round','bg':'Заоблен','cs':'Oblé','da':'Rund','de':'Rund','el':'Στρογγυλό','es-es':'Redondo','et':'Ümar','fi':'Pyöreä','fr':'Arrondi','he':'מעוגל','hr':'Zaobljeno','hu':'Kerek','it':'Arrotondato','ja':'角丸','ko':'둥글게','lt':'Apvalus','nl':'Rond','no':'Rund','pl':'Zaokrąglony','pt-br':'Arredondado','pt-pt':'Arredondado','ru':'Круглый','sk':'Oblé','sv-se':'Rund','th':'มน','tr':'Yuvarlak','uk':'Круглий','vi':'Bo tròn','zh-cn':'圆角','zh-tw':'圓角'},
+        ls_square:     {'en':'Square','bg':'Ъгловат','cs':'Hranaté','da':'Kantet','de':'Eckig','el':'Γωνιώδες','es-es':'Recto','et':'Nurgeline','fi':'Kulmikas','fr':'Carré','he':'מרובע','hr':'Uglato','hu':'Szögletes','it':'Squadrato','ja':'直角','ko':'각지게','lt':'Kampuotas','nl':'Hoekig','no':'Kantet','pl':'Kanciasty','pt-br':'Reto','pt-pt':'Reto','ru':'Прямой','sk':'Hranaté','sv-se':'Kantig','th':'เหลี่ยม','tr':'Köşeli','uk':'Прямий','vi':'Vuông','zh-cn':'直角','zh-tw':'直角'},
+        ls_blocks:     {'en':'Blocks','bg':'Блокове','cs':'Bloky','da':'Blokke','de':'Blöcke','el':'Μπλοκ','es-es':'Bloques','et':'Plokid','fi':'Lohkot','fr':'Blocs','he':'בלוקים','hr':'Blokovi','hu':'Blokkok','it':'Blocchi','ja':'ブロック','ko':'블록','lt':'Blokai','nl':'Blokken','no':'Blokker','pl':'Bloki','pt-br':'Blocos','pt-pt':'Blocos','ru':'Блоки','sk':'Bloky','sv-se':'Block','th':'บล็อก','tr':'Bloklar','uk':'Блоки','vi':'Khối','zh-cn':'方块','zh-tw':'方塊'},
+        corners:       {'en':'Corners','bg':'Ъгли','cs':'Rohy','da':'Hjørner','de':'Ecken','el':'Γωνίες','es-es':'Esquinas','et':'Nurgad','fi':'Kulmat','fr':'Coins','he':'פינות','hr':'Kutovi','hu':'Sarkok','it':'Angoli','ja':'角','ko':'모서리','lt':'Kampai','nl':'Hoeken','no':'Hjørner','pl':'Narożniki','pt-br':'Cantos','pt-pt':'Cantos','ru':'Углы','sk':'Rohy','sv-se':'Hörn','th':'มุม','tr':'Köşeler','uk':'Кути','vi':'Góc','zh-cn':'边角','zh-tw':'邊角'},
         server_info:   {'en':'Server info','bg':'Информация за сървъра','cs':'Informace o serveru','da':'Serverinfo','de':'Serverinfo','el':'Πληροφορίες διακομιστή','es-es':'Info del servidor','et':'Serveri teave','fi':'Palvelimen tiedot','fr':'Infos du serveur','he':'פרטי שרת','hr':'Podaci o poslužitelju','hu':'Szerverinfó','it':'Info server','ja':'サーバー情報','ko':'서버 정보','lt':'Serverio informacija','nl':'Serverinfo','no':'Serverinfo','pl':'Informacje o serwerze','pt-br':'Info do servidor','pt-pt':'Info do servidor','ru':'Инфо о сервере','sk':'Informácie o serveri','sv-se':'Serverinfo','th':'ข้อมูลเซิร์ฟเวอร์','tr':'Sunucu bilgisi','uk':'Інфо про сервер','vi':'Thông tin máy chủ','zh-cn':'服务器信息','zh-tw':'伺服器資訊'},
         upd_available: {'en':'Update available','bg':'Налична е актуализация','cs':'Je k dispozici aktualizace','da':'Opdatering tilgængelig','de':'Update verfügbar','el':'Διαθέσιμη ενημέρωση','es-es':'Actualización disponible','et':'Uuendus saadaval','fi':'Päivitys saatavilla','fr':'Mise à jour disponible','he':'עדכון זמין','hr':'Dostupno ažuriranje','hu':'Frissítés érhető el','it':'Aggiornamento disponibile','ja':'アップデートがあります','ko':'업데이트 가능','lt':'Yra naujinys','nl':'Update beschikbaar','no':'Oppdatering tilgjengelig','pl':'Dostępna aktualizacja','pt-br':'Atualização disponível','pt-pt':'Atualização disponível','ru':'Доступно обновление','sk':'Je k dispozícii aktualizácia','sv-se':'Uppdatering tillgänglig','th':'มีอัปเดตใหม่','tr':'Güncelleme mevcut','uk':'Доступне оновлення','vi':'Có bản cập nhật','zh-cn':'有可用更新','zh-tw':'有可用的更新'},
         upd_installed: {'en':'Installed','bg':'Инсталирана','cs':'Nainstalováno','da':'Installeret','de':'Installiert','el':'Εγκατεστημένη','es-es':'Instalada','et':'Paigaldatud','fi':'Asennettu','fr':'Installée','he':'מותקנת','hr':'Instalirano','hu':'Telepítve','it':'Installata','ja':'インストール済み','ko':'설치된 버전','lt':'Įdiegta','nl':'Geïnstalleerd','no':'Installert','pl':'Zainstalowana','pt-br':'Instalada','pt-pt':'Instalada','ru':'Установлена','sk':'Nainštalované','sv-se':'Installerad','th':'ที่ติดตั้งอยู่','tr':'Yüklü','uk':'Встановлена','vi':'Đã cài đặt','zh-cn':'已安装','zh-tw':'已安裝'},
@@ -686,12 +727,14 @@
         }
         var se = vuoEl('vuo_mp_search');
         if (se) { var pt = vuoT('search_tracks'); if (se.placeholder !== pt) se.placeholder = pt; }
+        var ss = vuoEl('vuo_st_search');
+        if (ss) { var sp = vuoT('st_search'); if (ss.placeholder !== sp) ss.placeholder = sp; }
         var sb = vuoEl('vuo_st_build');
         if (sb) { var bd = vuoBuildDate(VUO_BUILD); if (sb.textContent !== bd) sb.textContent = bd; }
         var sh = vuoEl('vuo_st_sndhint');
-        if (sh) sh.innerHTML = vuoT('sounds_default') + '<br>' + vuoT('sounds_hint').replace('{snd}', '<b>hover</b> / <b>click</b> / <b>back</b>') + '<br><b>garrysmod/sound/vuo_sounds/</b>';
+        if (sh) sh.innerHTML = vuoT('drop_sounds').replace(/\b(hover|click|back)\b/g, '<b>$1</b>') + '<br><b>garrysmod/sound/vuo_sounds/</b><br><span class="vuo-mp-fmt">.mp3 / .ogg / .wav</span>';
         var fh = vuoEl('vuo_st_fonthint');
-        if (fh) fh.innerHTML = vuoT('drop_audio').replace('{fmt}', '<b>.ttf / .otf</b>') + '<br><b>garrysmod/materials/vuo_fonts/</b>';
+        if (fh) fh.innerHTML = vuoT('drop_fonts') + '<br><b>garrysmod/materials/vuo_fonts/</b><br><span class="vuo-mp-fmt">.ttf / .otf</span>';
     }
     var _vuoLocLang = '';
     function vuoNavRefreshLabels() {
@@ -716,6 +759,8 @@
     function nfLangLabels() {
         var items = document.querySelectorAll('.language_list li');
         var cur = vuoNavLang();
+        var ul = document.querySelector('ul.language_list');
+        var busy = !!(ul && ul.classList.contains('vuo-pop-closing'));
         for (var i = 0; i < items.length; i++) {
             var li = items[i];
             if (!li._nfLangDone) {
@@ -728,11 +773,55 @@
                 var span = document.createElement('span');
                 span.className = 'nf-langname';
                 span.textContent = nfLangNames[code] || code.toUpperCase();
+                var fl = vuoFlagsEl(code);
+                if (fl) { li.appendChild(fl); li.classList.add('vuo-lang-svg'); }
                 li.appendChild(span);
                 li._nfLang = code;
                 li._nfLangDone = true;
+                li.style.setProperty('--vuo-r', String(Math.floor(i / 2)));
             }
-            li.classList.toggle('vuo-active', li._nfLang === cur);
+            if (!busy) li.classList.toggle('vuo-active', li._nfLang === cur);
+        }
+        if (!busy) vuoLangHead(cur);
+    }
+    var VUO_FLAGS = {
+        'bg':'bg','cs':'cz','da':'dk','de':'de','el':'gr','en':'us gb','en-pt':'pirate','es-es':'es','et':'ee','fi':'fi',
+        'fr':'fr','he':'il','hr':'hr','hu':'hu','it':'it','ja':'jp','ko':'kr','lt':'lt','nl':'nl','no':'no',
+        'pl':'pl','pt-br':'br','pt-pt':'pt','ru':'ru','sk':'sk','sv-se':'se','th':'th','tr':'tr','uk':'ua',
+        'vi':'vn','zh-cn':'cn','zh-tw':'tw'
+    };
+    var VUO_LANG_EN = {
+        'bg':'Bulgarian','cs':'Czech','da':'Danish','de':'German','el':'Greek','en':'English','en-pt':'Pirate English',
+        'es-es':'Spanish','et':'Estonian','fi':'Finnish','fr':'French','he':'Hebrew','hr':'Croatian','hu':'Hungarian',
+        'it':'Italian','ja':'Japanese','ko':'Korean','lt':'Lithuanian','nl':'Dutch','no':'Norwegian','pl':'Polish',
+        'pt-br':'Portuguese (Brazil)','pt-pt':'Portuguese (Portugal)','ru':'Russian','sk':'Slovak','sv-se':'Swedish',
+        'th':'Thai','tr':'Turkish','uk':'Ukrainian','vi':'Vietnamese','zh-cn':'Chinese (Simplified)','zh-tw':'Chinese (Traditional)'
+    };
+    function vuoFlagsEl(code){
+        var f = VUO_FLAGS[code]; if (!f) return null;
+        var d = document.createElement('div'); d.className = 'vuo-flags';
+        var l = f.split(' ');
+        for (var i = 0; i < l.length; i++) { var im = document.createElement('img'); im.src = 'img/flags/' + l[i] + '.svg'; im.alt = ''; d.appendChild(im); }
+        return d;
+    }
+    var vuoLang = { head:null, cur:null };
+    function vuoLangHead(cur){
+        var ul = document.querySelector('ul.language_list'); if (!ul) return;
+        var h = vuoLang.head;
+        if (!h || h.parentNode !== ul) {
+            h = document.createElement('div'); h.className = 'vuo-lang-head';
+            h.innerHTML = '<div class="vuo-lang-cap" data-l="t_lang">' + vuoT('t_lang') + '</div><div class="vuo-lang-cur"></div>';
+            ul.insertBefore(h, ul.firstChild);
+            h._cur = h.querySelector('.vuo-lang-cur');
+            vuoLang.head = h; vuoLang.cur = null;
+        }
+        if (vuoLang.cur !== cur) {
+            vuoLang.cur = cur;
+            var nm = nfLangNames[cur] || cur.toUpperCase(), en = VUO_LANG_EN[cur] || '';
+            h._cur.innerHTML = '<div class="vuo-lang-curtxt"><div class="vuo-lang-curname"></div>' + (en && en !== nm ? '<div class="vuo-lang-cursub"></div>' : '') + '</div>';
+            h._cur.querySelector('.vuo-lang-curname').textContent = nm;
+            var sb = h._cur.querySelector('.vuo-lang-cursub'); if (sb) sb.textContent = en;
+            var fl = vuoFlagsEl(cur); if (fl) h._cur.insertBefore(fl, h._cur.firstChild);
         }
     }
 
@@ -799,7 +888,7 @@
               '<div class="vuo-mp-listhead"><span class="vuo-mp-listlbl" data-l="tracks">Tracks</span><span id="vuo_mp_listcount" class="vuo-mp-listcount"></span></div>'+
               '<label class="vuo-mp-searchrow">'+vuoMpIco('search')+'<input id="vuo_mp_search" class="vuo-mp-search" type="text" placeholder="Search tracks&hellip;"></label>'+
               '<div id="vuo_mp_list" class="vuo-mp-list"></div>'+
-              '<div class="vuo-mp-foot"><span id="vuo_mp_folder" class="vuo-mp-folder" title="Click to copy the path from your Steam folder"><span data-l="add_music">Add more music to</span><br><b>garrysmod/sound/vuo_music/</b></span><span class="vuo-mp-fmt">.mp3 / .ogg / .wav / .flac</span><span id="vuo_mp_msg" class="vuo-mp-msg"></span></div>'+
+              '<div class="vuo-mp-foot">'+vuoTipOpen('music')+'<span id="vuo_mp_folder" class="vuo-mp-folder" title="Click to copy the path from your Steam folder"><span data-l="add_music">Add more music to</span><br><b>garrysmod/sound/vuo_music/</b></span><span class="vuo-mp-fmt">.mp3 / .ogg / .wav / .flac</span><span id="vuo_mp_msg" class="vuo-mp-msg"></span>'+VUO_TIP_END+'</div>'+
             '</div>'+
           '</div>';
         document.body.appendChild(p); vuoMusic.panel = p;
@@ -809,7 +898,7 @@
 
         vuoWrapSounds();
         vuoPanelSounds(p,
-            '.vuo-mp-btn,.vuo-mp-tg,.vuo-mp-item,.vuo-mp-en,.vuo-mp-art,.vuo-mp-close,.vuo-mp-search,.vuo-mp-listhead,.vuo-volicon',
+            '.vuo-mp-btn,.vuo-mp-tg,.vuo-mp-item,.vuo-mp-en,.vuo-mp-art,.vuo-mp-close,.vuo-mp-search,.vuo-mp-listhead,.vuo-volicon,.vuo-st-tiphead',
             '.vuo-mp-btn,.vuo-mp-item,.vuo-mp-art,.vuo-mp-expand');
         vuoEl('vuo_mp_close').addEventListener('click', function(){ vuoUiPlay('back'); vuoMusicToggle(); });
         vuoEl('vuo_mp_play').addEventListener('click', vuoMusicPlayPause);
@@ -831,6 +920,7 @@
         vuoMusic.vol = (vuoCfg.vol!=null?vuoCfg.vol:0.7); a0.volume = vuoMusic.vol; a1.volume = vuoMusic.vol; vuoVolUi();
 
         vuoEl('vuo_mp_folder').addEventListener('click', function(){ vuoCopyPath(['sound','vuo_music'], vuoEl('vuo_mp_msg')); });
+        p.addEventListener('click', vuoTipClick);
 
         function vuoSeekMark(){ vuoMusic.seekUntil = Date.now() + 2500; }
         function vuoBindAudio(au){
@@ -916,7 +1006,23 @@
         panel.style.setProperty('right', 'auto', 'important');
         panel.style.setProperty('bottom', 'auto', 'important');
         panel.style.setProperty('top', top+'px', 'important');
+        panel.style.setProperty('--vuo-pop-dy', (top+ph<=br.top+1 ? 8 : -8)+'px');
     }
+    function vuoBadgeFit(){
+        var b=document.querySelector('#NavBar number'); if(!b) return;
+        var hide=false, br=vuoRect(b);
+        if(br.width>0){
+            var ps=document.querySelectorAll('ul.popup'), m=6;
+            for(var i=0;i<ps.length;i++){
+                var p=ps[i];
+                if(p.classList.contains('vuo-pop-closing') || getComputedStyle(p).display==='none') continue;
+                var r=vuoRect(p);
+                if(r.width>0 && br.left<r.right+m && br.right>r.left-m && br.top<r.bottom+m && br.bottom>r.top-m){ hide=true; break; }
+            }
+        }
+        if(b.classList.contains('vuo-badge-off')!==hide) b.classList.toggle('vuo-badge-off', hide);
+    }
+    window.vuoBadgeFit = vuoBadgeFit;
     var vuoFollow = { until: 0, on: false };
     function vuoFollowFrame(){
         var h=window.location.hash;
@@ -937,25 +1043,147 @@
     function vuoPushProblemsRect(btn){
         if(!btn || typeof lua==='undefined' || !lua.Run) return;
         if(vuoIdle.ns && !btn.classList.contains('nf-active')) return;
+        var un=function(sel){
+            var els=document.querySelectorAll(sel), u=null;
+            for(var i=0;i<els.length;i++){ var q=vuoRect(els[i]); if(!(q.width>0 && q.height>0)) continue; if(!u) u=[q.left,q.top,q.right,q.bottom]; else { u[0]=Math.min(u[0],q.left); u[1]=Math.min(u[1],q.top); u[2]=Math.max(u[2],q.right); u[3]=Math.max(u[3],q.bottom); } }
+            return u ? ('{'+u.map(function(v){ return Math.round(v*vuoZoom/8)*8; }).join(',')+'}') : '';
+        };
+        var nv=null, ob=vuoNavOtherRows(btn);
+        for(var j=0;j<ob.length;j++){ var q=ob[j]; if(!nv) nv=[q.left,q.top,q.right,q.bottom]; else { nv[0]=Math.min(nv[0],q.left); nv[1]=Math.min(nv[1],q.top); nv[2]=Math.max(nv[2],q.right); nv[3]=Math.max(nv[3],q.bottom); } }
+        var mk=[un('div[ng-controller="ControllerMain"] .options ul li a'), un(VUO_LOGO_SEL+', #vuo_g10logo'), nv ? ('{'+nv.map(function(v){ return Math.round(v*vuoZoom/8)*8; }).join(',')+'}') : ''].filter(Boolean).join(',');
+        if(vuoPushProblemsRect._menu!==mk){ vuoPushProblemsRect._menu=mk; try{ lua.Run("VUO_MenuBoxes={"+mk+"}"); }catch(e){} }
         var r=btn.getBoundingClientRect(), s=vuoZoom/vuoRectK;
         if(r.width===0 && r.height===0) return;
-        var l=Math.round(r.left*s), t=Math.round(r.top*s), ri=Math.round(r.right*s), b=Math.round(r.bottom*s);
+        var L=r.left, T=r.top, R=r.right, B=r.bottom, nb=btn.querySelector('number');
+        if(nb){ var nr=nb.getBoundingClientRect(); if(nr.width>0 && nr.height>0){ L=Math.min(L,nr.left); T=Math.min(T,nr.top); R=Math.max(R,nr.right); B=Math.max(B,nr.bottom); } }
+        var l=Math.round(L*s), t=Math.round(T*s), ri=Math.round(R*s), b=Math.round(B*s);
         var key=l+','+t+','+ri+','+b;
         if(vuoPushProblemsRect._last===key) return;
         vuoPushProblemsRect._last=key;
         try{ lua.Run("VUO_ProblemsBtn={"+l+","+t+","+ri+","+b+"}"); }catch(e){}
     }
-    function vuoMusicWide(){ if(vuoMusic.panel) vuoMusic.panel.classList.toggle('vuo-mp-wide', vuoVW() >= 900 && !vuoCfg.mpListShut); }
+    function vuoNavOtherRows(btn){
+        var out=[], pr=btn.getBoundingClientRect(), nav=document.querySelectorAll('#NavBar .button, #NavBar .smallicon, .nf-corner-btn');
+        for(var j=0;j<nav.length;j++){
+            if(nav[j]===btn || btn.contains(nav[j]) || nav[j].contains(btn)) continue;
+            var q=vuoRect(nav[j]); if(!(q.width>0 && q.height>0)) continue;
+            var cy=(q.top+q.bottom)/2*vuoRectK; if(cy>=pr.top && cy<=pr.bottom) continue;
+            out.push(q);
+        }
+        return out;
+    }
+    var vuoMpFit = { wH: 0, nH: 0, sH: 0, key: '', wide: false, w: 0, nw: 0, again: 0 };
+    function vuoMpMenuBoxes(){
+        var out=[], els=document.querySelectorAll('div[ng-controller="ControllerMain"] .options ul li a, div[ng-controller="ControllerMain"] .options ul li:first-child img, #vuo_g10logo');
+        for(var i=0;i<els.length;i++){ var r=vuoRect(els[i]); if(r.width>0 && r.height>0) out.push(r); }
+        return out;
+    }
+    function vuoMpCover(l, t, w, h, boxes){
+        var a=0, p=32;
+        for(var i=0;i<boxes.length;i++){
+            var b=boxes[i], ox=Math.min(l+w, b.right+p)-Math.max(l, b.left-p), oy=Math.min(t+h, b.bottom+p)-Math.max(t, b.top-p);
+            if(ox>0 && oy>0) a+=ox*oy;
+        }
+        return a;
+    }
+    function vuoMpLeft(br, pw, W){ var g=6, l=br.right-pw; if(l<g) l=br.left; return Math.max(g, Math.min(l, W-pw-g)); }
+    function vuoMpRoom(br, M, m, top, h, boxes, W){
+        var g=6, fromRight=(br.right-M>=g), lim=fromRight?0:W;
+        for(var i=0;i<boxes.length;i++){
+            var b=boxes[i]; if(b.bottom+32<=top || b.top-32>=top+h) continue;
+            if(fromRight){ if(b.left<br.right) lim=Math.max(lim, b.right+32); }
+            else if(b.right>br.left) lim=Math.min(lim, b.left-32);
+        }
+        var room=Math.floor((fromRight ? br.right-lim : lim-br.left)/10)*10;
+        return (room<M && room>=m) ? room : M;
+    }
+    function vuoMusicWide(force){
+        var P=vuoMusic.panel; if(!P) return;
+        var W=vuoVW(), cur=P.classList.contains('vuo-mp-wide');
+        if(P.classList.contains('vuo-open') && P.offsetHeight){ if(cur) vuoMpFit.wH=P.offsetHeight; else if(vuoCfg.mpListShut) vuoMpFit.sH=P.offsetHeight; else vuoMpFit.nH=P.offsetHeight; }
+        var br=vuoMusic.btn ? vuoRect(vuoMusic.btn) : null;
+        var key=[Math.round(W), Math.round(vuoVH()), vuoZoom, br?Math.round(br.left):0, br?Math.round(br.right):0, br?Math.round(br.bottom):0, vuoCfg.menuLayout, vuoCfg.menuAlign, vuoCfg.loLogoAlign, vuoCfg.loBtnX, vuoCfg.loBtnY, vuoCfg.loLogoX, vuoCfg.loLogoY, vuoCfg.loLogoScale, vuoCfg.loLogoHide, vuoCfg.menuFontSize, vuoCfg.menuSpacing, vuoCfg.font, vuoCfg.mpListShut, vuoNavLang(), !!vuoMpFit.wH, !!vuoMpFit.nH, !!vuoMpFit.sH].join('|');
+        var now=Date.now(), redo=(vuoMpFit.again>0 && now>=vuoMpFit.again);
+        if(force || redo || key!==vuoMpFit.key){
+            vuoMpFit.key=key; vuoMpFit.again=redo ? 0 : now+1200;
+            var nmax=Math.min(600, W-20), canWide=(W>=900 && !vuoCfg.mpListShut), wide=canWide, w=canWide?760:nmax, nw=nmax;
+            if(br && br.width){
+                var boxes=vuoMpMenuBoxes();
+                if(boxes.length){
+                    var top=br.bottom+6, nh=vuoCfg.mpListShut ? (vuoMpFit.sH||220) : (vuoMpFit.nH||Math.round(vuoVH()*0.8));
+                    nw=vuoMpRoom(br, nmax, 320, top, nh, boxes, W);
+                    if(canWide){
+                        var wh=vuoMpFit.wH||452, ww=vuoMpRoom(br, 760, 640, top, wh, boxes, W);
+                        var cw=vuoMpCover(vuoMpLeft(br, ww, W), top, ww, wh, boxes), cn=vuoMpCover(vuoMpLeft(br, nw, W), top, nw, nh, boxes);
+                        if(vuoMpFit.wide) cw*=0.85; else cn*=0.85;
+                        wide=(cw<=cn); w=wide?ww:nw;
+                    } else { wide=false; w=nw; }
+                }
+            }
+            vuoMpFit.wide=wide; vuoMpFit.w=w; vuoMpFit.nw=nw;
+        }
+        vuoMpApplyWidth(P, W);
+    }
+    function vuoMpApplyWidth(P, W){
+        P.classList.toggle('vuo-mp-wide', vuoMpFit.wide);
+        var full=vuoMpFit.wide ? 760 : Math.min(600, W-20);
+        if(vuoMpFit.w && vuoMpFit.w<full) P.style.setProperty('width', vuoMpFit.w+'px', 'important'); else P.style.removeProperty('width');
+    }
+    function vuoMusicFitH(){
+        var P=vuoMusic.panel, btn=vuoMusic.btn; if(!P || !btn) return;
+        var br=vuoRect(btn); if(!br.width) return;
+        var body=P.querySelector('.vuo-mp-body'), left=P.querySelector('.vuo-mp-left'), right=P.querySelector('.vuo-mp-right'), list=P.querySelector('.vuo-mp-list');
+        if(!body || !left || !right || !list) return;
+        var W=vuoVW(), H=vuoVH(), g=6, pad=32, below=(br.top+br.bottom)/2<H/2;
+        var boxes=vuoMpMenuBoxes().concat(vuoNavOtherRows(btn));
+        var r8=function(v){ return Math.round(v/8); };
+        var key=[W, H, r8(br.left), r8(br.top), r8(br.right), r8(br.bottom), P.offsetWidth, list.scrollHeight, vuoMpFit.wide?1:0, vuoCfg.mpListShut?1:0].concat(boxes.map(function(b){ return r8(b.left)+':'+r8(b.top)+':'+r8(b.right)+':'+r8(b.bottom); })).join('|');
+        if(vuoMusicFitH._key===key) return;
+        vuoMusicFitH._key=key;
+        var room=function(w){
+            var l=vuoMpLeft(br, w, W), lim=below ? H-g-(br.bottom+g) : (br.top-g)-g;
+            for(var i=0;i<boxes.length;i++){
+                var b=boxes[i]; if(b.right+pad<=l || b.left-pad>=l+w) continue;
+                if(below){ if(b.top-pad>=br.bottom+g) lim=Math.min(lim, b.top-pad-(br.bottom+g)); }
+                else if(b.bottom+pad<=br.top-g) lim=Math.min(lim, (br.top-g)-(b.bottom+pad));
+            }
+            return Math.floor(lim/8)*8;
+        };
+        var need=function(){
+            var head=P.offsetHeight-body.offsetHeight, rest=right.offsetHeight-list.offsetHeight, rows=Math.min(list.scrollHeight, 68);
+            return head+(P.classList.contains('vuo-mp-wide') ? Math.max(left.offsetHeight, rest+rows) : left.offsetHeight+rest+rows);
+        };
+        var least=function(){ return P.offsetHeight-body.offsetHeight+left.offsetHeight; };
+        P.classList.remove('vuo-mp-scroll'); P.style.removeProperty('max-height');
+        var lim=room(P.offsetWidth);
+        if(vuoMpFit.wide && lim<need() && vuoMpFit.nw){
+            var keepW=vuoMpFit.w;
+            vuoMpFit.wide=false; vuoMpFit.w=vuoMpFit.nw; vuoMpApplyWidth(P, W);
+            lim=room(P.offsetWidth);
+            if(lim<least()){ vuoMpFit.wide=true; vuoMpFit.w=keepW; vuoMpApplyWidth(P, W); return; }
+        }
+        if(lim<P.offsetHeight && lim>=least()){
+            P.style.setProperty('max-height', lim+'px', 'important');
+            if(lim<need()) P.classList.add('vuo-mp-scroll');
+        }
+    }
     function vuoMusicToggle(){
         if(!vuoMusic.panel) return;
         vuoMusic.open=!vuoMusic.open;
         if(vuoMusic.open) vuoCloseTopPanels('music');
-        if(vuoMusic.open){ vuoMusicWide(); vuoPositionPanel(vuoMusic.panel, vuoMusic.btn); }
+        if(vuoMusic.open){ vuoMusicWide(true); vuoMusicFitH(); vuoPositionPanel(vuoMusic.panel, vuoMusic.btn); }
         vuoMusic.panel.classList.toggle('vuo-open', vuoMusic.open);
         if (vuoMusic.btn){ vuoMusic.btn.classList.toggle('nf-active', vuoMusic.open); vuoMusic.btn.style.opacity = vuoMusic.open ? '1' : '0.45'; }
         if (vuoMusic.open) { vuoScanDurations(); vuoScanMeta(); }
     }
+    function vuoProblemsClose(){
+        if(!window.vuoProblemsOpen) return;
+        window.vuoProblemsOpen=false;
+        try{ if(typeof lua!=='undefined' && lua.Run) lua.Run("if VUO_CloseProblems then VUO_CloseProblems() end"); }catch(e){}
+    }
+    window.addEventListener('hashchange', vuoProblemsClose);
     function vuoCloseTopPanels(keep){
+        if(keep!=='problems') vuoProblemsClose();
         if(keep!=='music' && vuoMusic.open) vuoMusicToggle();
         if(keep!=='settings' && vuoSt.open) vuoStToggle();
         if(keep!=='news' && window.nfNewsOpen){
@@ -1074,7 +1302,7 @@
     function vuoToastTick(onMain){
         var d=vuoToast.el; if(!d) return;
         var upd=!!(vuoUpd.el && vuoUpd.el.classList.contains('vuo-open'));
-        var on=(vuoToast.hover || Date.now()<vuoToast.until) && onMain && !upd && !vuoUpd.ingame && !vuoSt.open && !vuoMusic.open && !vuoNpIsOpen() && vuoCfg.npToast!==false;
+        var on=(vuoToast.hover || Date.now()<vuoToast.until) && onMain && !upd && !vuoUpd.ingame && !vuoSt.open && !vuoMusic.open && !vuoOtherPanelOpen() && !vuoNpIsOpen() && vuoCfg.npToast!==false;
         if(on){ var br=vuoRect(vuoMusic.btn); if(br.width===0 && br.height===0) on=false; }
         if(on) vuoPositionPanel(d, vuoMusic.btn);
         else { vuoToast.until=0; vuoToast.hover=false; }
@@ -1284,7 +1512,12 @@
     function vuoMusicRenderList(){
         var lc=vuoEl('vuo_mp_listcount'); if(lc) lc.textContent = vuoMusic.tracks.length || '';
         var list=vuoEl('vuo_mp_list'); if(!list) return;
-        if(!vuoMusic.tracks.length){ list.innerHTML='<div class="vuo-mp-empty">'+vuoT('no_tracks')+'<br>'+vuoT('drop_audio').replace('{fmt}','<b>.mp3 / .ogg / .wav / .flac</b>')+'<br><b>garrysmod/sound/vuo_music/</b></div>'; return; }
+        var ft=document.querySelector('#vuo_music_panel .vuo-mp-foot'); if(ft) ft.classList.toggle('vuo-mp-nofoot', !vuoMusic.tracks.length);
+        if(!vuoMusic.tracks.length){
+            list.innerHTML='<div class="vuo-mp-empty">'+vuoT('no_tracks')+'<br><span class="vuo-mp-folder" title="Click to copy the path from your Steam folder">'+vuoT('drop_audio').replace('{fmt}','<b>.mp3 / .ogg / .wav / .flac</b>')+'<br><b>garrysmod/sound/vuo_music/</b></span><br><span class="vuo-mp-msg"></span></div>';
+            var ec=list.querySelector('.vuo-mp-empty .vuo-mp-folder'); if(ec) ec.addEventListener('click', function(){ vuoCopyPath(['sound','vuo_music'], list.querySelector('.vuo-mp-empty .vuo-mp-msg')); });
+            return;
+        }
         var f=vuoMusic.filter||'', h='', any=false;
         for(var i=0;i<vuoMusic.tracks.length;i++){
             var nm=vuoMusic.tracks[i].name, md=vuoMusic.meta[vuoMusic.tracks[i].url]||{}, sp=vuoSplitName(nm);
@@ -1715,14 +1948,14 @@
 
     window.vuoSetMusic = function(tracks){ vuoMusic.tracks = tracks||[]; if(!vuoMusic.built) vuoMusicBuild(); vuoMusicRenderList(); };
 
-    var vuoCfg = { uiScale:0, dim:0.48, panelOp:0.68, stFold:null, mpListShut:false, accentBlue:'17,148,240', accentGreen:'60,200,140', oneColor:false, accentGreenPrev:'', music:true, autoplay:false, bg:'', bgOn:[], bgSwap:30, bgFade:true, bgBlurOn:false, bgBlur:0, bganim:'none', liveBg:false, liveBgMap:'random', shuffle:false, repeat:'off', disabled:[], crossfade:0, stopOnJoin:false, npToast:true, customSounds:true, hoverStyle:'vuo', hoverBar:true, font:'', menuFontSize:24, menuSpacing:0.04, vol:0.7,
-                    menuLayout:'centered', menuAlign:'center', menuShade:true, menuShadeStr:0.5, loBtnX:0, loBtnY:0, loLogoX:0, loLogoY:0, loLogoScale:1, loLogoHide:false, loLogoAlign:null, logoIdle:true, textIdle:true, navIdle:true, navIconsOnly:false,
+    var vuoCfg = { uiScale:0, dim:0.48, panelOp:0.68, stFold:null, tipShut:[], tips:true, mpListShut:false, accentBlue:'17,148,240', accentGreen:'60,200,140', oneColor:false, accentGreenPrev:'', music:true, autoplay:false, bg:'', bgOn:[], bgSwap:30, bgFade:true, bgBlurOn:false, bgBlur:0, bganim:'none', liveBg:false, liveBgMap:'random', shuffle:false, repeat:'off', disabled:[], crossfade:0, stopOnJoin:false, npToast:true, customSounds:true, hoverStyle:'vuo', hoverBar:false, font:'', menuFontSize:24, menuSpacing:0.04, vol:0.7,
+                    menuLayout:'cinematic', menuAlign:'center', menuShade:null, menuShadeStr:0.5, cfgV:2, loBtnX:0, loBtnY:0, loLogoX:0, loLogoY:0, loLogoScale:1, loLogoHide:false, loLogoAlign:null, logoIdle:true, textIdle:true, navIdle:true, navIconsOnly:false,
                     navPbX:0, navPbY:0, navGmX:0, navGmY:0, navGtX:0, navGtY:0, navLgX:0, navLgY:0,
                     navNwX:0, navNwY:0, navStX:0, navStY:0, navMuX:0, navMuY:0,
-                    ldWidth:280, ldBar:7, ldText:13, ldPos:'right', ldY:0, ldInfoScale:1, ldInfoPos:'left', ldInfoY:100, updSeen:'', updOk:'' };
+                    ldWidth:280, ldBar:7, ldStyle:'round', ldText:13, ldPos:'right', ldY:0, ldInfoScale:1, ldInfoPos:'left', ldInfoY:100, ldInfoCorner:'round', updSeen:'', updOk:'' };
     var vuoSt  = { built:false, open:false, panel:null, btn:null, bgs:[], defbgs:[], defOpen:false, cusOpen:false, navTarget:'problems' };
-    var VUO_VERSION = '1.5.1';
-    var VUO_BUILD = 20261124;
+    var VUO_VERSION = '1.5.2';
+    var VUO_BUILD = 20261129;
     var VUO_RELEASES = 'https://github.com/qudeowl/vanilla-ui-overhaul/releases/latest';
     var VUO_BUILD_URL = 'https://raw.githubusercontent.com/qudeowl/vanilla-ui-overhaul/main/build.txt';
     var vuoUpd = { latest:'', build:0, lua:null, state:'', cfg:false, ingame:false, el:null, okHide:false, okTimer:0, failTimer:0 };
@@ -1819,11 +2052,17 @@
         if(s.getAttribute('data-s')!==st) s.setAttribute('data-s', st);
         var b=vuoEl('vuo_st_updcheck'); if(b) b.classList.toggle('vuo-busy', st==='checking');
     }
+    function vuoOtherPanelOpen(){
+        if(window.vuoProblemsOpen || window.nfNewsOpen) return true;
+        var p=document.querySelectorAll('ul.popup');
+        for(var i=0;i<p.length;i++){ if(getComputedStyle(p[i]).display!=='none') return true; }
+        return false;
+    }
     function vuoUpdTick(onMain){
         vuoUpdStatus();
         var u=vuoUpd, lost=u.lua===false && vuoCfg.luaSeen!==VUO_VERSION+'@'+VUO_BUILD, newer=!lost && u.latest!=='' && vuoUpdNewer();
         var shown = lost || (newer ? (vuoUpdKey()!==vuoCfg.updSeen) : (u.latest!=='' && !u.okHide && VUO_VERSION+'@'+VUO_BUILD!==vuoCfg.updOk));
-        var on = onMain && u.cfg && !u.ingame && !vuoSt.open && !vuoMusic.open && shown;
+        var on = onMain && u.cfg && !u.ingame && !vuoSt.open && !vuoMusic.open && !vuoOtherPanelOpen() && shown;
         if(!on && !u.el) return;
         var d=vuoUpdBuild();
         if(on){
@@ -1893,10 +2132,91 @@
         return inner;
     }
 
-    function vuoCssBg(){ return !!(vuoCfg.bgBlurOn && (vuoCfg.bgBlur||0) > 0 && vuoBgOn().length); }
+    function vuoIsVideo(u){ return /\.webm$/i.test(String(u||'').split('?')[0]); }
+    function vuoCssBg(){ var on=vuoBgOn(); return !!(on.length && ((vuoCfg.bgBlurOn && (vuoCfg.bgBlur||0) > 0) || on.some(vuoIsVideo))); }
+    function vuoBgVideoFree(v){
+        v._tok=(v._tok||0)+1;
+        try { v.pause(); } catch(e){}
+        if(v._blob){ try { URL.revokeObjectURL(v._blob); } catch(e){} v._blob=null; }
+        v.removeAttribute('src');
+        try { v.load(); } catch(e){}
+    }
+    function vuoBgVideoLoad(v, u){
+        vuoBgVideoFree(v);
+        var tok=v._tok;
+        var go=function(src){ if(v._tok!==tok) return; v.src=src; vuoBgVideoTick(); };
+        try {
+            var xhr=new XMLHttpRequest(); xhr.open('GET', u, true); xhr.responseType='blob';
+            xhr.onload=function(){
+                if(v._tok!==tok) return;
+                if((xhr.status===200||xhr.status===0) && xhr.response && xhr.response.size>0){ try { v._blob=URL.createObjectURL(xhr.response); go(v._blob); return; } catch(e){} }
+                go(u);
+            };
+            xhr.onerror=function(){ go(u); };
+            xhr.send();
+        } catch(e){ go(u); }
+    }
+    var vuoBlurPx=0, vuoBlurRaf=0;
+    function vuoBgBlurDraw(cv){
+        var img=cv._img; if(!img || !img.width) return;
+        var vw=window.innerWidth||1920, vh=window.innerHeight||1080, S=vuoBlurPx*vuoZoom;
+        var q=Math.min(S>=10 ? 0.5 : 1, 2560/(vw*1.16));
+        var W=Math.max(2, Math.round(vw*1.16*q)), H=Math.max(2, Math.round(vh*1.16*q)), r=S*q;
+        var key=W+'x'+H+'@'+r.toFixed(2);
+        if(cv._key===key) return;
+        cv._key=key;
+        if(cv.width!==W || cv.height!==H){ cv.width=W; cv.height=H; }
+        var x=cv.getContext('2d'); if(!x) return;
+        var m=Math.ceil(r*2), s=Math.max((W+2*m)/img.width, (H+2*m)/img.height), dw=img.width*s, dh=img.height*s;
+        x.clearRect(0, 0, W, H);
+        x.filter=r>0 ? ('blur('+r.toFixed(2)+'px)') : 'none';
+        x.drawImage(img, (W-dw)/2, (H-dh)/2, dw, dh);
+        x.filter='none';
+    }
+    function vuoBgBlurAll(){
+        if(vuoBlurRaf) return;
+        vuoBlurRaf=requestAnimationFrame(function(){
+            vuoBlurRaf=0;
+            var c=document.querySelectorAll('.vuo-bg-layer canvas.vuo-bg-cv');
+            for(var i=0;i<c.length;i++) vuoBgBlurDraw(c[i]);
+        });
+    }
+    function vuoBgCanvas(inner, u){
+        var cv=inner.querySelector('canvas.vuo-bg-cv');
+        if(!u){ if(cv){ cv._tok=(cv._tok||0)+1; cv._img=null; inner.removeChild(cv); } return; }
+        if(!cv){ cv=document.createElement('canvas'); cv.className='vuo-bg-cv'; inner.appendChild(cv); }
+        if(cv._u===u) return;
+        cv._u=u; cv._key=null; cv._img=null;
+        var x=cv.getContext('2d'); if(x) x.clearRect(0, 0, cv.width, cv.height);
+        var tok=cv._tok=(cv._tok||0)+1, img=new Image();
+        img.onload=function(){ if(cv._tok!==tok) return; cv._img=img; vuoBgBlurDraw(cv); };
+        img.src=u;
+    }
+    function vuoBgSet(layer, u){
+        var inner=vuoBgInner(layer), vid=vuoIsVideo(u), v=inner.querySelector('video.vuo-bg-vid');
+        layer.classList.toggle('vuo-bg-video', vid);
+        inner.style.backgroundImage='';
+        if(vid){
+            vuoBgCanvas(inner, '');
+            if(!v){ v=document.createElement('video'); v.className='vuo-bg-vid'; v.muted=true; v.loop=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('preload','auto'); inner.appendChild(v); }
+            if(v._u!==u){ v._u=u; vuoBgVideoLoad(v, u); }
+        } else {
+            if(v){ vuoBgVideoFree(v); inner.removeChild(v); }
+            vuoBgCanvas(inner, u);
+        }
+    }
+    function vuoBgVideoTick(){
+        var ids=['vuo_bg','vuo_bg2'];
+        for(var i=0;i<2;i++){
+            var el=document.getElementById(ids[i]); if(!el) continue;
+            var v=el.querySelector('video.vuo-bg-vid'); if(!v) continue;
+            var want=!window.vuoUiHidden && el.style.display!=='none' && el.style.opacity!=='0' && !document.body.classList.contains('vuo-live-on') && !!v.getAttribute('src');
+            if(want && v.paused){ try { var p=v.play(); if(p && p.catch) p.catch(function(){}); } catch(e){} }
+            else if(!want && !v.paused){ try { v.pause(); } catch(e){} }
+        }
+    }
 
-    function vuoAnimLocked(){ return !!vuoCfg.bgBlurOn; }
-    function vuoAnimEff(){ return vuoAnimLocked() ? 'none' : (vuoCfg.bganim||'none'); }
+    function vuoAnimEff(){ return vuoCfg.bganim||'none'; }
 
     function vuoApplyBg(){
         var on=vuoBgOn(), css=vuoCssBg();
@@ -1921,23 +2241,21 @@
 
         if(!css){
             vuoCssKey=null;
+            vuoBgSet(bg, ''); vuoBgSet(bg2, '');
             bg.className=bg2.className='vuo-bg-layer';
             return;
         }
 
         var anim=vuoAnimEff();
-        var px=Math.round((vuoCfg.bgBlur||0)*vuoVH()*0.024);
-
-        var K = px >= 10 ? 2 : 1;
+        vuoBlurPx=vuoCfg.bgBlurOn ? Math.round((vuoCfg.bgBlur||0)*vuoVH()*0.024) : 0;
 
         for(var i=0;i<2;i++){
             var el=(i?bg2:bg);
             el.className='vuo-bg-layer vuo-bg-blurred vuo-bganim-'+anim;
+            el.classList.toggle('vuo-bg-video', !!el.querySelector('video.vuo-bg-vid'));
             el.style.filter='';
             var inner=vuoBgInner(el);
-            inner.style.width=inner.style.height=(100/K)+'%';
-            inner.style.transform=(K>1)?('scale('+K+')'):'none';
-            inner.style.filter='blur('+(px/K).toFixed(2)+'px)';
+            inner.style.width=inner.style.height=inner.style.transform=inner.style.filter='';
         }
 
         var key=on.join('|');
@@ -1946,10 +2264,12 @@
             vuoBgCycle.idx=0; vuoBgCycle.layer=0;
             bg.style.transition='none'; bg2.style.transition='none';
             bg.style.backgroundImage=''; bg2.style.backgroundImage='';
-            vuoBgInner(bg).style.backgroundImage='url("'+on[0]+'")';
             bg.style.opacity='1'; bg2.style.opacity='0';
+            vuoBgSet(bg, on[0]); vuoBgSet(bg2, '');
         }
         if(on.length>1) vuoBgCycle.timer=setInterval(vuoBgNext, Math.max(5,vuoCfg.bgSwap||30)*1000);
+        vuoBgBlurAll();
+        vuoBgVideoTick();
     }
     function vuoBgNext(){
         var on=vuoBgOn(); if(on.length<2) return;
@@ -1960,9 +2280,12 @@
         var fade=(vuoCfg.bgFade!==false);
         nxt.style.transition = fade ? 'opacity 1.2s ease' : 'none';
         cur.style.transition = fade ? 'opacity 1.2s ease' : 'none';
-        vuoBgInner(nxt).style.backgroundImage='url("'+on[vuoBgCycle.idx]+'")';
         nxt.style.opacity='1'; cur.style.opacity='0';
+        vuoBgSet(nxt, on[vuoBgCycle.idx]);
         vuoBgCycle.layer=show;
+        vuoBgVideoTick();
+        clearTimeout(vuoBgCycle.freeT);
+        vuoBgCycle.freeT=setTimeout(function(){ if(cur.style.opacity==='0') vuoBgSet(cur, ''); }, fade ? 1400 : 50);
     }
 
     function vuoApplyLayout(){
@@ -1989,7 +2312,7 @@
         }
         st.textContent = css;
         var van=(vuoCfg.menuLayout==='vanilla');
-        document.body.classList.toggle('vuo-menu-shade', !!vuoCfg.menuShade);
+        document.body.classList.toggle('vuo-menu-shade', vuoShadeOn());
         vuoApplyShade();
         document.body.classList.toggle('vuo-layout-centered', !vuoCfg.menuLayout || vuoCfg.menuLayout==='centered');
         document.body.classList.toggle('vuo-layout-vanilla', van);
@@ -2016,6 +2339,7 @@
         return 'center';
     }
     var VUO_SHADE_PROFILE=[[0,0.94],[0.0625,0.94],[0.125,0.92],[0.25,0.82],[0.375,0.66],[0.5,0.47],[0.625,0.28],[0.75,0.12],[0.875,0.02],[1,0]];
+    function vuoShadeOn(){ var m=vuoCfg.menuShade; return (m===true || m===false) ? m : (vuoCfg.menuLayout||'centered')!=='centered'; }
     function vuoShadeStr(){ var s=+vuoCfg.menuShadeStr; return isFinite(s) && s>=0 ? s : 0.5; }
     function vuoApplyShade(){
         var s=Math.min(1.5, vuoShadeStr()), lo=vuoCfg.menuLayout||'centered', pos, head;
@@ -2325,8 +2649,12 @@
     var vuoResizeT=null;
     window.addEventListener('resize', function(){ if(!vuoSt.built) return; if(vuoResizeT) clearTimeout(vuoResizeT); vuoResizeT=setTimeout(function(){ vuoClampAll(); vuoStSync(); vuoSaveCfg(); }, 250); });
 
-    window.vuoApplySettings = function(s){ vuoUpd.cfg=true; if(s){ for(var k in vuoCfg){ if(s[k]!==undefined) vuoCfg[k]=s[k]; } if(s.menuAlign===undefined) vuoCfg.menuAlign=vuoDefaultAlign(); if(s.loLogoAlign===undefined && s.menuAlign) vuoCfg.loLogoAlign=s.menuAlign; if(vuoCfg.accentBlue==='35,135,237'){ vuoCfg.accentBlue='17,148,240'; if(vuoCfg.oneColor) vuoCfg.accentGreen=vuoCfg.accentBlue; } if(+s.loNavX || +s.loNavY){ ['navPb','navGm','navGt'].forEach(function(b){ vuoCfg[b+'X']=Math.round((+s[b+'X']||0)+(+s.loNavX||0)); vuoCfg[b+'Y']=Math.round((+s[b+'Y']||0)+(+s.loNavY||0)); }); } }
+    window.vuoApplySettings = function(s){ vuoUpd.cfg=true; if(s){ for(var k in vuoCfg){ if(s[k]!==undefined) vuoCfg[k]=s[k]; } if(s.menuLayout===undefined) vuoCfg.menuLayout='centered'; if(s.hoverBar===undefined) vuoCfg.hoverBar=true; if(s.menuAlign===undefined) vuoCfg.menuAlign=vuoDefaultAlign(); if(s.loLogoAlign===undefined && s.menuAlign) vuoCfg.loLogoAlign=s.menuAlign; if(vuoCfg.accentBlue==='35,135,237'){ vuoCfg.accentBlue='17,148,240'; if(vuoCfg.oneColor) vuoCfg.accentGreen=vuoCfg.accentBlue; } if(!s.cfgV && s.menuShade===true) vuoCfg.menuShade=null; if(+s.loNavX || +s.loNavY){ ['navPb','navGm','navGt'].forEach(function(b){ vuoCfg[b+'X']=Math.round((+s[b+'X']||0)+(+s.loNavX||0)); vuoCfg[b+'Y']=Math.round((+s[b+'Y']||0)+(+s.loNavY||0)); }); } }
         if(!Array.isArray(vuoCfg.bgOn)) vuoCfg.bgOn=[];
+        if(vuoCfg.bgOn.some(function(u){ return /\.mp4$/i.test(String(u||'').split('?')[0]); })) vuoCfg.bgOn=vuoCfg.bgOn.filter(function(u){ return !/\.mp4$/i.test(String(u||'').split('?')[0]); });
+        vuoBgPrune();
+        if(vuoCfg.bgOn.length>1 && vuoCfg.bgOn.some(vuoIsVideo)) vuoCfg.bgOn=[vuoCfg.bgOn.filter(vuoIsVideo)[0]];
+        if(vuoCfg.liveBg && vuoCfg.bgOn.some(vuoIsVideo)) vuoCfg.liveBg=false;
         if(vuoCfg.bgOn.length===0 && vuoCfg.bg){ vuoCfg.bgOn=[vuoCfg.bg]; vuoCfg.bg=''; }
         if(!vuoSt.built) vuoStBuild();
         vuoMusic.shuffle=!!vuoCfg.shuffle; vuoMusic.repeat=vuoCfg.repeat||'off'; vuoMusic.disabled=vuoCfg.disabled||[];
@@ -2371,8 +2699,17 @@
     function vuoLiveRefresh(){ try { if(typeof lua!=='undefined' && lua.Run) lua.Run('if VUO_LiveBGRefresh then VUO_LiveBGRefresh() end'); } catch(e){} }
     window.vuoSetLiveMaps = function(list, hl2){ vuoSt.liveMaps = list||[]; vuoSt.liveHl2 = hl2||''; vuoStRenderLive(); };
     window.vuoLiveBg = function(on){ window.vuoLiveOn = !!on; window.vuoLiveAt = Date.now(); document.body.classList.toggle('vuo-live-on', !!on); };
-    window.vuoSetBackgrounds = function(list){ vuoSt.bgs = list||[]; vuoStRenderBg(); };
-    window.vuoSetDefaultBackgrounds = function(list){ vuoSt.defbgs = list||[]; vuoStRenderBg(); };
+    window.vuoSetBackgrounds = function(list){ vuoSt.bgs = list||[]; vuoSt.bgsKnown = true; if(vuoBgPrune()){ vuoApplyBg(); vuoStSync(); vuoSaveCfg(); } vuoStRenderBg(); };
+    window.vuoSetDefaultBackgrounds = function(list){ vuoSt.defbgs = list||[]; vuoSt.defKnown = true; if(vuoBgPrune()){ vuoApplyBg(); vuoStSync(); vuoSaveCfg(); } vuoStRenderBg(); };
+    function vuoBgPrune(){
+        if(!vuoSt.bgsKnown || !vuoSt.defKnown || !Array.isArray(vuoCfg.bgOn) || !vuoCfg.bgOn.length) return false;
+        var ok={}, i;
+        for(i=0;i<vuoSt.bgs.length;i++) ok[vuoSt.bgs[i].url]=1;
+        for(i=0;i<vuoSt.defbgs.length;i++) ok[vuoSt.defbgs[i].url]=1;
+        var keep=vuoCfg.bgOn.filter(function(u){ return !!ok[u]; });
+        if(keep.length===vuoCfg.bgOn.length) return false;
+        vuoCfg.bgOn=keep; return true;
+    }
 
     var VUO_UI = { focus:'vuo_sounds/menu_focus.wav', accept:'vuo_sounds/menu_accept.wav', back:'vuo_sounds/menu_back.wav' };
     var vuoSounds = { hover:null, click:null, back:null };
@@ -2445,17 +2782,22 @@
         var acceptSel = 'pagination .next, ' +
             'UL.category LI.mapicon, gamesettings .btn-primary, gamesettings .dropdown .label, gamesettings .dropdown .contents > div, ' +
             '.server_gamemodes .gamemode, .installgamemode, .serverlist .server, .serverlist .header > *, .favbutton, .serverinfo .btn-primary, .add_fav_server button, img.flag, ' +
-            'ul.language_list li, ul.gamemode_list li, ul.games_list li.game-item';
+            'ul.language_list li, ul.gamemode_list li, ul.games_list li.game-item, ' +
+            '.ugc_settings_button, .ugc_settings a, .ugc_settings label';
         var hoverSel = backSel + ', ' + acceptSel;
-        var last=null;
+        var last=null, lastAcc=0;
         document.addEventListener('mouseover', function(e){
             var t = e.target.closest && e.target.closest(hoverSel);
+            if(!t && e.target.id && e.target.matches && e.target.matches('.ugc_settings input')) t = document.querySelector('.ugc_settings label[for="'+e.target.id+'"]') || e.target;
             if(t){ if(t!==last){ last=t; vuoUiPlay('focus'); } } else { last=null; }
         });
         document.addEventListener('click', function(e){
             if(!e.target.closest) return;
             if(e.target.closest(backSel)) return vuoUiPlay('back');
-            if(e.target.closest(acceptSel)) return vuoUiPlay('accept');
+            if(e.target.closest(acceptSel) || e.target.closest('.ugc_settings input')){
+                var n=Date.now(); if(n-lastAcc<80) return; lastAcc=n;
+                return vuoUiPlay('accept');
+            }
         });
     })();
 
@@ -2478,7 +2820,7 @@
     function vuoStRenderFonts(){
         var sel=vuoEl('vuo_st_font'); if(!sel) return;
         var h='<option value="">'+vuoT('font_default')+' (Roboto)</option>';
-        for(var i=0;i<vuoFonts.length;i++){ var nm=vuoFonts[i].name; h+='<option value="'+nm.replace(/"/g,'')+'"'+(vuoCfg.font===nm?' selected':'')+'>'+nm+'</option>'; }
+        for(var i=0;i<vuoFonts.length;i++){ var nm=vuoFonts[i].name; h+='<option value="'+vuoEsc(nm)+'"'+(vuoCfg.font===nm?' selected':'')+'>'+vuoEsc(nm)+'</option>'; }
         sel.innerHTML=h; sel.value=vuoCfg.font||'';
     }
 
@@ -2497,6 +2839,7 @@
         if(e.key!=='Escape' && e.keyCode!==27) return;
         var ae=document.activeElement;
         if(ae && ae.id==='vuo_mp_search' && ae.value){ ae.value=''; vuoMusic.filter=''; vuoMusicRenderList(); e.preventDefault(); return; }
+        if(ae && ae.id==='vuo_st_search'){ if(ae.value){ ae.value=''; vuoStSearchHide(); e.preventDefault(); return; } ae.blur(); }
         if(vuoNpIsOpen()){ vuoNpClose(); vuoUiPlay('back'); e.preventDefault(); return; }
         if(vuoDd.open){ vuoDdClose(); vuoUiPlay('back'); e.preventDefault(); return; }
         if(vuoSt.open){ vuoStToggle(); vuoUiPlay('back'); e.preventDefault(); return; }
@@ -2566,10 +2909,15 @@
 
         var p=document.createElement('div'); p.id='vuo_settings_panel'; p.style.right='5px';
         p.innerHTML =
-          '<div class="vuo-st-head"><span class="vuo-st-title">'+vuoIcon('settings')+'Vanilla UI+</span><span id="vuo_st_close" class="vuo-st-close">&#10005;</span></div>'+
+          '<div class="vuo-st-head"><span class="vuo-st-title">'+vuoIcon('settings')+'Vanilla UI+</span><label class="vuo-st-searchrow">'+vuoMpIco('search')+'<input id="vuo_st_search" class="vuo-st-search" type="text" spellcheck="false" autocomplete="off" placeholder="Search&hellip;"></label><span id="vuo_st_close" class="vuo-st-close">&#10005;</span></div>'+
           '<div class="vuo-st-tabs"><div class="vuo-st-tab vuo-on" data-t="appear"><span data-l="tab_appear">Appearance</span></div><div class="vuo-st-tab" data-t="music"><span data-l="music">Music</span></div><div class="vuo-st-tab" data-t="bg"><span data-l="tab_bg">Background</span></div><div class="vuo-st-tab" data-t="layout"><span data-l="tab_layout">Layout</span></div><div class="vuo-st-tab" data-t="about"><span data-l="tab_about">About</span></div></div>'+
           '<div class="vuo-st-body">'+
             '<div class="vuo-st-page vuo-on" data-p="appear">'+
+              '<div class="vuo-st-cap vuo-st-caprow"><span data-l="cap_display">Display</span><span id="vuo_st_dspreset" class="vuo-st-link vuo-st-capreset" data-l="reset">Reset</span></div>'+
+              '<div class="vuo-st-row"><span data-l="ui_scale">UI scale</span><select id="vuo_st_uiscale" class="vuo-st-select"></select></div>'+
+              '<div class="vuo-st-row"><span data-l="bg_dim">Background dim</span><div id="vuo_st_dim" class="vuo-st-slider"><div id="vuo_st_dimfill" class="vuo-st-sfill"></div></div></div>'+
+              '<div class="vuo-st-row"><span data-l="panel_op">Panel opacity</span><div id="vuo_st_panelop" class="vuo-st-slider"><div id="vuo_st_panelopfill" class="vuo-st-sfill"></div></div></div>'+
+              '<div class="vuo-st-row"><span data-l="show_tips">Show tips</span><div id="vuo_st_tips" class="vuo-st-toggle"></div></div>'+
               '<div class="vuo-st-cap vuo-st-caprow"><span data-l="cap_colors">Colors</span><span id="vuo_st_colreset" class="vuo-st-link vuo-st-capreset" data-l="reset">Reset</span></div>'+
               '<div id="vuo_st_presets" class="vuo-st-presets"></div>'+
               '<div class="vuo-st-row vuo-st-colrow"><span data-l="accent1">Primary</span><label class="vuo-st-hex"><i id="vuo_st_hex_b_dot"></i><input id="vuo_st_hex_b" type="text" maxlength="7" spellcheck="false"></label></div>'+
@@ -2579,15 +2927,11 @@
               '<div class="vuo-st-row"><span data-l="one_color">Use one color</span><div id="vuo_st_onecolor" class="vuo-st-toggle"></div></div>'+
               '<div class="vuo-st-cap vuo-st-caprow"><span data-l="cap_text">Text</span><span id="vuo_st_txtreset" class="vuo-st-link vuo-st-capreset" data-l="reset">Reset</span></div>'+
               '<div class="vuo-st-row"><span data-l="font">Font</span><select id="vuo_st_font" class="vuo-st-select"></select></div>'+
-              '<div class="vuo-st-hint vuo-st-copy" id="vuo_st_fonthint" title="Click to copy the path from your Steam folder">Drop <b>.ttf / .otf</b> files into<br><b>garrysmod/materials/vuo_fonts/</b></div><div class="vuo-st-hint vuo-mp-msg" id="vuo_st_fontmsg"></div>'+
               '<div class="vuo-st-row"><span data-l="font_size">Font size</span><div id="vuo_st_fsize" class="vuo-st-slider"><div id="vuo_st_fsizefill" class="vuo-st-sfill"></div></div></div>'+
               '<div class="vuo-st-row"><span data-l="letter_spacing">Letter spacing</span><div id="vuo_st_fspace" class="vuo-st-slider"><div id="vuo_st_fspacefill" class="vuo-st-sfill"></div></div></div>'+
               '<div class="vuo-st-row"><span data-l="hover_effect">Hover effect</span><div id="vuo_st_hover" class="vuo-st-seg"><div class="vuo-st-segbtn" data-hv="vuo">Vanilla UI+</div><div class="vuo-st-segbtn" data-hv="vanilla" data-l="lo_vanilla">Vanilla</div></div></div>'+
               '<div class="vuo-st-row" id="vuo_st_hoverbarrow"><span data-l="accent_bar">Accent bar</span><div id="vuo_st_hoverbar" class="vuo-st-toggle"></div></div>'+
-              '<div class="vuo-st-cap vuo-st-caprow"><span data-l="cap_display">Display</span><span id="vuo_st_dspreset" class="vuo-st-link vuo-st-capreset" data-l="reset">Reset</span></div>'+
-              '<div class="vuo-st-row"><span data-l="ui_scale">UI scale</span><select id="vuo_st_uiscale" class="vuo-st-select"></select></div>'+
-              '<div class="vuo-st-row"><span data-l="bg_dim">Background dim</span><div id="vuo_st_dim" class="vuo-st-slider"><div id="vuo_st_dimfill" class="vuo-st-sfill"></div></div></div>'+
-              '<div class="vuo-st-row"><span data-l="panel_op">Panel opacity</span><div id="vuo_st_panelop" class="vuo-st-slider"><div id="vuo_st_panelopfill" class="vuo-st-sfill"></div></div></div>'+
+              vuoTipOpen('fonts')+'<div class="vuo-st-hint vuo-st-copy" id="vuo_st_fonthint" title="Click to copy the path from your Steam folder">Drop fonts into<br><b>garrysmod/materials/vuo_fonts/</b><br><span class="vuo-mp-fmt">.ttf / .otf</span></div><div class="vuo-st-hint vuo-mp-msg" id="vuo_st_fontmsg"></div>'+VUO_TIP_END+
             '</div>'+
             '<div class="vuo-st-page" data-p="music">'+
               '<div class="vuo-st-cap" data-l="music">Music</div>'+
@@ -2597,12 +2941,11 @@
               '<div class="vuo-st-row" id="vuo_st_nptoastrow"><span data-l="np_toast">Now playing popup</span><div id="vuo_st_nptoast" class="vuo-st-toggle"></div></div>'+
               '<div class="vuo-st-cap" data-l="cap_sounds">Sounds</div>'+
               '<div class="vuo-st-row"><span data-l="custom_sounds">Custom UI sounds</span><div id="vuo_st_sounds" class="vuo-st-toggle"></div></div>'+
-              '<div class="vuo-st-hint" id="vuo_st_sndhint">Portal 2&#39;s menu sounds are used by default.<br>Drop your own <b>hover</b> / <b>click</b> / <b>back</b> sounds into<br><b>garrysmod/sound/vuo_sounds/</b></div>'+
+              vuoTipOpen('sounds')+'<div class="vuo-st-hint vuo-st-copy" id="vuo_st_sndhint" title="Click to copy the path from your Steam folder">Drop sounds named <b>hover</b>, <b>click</b> and <b>back</b> into<br><b>garrysmod/sound/vuo_sounds/</b><br><span class="vuo-mp-fmt">.mp3 / .ogg / .wav</span></div><div class="vuo-st-hint vuo-mp-msg" id="vuo_st_sndmsg"></div>'+VUO_TIP_END+
             '</div>'+
             '<div class="vuo-st-page" data-p="bg">'+
               '<div class="vuo-st-cap" data-l="cap_effects">Effects</div>'+
               '<div class="vuo-st-row" id="vuo_st_bganimrow"><span data-l="animation">Animation</span><div id="vuo_st_bganim" class="vuo-st-seg"><div class="vuo-st-segbtn" data-an="none" data-l="an_none">None</div><div class="vuo-st-segbtn" data-an="zoom" data-l="an_zoom">Zoom</div><div class="vuo-st-segbtn" data-an="pan" data-l="an_pan">Pan</div><div class="vuo-st-segbtn" data-an="float" data-l="an_float">Float</div></div></div>'+
-              '<div class="vuo-st-hint" id="vuo_st_animlock" data-l="anim_locked" style="display:none">Background animation is paused while blur is on, since running both is heavy.</div>'+
               '<div class="vuo-st-row" id="vuo_st_bgbluronrow"><span data-l="blur">Blur</span><div id="vuo_st_bgbluron" class="vuo-st-toggle"></div></div>'+
               '<div class="vuo-st-row" id="vuo_st_bgblurrow"><span data-l="strength">Strength</span><div id="vuo_st_bgblur" class="vuo-st-slider"><div id="vuo_st_bgblurfill" class="vuo-st-sfill"></div></div></div>'+
               '<div class="vuo-st-hint" id="vuo_st_fxnote" data-l="fx_default" style="display:none">Animation and blur don&#39;t work on the game&#39;s own moving background. Pick an image below to use them.</div>'+
@@ -2610,6 +2953,7 @@
               '<div class="vuo-st-row"><span data-l="menu_shade">Darken</span><div id="vuo_st_menushade" class="vuo-st-toggle"></div></div>'+
               '<div class="vuo-st-row" id="vuo_st_shaderow"><span data-l="strength">Strength</span><div id="vuo_st_shade" class="vuo-st-slider"><div id="vuo_st_shadefill" class="vuo-st-sfill"></div></div></div>'+
               '<div class="vuo-st-cap vuo-st-caprow"><span data-l="cap_slideshow">Slideshow</span><span id="vuo_st_slidereset" class="vuo-st-link vuo-st-capreset" data-l="reset">Reset</span></div>'+
+              '<div class="vuo-st-hint" data-l="slideshow_hint">When more than one image is selected, the background switches to the next one after each interval. Crossfade makes the switch smooth.</div>'+
               '<div class="vuo-st-row" id="vuo_st_bgswaprow"><span data-l="swap_interval">Swap interval</span><div id="vuo_st_bgswap" class="vuo-st-slider"><div id="vuo_st_bgswapfill" class="vuo-st-sfill"></div></div></div>'+
               '<div class="vuo-st-row" id="vuo_st_bgfaderow"><span data-l="crossfade">Crossfade</span><div id="vuo_st_bgfade" class="vuo-st-toggle"></div></div>'+
               '<div class="vuo-st-cap" data-l="cap_livebg">Live background</div>'+
@@ -2618,7 +2962,8 @@
               '<div class="vuo-st-row" id="vuo_st_livemaprow"><span data-l="livebg_map">Map</span><select id="vuo_st_livemap" class="vuo-st-select"><option value="random" data-l="livebg_random">Random</option></select></div>'+
               '<div class="vuo-st-hint vuo-st-livenote" id="vuo_st_livenote" style="display:none"></div>'+
               '<div class="vuo-st-cap" data-l="cap_images">Images</div>'+
-              '<div class="vuo-st-hint" data-l="bg_hint">Enable any number of backgrounds. More than one will cycle on the swap interval. None enabled = the game\'s own backgrounds.</div>'+
+              '<div class="vuo-st-hint" id="vuo_st_bghint" data-l="bg_hint">Enable as many backgrounds as you like, or leave them all off to use the game\'s own.</div>'+
+              '<div class="vuo-st-hint" id="vuo_st_vidnote" data-l="bg_video" style="display:none">Videos use more CPU. Animation, blur and the live background are off while a video is selected.</div>'+
               '<div id="vuo_st_bglist" class="vuo-st-bglist"></div>'+
             '</div>'+
             '<div class="vuo-st-page" data-p="layout">'+
@@ -2645,12 +2990,14 @@
               '<div id="vuo_st_ldsec">'+
                 '<div class="vuo-st-cap vuo-st-caprow"><span data-l="loading_screen">Loading screen</span><span id="vuo_st_ldreset" class="vuo-st-link vuo-st-capreset" data-l="reset">Reset</span></div>'+
                 '<div class="vuo-st-subcap" data-l="progress_bar">Progress bar</div>'+
+                '<div class="vuo-st-row"><span data-l="ld_style">Style</span><div id="vuo_st_ldstyle" class="vuo-st-seg"><div class="vuo-st-segbtn" data-ls="round" data-l="ls_round">Round</div><div class="vuo-st-segbtn" data-ls="square" data-l="ls_square">Square</div><div class="vuo-st-segbtn" data-ls="blocks" data-l="ls_blocks">Blocks</div></div></div>'+
                 '<div class="vuo-st-row"><span data-l="width">Width</span><div id="vuo_st_ldw" class="vuo-st-slider"><div id="vuo_st_ldwfill" class="vuo-st-sfill"></div></div></div>'+
                 '<div class="vuo-st-row"><span data-l="bar_thickness">Thickness</span><div id="vuo_st_ldb" class="vuo-st-slider"><div id="vuo_st_ldbfill" class="vuo-st-sfill"></div></div></div>'+
                 '<div class="vuo-st-row"><span data-l="text_size">Text size</span><div id="vuo_st_ldt" class="vuo-st-slider"><div id="vuo_st_ldtfill" class="vuo-st-sfill"></div></div></div>'+
                 '<div class="vuo-st-row"><span data-l="alignment">Alignment</span><div id="vuo_st_ldpos" class="vuo-st-seg"><div class="vuo-st-segbtn" data-lp="left" data-l="al_left">Left</div><div class="vuo-st-segbtn" data-lp="center" data-l="al_center">Center</div><div class="vuo-st-segbtn" data-lp="right" data-l="al_right">Right</div></div></div>'+
                 '<div class="vuo-st-row"><span data-l="vertical">Vertical</span><div id="vuo_st_ldy" class="vuo-st-slider"><div id="vuo_st_ldyfill" class="vuo-st-sfill"></div></div></div>'+
                 '<div class="vuo-st-subcap" data-l="server_info">Server info</div>'+
+                '<div class="vuo-st-row"><span data-l="corners">Corners</span><div id="vuo_st_ldicorner" class="vuo-st-seg"><div class="vuo-st-segbtn" data-lic="round" data-l="ls_round">Round</div><div class="vuo-st-segbtn" data-lic="square" data-l="ls_square">Square</div></div></div>'+
                 '<div class="vuo-st-row"><span data-l="size">Size</span><div id="vuo_st_ldis" class="vuo-st-slider"><div id="vuo_st_ldisfill" class="vuo-st-sfill"></div></div></div>'+
                 '<div class="vuo-st-row"><span data-l="alignment">Alignment</span><div id="vuo_st_ldipos" class="vuo-st-seg"><div class="vuo-st-segbtn" data-lip="left" data-l="al_left">Left</div><div class="vuo-st-segbtn" data-lip="center" data-l="al_center">Center</div><div class="vuo-st-segbtn" data-lip="right" data-l="al_right">Right</div></div></div>'+
                 '<div class="vuo-st-row"><span data-l="vertical">Vertical</span><div id="vuo_st_ldiy" class="vuo-st-slider"><div id="vuo_st_ldiyfill" class="vuo-st-sfill"></div></div></div>'+
@@ -2658,9 +3005,10 @@
             '</div>'+
             '<div class="vuo-st-page" data-p="about">'+
               '<div class="vuo-st-abouthead"><span class="vuo-st-abouttitle">Vanilla UI+ v'+VUO_VERSION+' · <span id="vuo_st_build">'+vuoBuildDate(VUO_BUILD)+'</span></span><span class="vuo-st-by"><span data-l="made_by">Made by</span> <b id="vuo_st_author" class="vuo-st-link">Qude</b></span></div>'+
-              '<div class="vuo-st-about" data-l="about_desc">A redesigned main menu. Choose your own fonts, backgrounds, music and layout.</div>'+
+              '<div class="vuo-st-about" data-l="about_desc">A redesigned main menu. Pick your own layout, fonts, backgrounds and music.</div>'+
+              '<div class="vuo-st-about vuo-st-thanks" data-l="about_thanks">Thanks for all the support so far!</div>'+
               '<div class="vuo-st-updrow"><span id="vuo_st_updstate" class="vuo-st-updstate"></span><span id="vuo_st_updcheck" class="vuo-st-link" data-l="upd_check">Check for updates</span></div>'+
-              '<div class="vuo-st-aboutlinks"><span id="vuo_st_gh" class="vuo-st-link" data-l="gh_page">GitHub page</span><span id="vuo_st_steam" class="vuo-st-link" data-l="steam_page">Steam page</span></div>'+
+              '<div class="vuo-st-aboutlinks"><span id="vuo_st_gh" class="vuo-st-link">GitHub</span><span id="vuo_st_steam" class="vuo-st-link">Steam</span><span id="vuo_st_support" class="vuo-st-link" data-l="support">Support</span></div>'+
             '</div>'+
           '</div>';
         document.body.appendChild(p); vuoSt.panel=p;
@@ -2676,8 +3024,10 @@
 
         vuoWrapSounds();
         vuoPanelSounds(p,
-            '.vuo-st-tab,.vuo-sw,.vuo-st-segbtn,.vuo-st-toggle,.vuo-st-link,.vuo-st-folder,.vuo-st-bg,.vuo-st-close,.vuo-dd-btn,.vuo-st-preset',
+            '.vuo-st-tab,.vuo-sw,.vuo-st-segbtn,.vuo-st-toggle,.vuo-st-link,.vuo-st-folder,.vuo-st-bg,.vuo-st-close,.vuo-dd-btn,.vuo-st-preset,.vuo-st-searchrow,.vuo-st-sit,.vuo-st-tiphead',
             '.vuo-st-tab,.vuo-sw,.vuo-st-segbtn,.vuo-st-link');
+        vuoStSearchBind(p);
+        p.addEventListener('click', vuoTipClick);
         var vuoSels=p.querySelectorAll('select.vuo-st-select'); for(var si=0;si<vuoSels.length;si++) vuoDropdown(vuoSels[si]);
         var tabs=p.querySelectorAll('.vuo-st-tab');
         for(var i=0;i<tabs.length;i++){ tabs[i].addEventListener('click', function(){ vuoStTab(this.getAttribute('data-t')); }); }
@@ -2685,11 +3035,12 @@
 
         vuoSliderBind('vuo_st_dim', function(f){ vuoCfg.dim=Math.round(f*0.85*1000)/1000; vuoApplyDim(); });
         vuoSliderBind('vuo_st_panelop', function(f){ vuoCfg.panelOp=Math.round((0.3+f*0.65)*1000)/1000; vuoApplyPanelOp(); });
-        var ba=vuoEl('vuo_st_bganim'); if(ba){ var bb=ba.querySelectorAll('.vuo-st-segbtn'); for(var k=0;k<bb.length;k++){ bb[k].addEventListener('click', function(){ if(vuoAnimLocked() || !vuoBgOn().length) return; vuoCfg.bganim=this.getAttribute('data-an'); vuoApplyBg(); vuoStSync(); vuoSaveCfg(); }); } }
+        var ba=vuoEl('vuo_st_bganim'); if(ba){ var bb=ba.querySelectorAll('.vuo-st-segbtn'); for(var k=0;k<bb.length;k++){ bb[k].addEventListener('click', function(){ if(!vuoBgOn().length || vuoBgOn().some(vuoIsVideo)) return; vuoCfg.bganim=this.getAttribute('data-an'); vuoApplyBg(); vuoStSync(); vuoSaveCfg(); }); } }
         vuoEl('vuo_st_music').addEventListener('click', function(){ vuoCfg.music=!vuoCfg.music; vuoApplyMusic(); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.music ? 'accept' : 'back'); });
         vuoEl('vuo_st_autoplay').addEventListener('click', function(){ if(!vuoCfg.music) return; vuoMusicToggleAutoplay(); });
         vuoEl('vuo_st_stopjoin').addEventListener('click', function(){ if(!vuoCfg.music) return; vuoCfg.stopOnJoin=!vuoCfg.stopOnJoin; vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.stopOnJoin ? 'accept' : 'back'); });
         vuoEl('vuo_st_nptoast').addEventListener('click', function(){ if(!vuoCfg.music) return; vuoCfg.npToast=(vuoCfg.npToast===false); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.npToast ? 'accept' : 'back'); });
+        vuoEl('vuo_st_tips').addEventListener('click', function(){ vuoCfg.tips=(vuoCfg.tips===false); vuoTipApply(); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.tips ? 'accept' : 'back'); });
         vuoEl('vuo_st_sounds').addEventListener('click', function(){ vuoCfg.customSounds=!vuoCfg.customSounds; vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.customSounds ? 'accept' : 'back'); });
         vuoEl('vuo_st_font').addEventListener('change', function(){ vuoCfg.font=this.value; vuoApplyFont(); vuoSaveCfg(); });
         var vuoStHover=vuoEl('vuo_st_hover'); if(vuoStHover){ var hvb=vuoStHover.querySelectorAll('.vuo-st-segbtn'); for(var hk=0;hk<hvb.length;hk++){ hvb[hk].addEventListener('click', function(){ vuoCfg.hoverStyle=this.getAttribute('data-hv'); vuoApplyHover(); vuoStSync(); vuoSaveCfg(); vuoUiPlay('accept'); }); } }
@@ -2697,6 +3048,7 @@
 
         vuoSliderBind('vuo_st_fsize',  function(f){ vuoCfg.menuFontSize=Math.round(16+f*24); vuoApplyFont(); });
         var vuoFontHint=vuoEl('vuo_st_fonthint'); if(vuoFontHint) vuoFontHint.addEventListener('click', function(){ vuoCopyPath(['materials','vuo_fonts'], vuoEl('vuo_st_fontmsg')); });
+        var vuoSndHint=vuoEl('vuo_st_sndhint'); if(vuoSndHint) vuoSndHint.addEventListener('click', function(){ vuoCopyPath(['sound','vuo_sounds'], vuoEl('vuo_st_sndmsg')); });
         var vuoStScale=vuoEl('vuo_st_uiscale'); if(vuoStScale) vuoStScale.addEventListener('change', function(){ vuoCfg.uiScale=+this.value||0; vuoApplyScale(); vuoClampAll(); vuoStSync(); vuoSaveCfg(); });
         vuoSliderBind('vuo_st_fspace', function(f){ vuoCfg.menuSpacing=Math.round(f*0.2*1000)/1000; vuoApplyFont(); });
         vuoHueBind('vuo_st_hue_b','vuo_st_hue_b_k','blue');
@@ -2712,10 +3064,10 @@
 
         vuoSliderBind('vuo_st_bgswap', function(f){ vuoCfg.bgSwap=Math.round(5+f*115); vuoApplyBg(); });
         vuoEl('vuo_st_bgfade').addEventListener('click', function(){ vuoCfg.bgFade=(vuoCfg.bgFade===false); vuoApplyBg(); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.bgFade!==false ? 'accept' : 'back'); });
-        vuoEl('vuo_st_livebg').addEventListener('click', function(){ vuoCfg.liveBg=!vuoCfg.liveBg; vuoStSync(); vuoSaveCfg(); vuoLiveRefresh(); vuoUiPlay(vuoCfg.liveBg ? 'accept' : 'back'); });
+        vuoEl('vuo_st_livebg').addEventListener('click', function(){ if(vuoBgOn().some(vuoIsVideo)) return; vuoCfg.liveBg=!vuoCfg.liveBg; vuoStSync(); vuoSaveCfg(); vuoLiveRefresh(); vuoUiPlay(vuoCfg.liveBg ? 'accept' : 'back'); });
         vuoEl('vuo_st_livemap').addEventListener('change', function(){ vuoCfg.liveBgMap=this.value; vuoSaveCfg(); vuoLiveRefresh(); });
         vuoSliderBind('vuo_st_bgblur', function(f){ vuoCfg.bgBlur=Math.round(f*1000)/1000; vuoApplyBg(); });
-        vuoEl('vuo_st_bgbluron').addEventListener('click', function(){ vuoCfg.bgBlurOn=!vuoCfg.bgBlurOn; vuoApplyBg(); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.bgBlurOn ? 'accept' : 'back'); });
+        vuoEl('vuo_st_bgbluron').addEventListener('click', function(){ if(vuoBgOn().some(vuoIsVideo)) return; vuoCfg.bgBlurOn=!vuoCfg.bgBlurOn; vuoApplyBg(); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.bgBlurOn ? 'accept' : 'back'); });
 
         vuoSliderBind('vuo_st_btnx',  function(f){ vuoCfg.loBtnX=Math.round((f*2-1)*vuoNavRange('x')); vuoApplyLayout(); vuoClampKeys('loBtnX','loBtnY',[VUO_BTN_SEL], true); });
         vuoSliderBind('vuo_st_btny',  function(f){ vuoCfg.loBtnY=Math.round((f*2-1)*vuoNavRange('y')); vuoApplyLayout(); vuoClampKeys('loBtnX','loBtnY',[VUO_BTN_SEL], true); });
@@ -2728,10 +3080,10 @@
         vuoEl('vuo_st_navicons').addEventListener('click', function(){ vuoCfg.navIconsOnly=!vuoCfg.navIconsOnly; vuoApplyLayout(); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.navIconsOnly ? 'accept' : 'back'); });
         vuoSliderBind('vuo_st_shade', function(f){ vuoCfg.menuShadeStr=Math.round(f*150)/100; vuoApplyShade(); });
         vuoEl('vuo_st_slidereset').addEventListener('click', function(){ vuoCfg.bgSwap=30; vuoCfg.bgFade=true; vuoApplyBg(); vuoStSync(); vuoSaveCfg(); });
-        vuoEl('vuo_st_shadereset').addEventListener('click', function(){ vuoCfg.menuShade=true; vuoCfg.menuShadeStr=0.5; vuoApplyLayout(); vuoStSync(); vuoSaveCfg(); });
-        vuoEl('vuo_st_menushade').addEventListener('click', function(){ vuoCfg.menuShade=!vuoCfg.menuShade; vuoApplyLayout(); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.menuShade ? 'accept' : 'back'); });
+        vuoEl('vuo_st_shadereset').addEventListener('click', function(){ vuoCfg.menuShade=null; vuoCfg.menuShadeStr=0.5; vuoApplyLayout(); vuoStSync(); vuoSaveCfg(); });
+        vuoEl('vuo_st_menushade').addEventListener('click', function(){ vuoCfg.menuShade=!vuoShadeOn(); vuoApplyLayout(); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.menuShade ? 'accept' : 'back'); });
         vuoEl('vuo_st_navidle').addEventListener('click', function(){ vuoCfg.navIdle=!vuoCfg.navIdle; vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.navIdle ? 'accept' : 'back'); });
-        var vuoStPreset=vuoEl('vuo_st_preset'); if(vuoStPreset) vuoStPreset.addEventListener('change', function(){ vuoCfg.menuLayout=this.value; vuoCfg.menuAlign=vuoDefaultAlign(); vuoCfg.loLogoAlign=null; vuoApplyLayout(); vuoApplyHover(); vuoClampAll(); vuoStSync(); vuoSaveCfg(); vuoReplayIn(); });
+        var vuoStPreset=vuoEl('vuo_st_preset'); if(vuoStPreset) vuoStPreset.addEventListener('change', function(){ vuoCfg.menuLayout=this.value; vuoCfg.menuAlign=vuoDefaultAlign(); vuoCfg.loLogoAlign=null; vuoCfg.menuShade=null; vuoApplyLayout(); vuoApplyHover(); vuoClampAll(); vuoStSync(); vuoSaveCfg(); vuoReplayIn(); });
         var vuoStLalign=vuoEl('vuo_st_lalign'); if(vuoStLalign){ var lab=vuoStLalign.querySelectorAll('.vuo-st-segbtn'); for(var lk=0;lk<lab.length;lk++){ lab[lk].addEventListener('click', function(){ vuoCfg.loLogoAlign=this.getAttribute('data-la'); vuoApplyLayout(); vuoStSync(); vuoSaveCfg(); vuoUiPlay('accept'); }); } }
         var vuoStMalign=vuoEl('vuo_st_malign'); if(vuoStMalign){ var mab=vuoStMalign.querySelectorAll('.vuo-st-segbtn'); for(var mk=0;mk<mab.length;mk++){ mab[mk].addEventListener('click', function(){ vuoCfg.menuAlign=this.getAttribute('data-al'); vuoApplyLayout(); vuoStSync(); vuoSaveCfg(); vuoUiPlay('accept'); }); } }
         vuoEl('vuo_st_logohide').addEventListener('click', function(){ vuoCfg.loLogoHide=!vuoCfg.loLogoHide; vuoApplyLayout(); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.loLogoHide ? 'back' : 'accept'); });
@@ -2742,30 +3094,34 @@
         vuoLdBind('vuo_st_ldw', function(f){ vuoCfg.ldWidth=Math.round(VUO_LD.w[0]+f*(VUO_LD.w[1]-VUO_LD.w[0])); });
         vuoLdBind('vuo_st_ldb', function(f){ vuoCfg.ldBar=Math.round(VUO_LD.b[0]+f*(VUO_LD.b[1]-VUO_LD.b[0])); });
         vuoLdBind('vuo_st_ldt', function(f){ vuoCfg.ldText=Math.round(VUO_LD.t[0]+f*(VUO_LD.t[1]-VUO_LD.t[0])); });
+        var vuoStLdIc=vuoEl('vuo_st_ldicorner'); if(vuoStLdIc){ var lcb=vuoStLdIc.querySelectorAll('.vuo-st-segbtn'); for(var lci=0;lci<lcb.length;lci++){ lcb[lci].addEventListener('click', function(){ vuoCfg.ldInfoCorner=this.getAttribute('data-lic'); vuoStSync(); vuoSaveCfg(); vuoUiPlay('accept'); vuoLdPreviewShow(); vuoLdPreviewHide(); }); } }
+        var vuoStLdSt=vuoEl('vuo_st_ldstyle'); if(vuoStLdSt){ var lsb=vuoStLdSt.querySelectorAll('.vuo-st-segbtn'); for(var lsi=0;lsi<lsb.length;lsi++){ lsb[lsi].addEventListener('click', function(){ vuoCfg.ldStyle=this.getAttribute('data-ls'); vuoStSync(); vuoSaveCfg(); vuoUiPlay('accept'); vuoLdPreviewShow(); vuoLdPreviewHide(); }); } }
         var vuoStLdPos=vuoEl('vuo_st_ldpos'); if(vuoStLdPos){ var lpb=vuoStLdPos.querySelectorAll('.vuo-st-segbtn'); for(var lk=0;lk<lpb.length;lk++){ lpb[lk].addEventListener('click', function(){ vuoCfg.ldPos=this.getAttribute('data-lp'); vuoStSync(); vuoSaveCfg(); vuoUiPlay('accept'); vuoLdPreviewShow(); vuoLdPreviewHide(); }); } }
         vuoLdBind('vuo_st_ldy', function(f){ vuoCfg.ldY=Math.round(f*100); });
         vuoLdBind('vuo_st_ldis', function(f){ vuoCfg.ldInfoScale=Math.round((VUO_LD.s[0]+f*(VUO_LD.s[1]-VUO_LD.s[0]))*100)/100; });
         var vuoStLdIPos=vuoEl('vuo_st_ldipos'); if(vuoStLdIPos){ var lipb=vuoStLdIPos.querySelectorAll('.vuo-st-segbtn'); for(var lik=0;lik<lipb.length;lik++){ lipb[lik].addEventListener('click', function(){ vuoCfg.ldInfoPos=this.getAttribute('data-lip'); vuoStSync(); vuoSaveCfg(); vuoUiPlay('accept'); vuoLdPreviewShow(); vuoLdPreviewHide(); }); } }
         vuoLdBind('vuo_st_ldiy', function(f){ vuoCfg.ldInfoY=Math.round(f*100); });
-        vuoEl('vuo_st_ldreset').addEventListener('click', function(){ vuoCfg.ldWidth=VUO_LD.w[2]; vuoCfg.ldBar=VUO_LD.b[2]; vuoCfg.ldText=VUO_LD.t[2]; vuoCfg.ldPos='right'; vuoCfg.ldY=VUO_LD.y[2]; vuoCfg.ldInfoScale=VUO_LD.s[2]; vuoCfg.ldInfoPos='left'; vuoCfg.ldInfoY=VUO_LD.iy[2]; vuoStSync(); vuoSaveCfg(); vuoLdPreviewShow(); vuoLdPreviewHide(); });
+        vuoEl('vuo_st_ldreset').addEventListener('click', function(){ vuoCfg.ldWidth=VUO_LD.w[2]; vuoCfg.ldBar=VUO_LD.b[2]; vuoCfg.ldStyle='round'; vuoCfg.ldText=VUO_LD.t[2]; vuoCfg.ldPos='right'; vuoCfg.ldY=VUO_LD.y[2]; vuoCfg.ldInfoScale=VUO_LD.s[2]; vuoCfg.ldInfoPos='left'; vuoCfg.ldInfoY=VUO_LD.iy[2]; vuoCfg.ldInfoCorner='round'; vuoStSync(); vuoSaveCfg(); vuoLdPreviewShow(); vuoLdPreviewHide(); });
         var vuoStLdSec=vuoEl('vuo_st_ldsec'); if(vuoStLdSec){
             vuoStLdSec.addEventListener('mouseenter', function(){ vuoLd.hover=true; vuoLdPreviewShow(); });
             vuoStLdSec.addEventListener('mouseleave', function(){ vuoLd.hover=false; vuoLdPreviewHide(); });
         }
         vuoEl('vuo_st_colreset').addEventListener('click', function(){ vuoCfg.accentBlue='17,148,240'; vuoCfg.accentGreen='60,200,140'; vuoCfg.oneColor=false; vuoCfg.accentGreenPrev=''; vuoApplyAccent(); vuoStSync(); vuoSaveCfg(); });
-        vuoEl('vuo_st_txtreset').addEventListener('click', function(){ vuoCfg.font=''; vuoCfg.menuFontSize=24; vuoCfg.menuSpacing=0.04; vuoCfg.hoverStyle='vuo'; vuoCfg.hoverBar=true; vuoApplyFont(); vuoApplyHover(); vuoClampAll(); vuoStSync(); vuoSaveCfg(); });
-        vuoEl('vuo_st_dspreset').addEventListener('click', function(){ vuoCfg.uiScale=0; vuoCfg.dim=0.48; vuoCfg.panelOp=0.68; vuoApplyScale(); vuoApplyDim(); vuoApplyPanelOp(); vuoClampAll(); vuoStSync(); vuoSaveCfg(); });
+        vuoEl('vuo_st_txtreset').addEventListener('click', function(){ vuoCfg.font=''; vuoCfg.menuFontSize=24; vuoCfg.menuSpacing=0.04; vuoCfg.hoverStyle='vuo'; vuoCfg.hoverBar=false; vuoApplyFont(); vuoApplyHover(); vuoClampAll(); vuoStSync(); vuoSaveCfg(); });
+        vuoEl('vuo_st_dspreset').addEventListener('click', function(){ vuoCfg.uiScale=0; vuoCfg.dim=0.48; vuoCfg.panelOp=0.68; vuoCfg.tips=true; vuoTipApply(); vuoApplyScale(); vuoApplyDim(); vuoApplyPanelOp(); vuoClampAll(); vuoStSync(); vuoSaveCfg(); });
         vuoEl('vuo_st_btnreset').addEventListener('click', function(){ vuoCfg.loBtnX=0; vuoCfg.loBtnY=0; vuoCfg.menuAlign=vuoDefaultAlign(); vuoCfg.textIdle=true; vuoClampAll(); vuoStSync(); vuoSaveCfg(); });
         vuoEl('vuo_st_logoreset').addEventListener('click', function(){ vuoCfg.loLogoX=0; vuoCfg.loLogoY=0; vuoCfg.loLogoScale=1; vuoCfg.loLogoHide=false; vuoCfg.logoIdle=true; vuoCfg.loLogoAlign=null; vuoApplyLayout(); vuoClampAll(); vuoStSync(); vuoSaveCfg(); });
         vuoEl('vuo_st_navreset').addEventListener('click', function(){ vuoCfg.navPbX=0; vuoCfg.navPbY=0; vuoCfg.navGmX=0; vuoCfg.navGmY=0; vuoCfg.navGtX=0; vuoCfg.navGtY=0; vuoCfg.navLgX=0; vuoCfg.navLgY=0; vuoCfg.navNwX=0; vuoCfg.navNwY=0; vuoCfg.navStX=0; vuoCfg.navStY=0; vuoCfg.navMuX=0; vuoCfg.navMuY=0; vuoCfg.navIconsOnly=false; vuoCfg.navIdle=true; vuoClampAll(); vuoStSync(); vuoSaveCfg(); });
         var vuoStAuthor=vuoEl('vuo_st_author'); if(vuoStAuthor) vuoStAuthor.addEventListener('click', function(){ vuoOpenURL('https://steamcommunity.com/id/qudeowl'); });
         vuoEl('vuo_st_gh').addEventListener('click', function(){ vuoOpenURL('https://github.com/qudeowl/vanilla-ui-overhaul'); });
+        var vuoStSupport=vuoEl('vuo_st_support'); if(vuoStSupport) vuoStSupport.addEventListener('click', function(){ vuoOpenURL('https://buymeacoffee.com/qudeowl'); });
         vuoEl('vuo_st_updcheck').addEventListener('click', vuoUpdCheck);
         vuoEl('vuo_st_updstate').addEventListener('click', function(){ if(vuoUpd.state==='new'){ vuoUiPlay('accept'); vuoOpenURL(VUO_RELEASES); } });
         var vuoStSteam=vuoEl('vuo_st_steam'); if(vuoStSteam) vuoStSteam.addEventListener('click', function(){ vuoOpenURL('https://steamcommunity.com/id/qudeowl/myworkshopfiles/?appid=0&sort=score&browsefilter=myfiles&view=imagewall&p=1&numperpage=30'); });
 
         vuoStRenderBg(); vuoStRenderLive(); vuoStSync();
     }
+    function vuoLdStyle(){ var v=vuoCfg.ldStyle; return (v==='square' || v==='blocks') ? v : 'round'; }
     var VUO_LD = { w:[180,560,280], b:[3,16,7], t:[10,22,13], s:[0.7,1.6,1], y:[0,100,0], iy:[0,100,100] };
     function vuoLdY(k, d){ var v=Number(vuoCfg[k]); return isFinite(v) && vuoCfg[k]!==null && vuoCfg[k]!=='' ? Math.max(0, Math.min(100, v)) : d; }
     var vuoLd  = { el:null, info:null, hover:false, t:null };
@@ -2786,10 +3142,14 @@
         d.style.setProperty('--ld-bar', (vuoCfg.ldBar||VUO_LD.b[2])+'px');
         d.style.setProperty('--ld-text', (vuoCfg.ldText||VUO_LD.t[2])+'px');
         d.setAttribute('data-pos', vuoCfg.ldPos||'right');
+        d.setAttribute('data-style', vuoLdStyle());
+        var lpf=d.querySelector('.vuo-ldp-fill'), lpb=vuoCfg.ldBar||VUO_LD.b[2], lpn=Math.max(1, Math.round(((vuoCfg.ldWidth||VUO_LD.w[2])+3)/(lpb*1.6+3)));
+        if(lpf) lpf.style.width = vuoLdStyle()==='blocks' ? (Math.floor(0.65*lpn)/lpn*100)+'%' : '';
         d.style.setProperty('--ld-y', 1 - vuoLdY('ldY', VUO_LD.y[2]) / 100);
         n.style.setProperty('--ld-info', vuoCfg.ldInfoScale||VUO_LD.s[2]);
         n.style.setProperty('--ld-iy', 1 - vuoLdY('ldInfoY', VUO_LD.iy[2]) / 100);
         n.setAttribute('data-pos', vuoCfg.ldInfoPos||'left');
+        n.setAttribute('data-corner', vuoCfg.ldInfoCorner==='square' ? 'square' : 'round');
         d.classList.add('vuo-open'); n.classList.add('vuo-open');
     }
     function vuoLdPreviewHide(now){
@@ -2801,6 +3161,117 @@
     }
     function vuoStToggle(){ if(!vuoSt.panel) return; vuoSt.open=!vuoSt.open; if(vuoSt.open) vuoCloseTopPanels('settings'); else { vuoLd.hover=false; vuoLdPreviewHide(true); } if(vuoSt.open) vuoPositionPanel(vuoSt.panel, vuoSt.btn); vuoSt.panel.classList.toggle('vuo-open', vuoSt.open); if(vuoSt.btn){ vuoSt.btn.classList.toggle('nf-active', vuoSt.open); vuoSt.btn.style.opacity=vuoSt.open?'1':'0.45'; } }
     function vuoStTab(t){ var p=vuoSt.panel; if(!p) return; if(t!=='layout'){ vuoLd.hover=false; vuoLdPreviewHide(true); } var a=p.querySelectorAll('.vuo-st-tab'); for(var i=0;i<a.length;i++){ a[i].classList.toggle('vuo-on', a[i].getAttribute('data-t')===t); } var b=p.querySelectorAll('.vuo-st-page'); for(var j=0;j<b.length;j++){ b[j].classList.toggle('vuo-on', b[j].getAttribute('data-p')===t); } }
+    var vuoStQ = { list:null, items:[], hl:-1 };
+    function vuoNorm(s){ s=String(s||'').toLowerCase().replace(/ı/g,'i'); try{ s=s.normalize('NFD'); }catch(e){} return s.replace(/[̀-ͯ]/g,''); }
+    function vuoStIndex(){
+        var p=vuoSt.panel, out=[], pages=p.querySelectorAll('.vuo-st-page');
+        for(var i=0;i<pages.length;i++){
+            var tp=pages[i].getAttribute('data-p'), te=p.querySelector('.vuo-st-tab[data-t="'+tp+'"]'), tn=te ? te.textContent.trim() : '';
+            var cap=null, capN='', subN='', els=pages[i].querySelectorAll('.vuo-st-cap,.vuo-st-subcap,.vuo-st-row,.vuo-st-updrow');
+            for(var j=0;j<els.length;j++){
+                var el=els[j], lb=el.hasAttribute('data-l') ? el : el.querySelector(el.classList.contains('vuo-st-updrow') ? '.vuo-st-link[data-l]' : '[data-l]'); if(!lb) continue;
+                var txt=lb.textContent.trim(); if(!txt) continue;
+                if(el.classList.contains('vuo-st-cap')){ cap=el; capN=txt; subN=''; out.push({el:el, cap:el, tab:tp, label:txt, path:[tn], opts:[]}); continue; }
+                if(el.classList.contains('vuo-st-subcap')){ subN=txt; out.push({el:el, cap:cap, tab:tp, label:txt, path:[tn, capN], opts:[]}); continue; }
+                var opts=[], ob=el.querySelectorAll('.vuo-st-segbtn,option');
+                for(var k=0;k<ob.length;k++){ var ot=ob[k].textContent.trim(); if(ot) opts.push(ot); }
+                out.push({el:el, cap:cap, tab:tp, label:txt, path:subN ? [tn, capN, subN] : [tn, capN], opts:opts});
+            }
+        }
+        return out;
+    }
+    function vuoStScore(h, q){
+        h=vuoNorm(h); var i=h ? h.indexOf(q) : -1; if(i<0) return 0;
+        return i===0 ? 3 : (/[\s\-\/(·]/.test(h.charAt(i-1)) ? 2 : 1);
+    }
+    function vuoStMark(el, text, q){
+        var map=[], n='';
+        for(var i=0;i<text.length;i++){ var c=vuoNorm(text.charAt(i)); for(var k=0;k<c.length;k++){ n+=c.charAt(k); map.push(i); } }
+        var at=q ? n.indexOf(q) : -1;
+        if(at<0){ el.appendChild(document.createTextNode(text)); return; }
+        var s=map[at], e=map[at+q.length-1]+1, b=document.createElement('b');
+        b.textContent=text.slice(s, e);
+        el.appendChild(document.createTextNode(text.slice(0, s))); el.appendChild(b); el.appendChild(document.createTextNode(text.slice(e)));
+    }
+    function vuoStSearchHide(){ if(vuoStQ.list) vuoStQ.list.classList.remove('vuo-open'); vuoStQ.hl=-1; }
+    function vuoStSearchHl(h, still){
+        var L=vuoStQ.list, its=L ? L.querySelectorAll('.vuo-st-sit') : []; if(!its.length) return;
+        h=(h+its.length)%its.length; vuoStQ.hl=h;
+        for(var i=0;i<its.length;i++) its[i].classList.toggle('vuo-hl', i===h);
+        var el=its[h]; if(still) return;
+        if(el.offsetTop<L.scrollTop) L.scrollTop=el.offsetTop-4;
+        else if(el.offsetTop+el.offsetHeight>L.scrollTop+L.clientHeight) L.scrollTop=el.offsetTop+el.offsetHeight-L.clientHeight+4;
+    }
+    function vuoStSearch(){
+        var inp=vuoEl('vuo_st_search'), L=vuoStQ.list; if(!inp || !L || !vuoSt.panel) return;
+        var q=vuoNorm(inp.value).replace(/^\s+|\s+$/g,'');
+        if(!q){ vuoStSearchHide(); return; }
+        var idx=vuoStIndex(), res=[];
+        for(var i=0;i<idx.length;i++){
+            var it=idx[i], s=vuoStScore(it.label, q)*10, opt='';
+            if(!s){ for(var k=0;k<it.opts.length;k++){ var os=vuoStScore(it.opts[k], q); if(os>s){ s=os; opt=it.opts[k]; } } }
+            if(s) res.push({it:it, s:s, opt:opt, n:i});
+        }
+        res.sort(function(a, b){ return (b.s-a.s) || (a.n-b.n); });
+        vuoStQ.items=res.slice(0, 40);
+        L.innerHTML='';
+        if(!vuoStQ.items.length){ var none=document.createElement('div'); none.className='vuo-st-snone'; none.textContent=vuoT('st_noresult'); L.appendChild(none); }
+        for(var j=0;j<vuoStQ.items.length;j++){
+            var r=vuoStQ.items[j], d=document.createElement('div'), a=document.createElement('div'), pa=document.createElement('div');
+            d.className='vuo-st-sit'; d.setAttribute('data-i', j);
+            a.className='vuo-st-sit-l'; vuoStMark(a, r.it.label, q);
+            if(r.opt){ var o=document.createElement('span'); o.className='vuo-st-sit-o'; vuoStMark(o, ' · '+r.opt, q); a.appendChild(o); }
+            pa.className='vuo-st-sit-p'; pa.textContent=r.it.path.filter(function(x){ return !!x; }).join(' › ');
+            d.appendChild(a); d.appendChild(pa); L.appendChild(d);
+        }
+        var hd=vuoSt.panel.querySelector('.vuo-st-head');
+        L.style.top=(hd ? hd.offsetTop+hd.offsetHeight+4 : 48)+'px';
+        L.scrollTop=0; L.classList.add('vuo-open');
+        vuoStSearchHl(0);
+    }
+    function vuoStGo(i){
+        var r=vuoStQ.items[i]; if(!r || !vuoSt.panel) return;
+        var it=r.it, el=it.el, inp=vuoEl('vuo_st_search');
+        vuoStSearchHide(); if(inp) inp.blur();
+        vuoStTab(it.tab);
+        if(it.cap){ var ck=vuoCapKey(it.cap), fl=vuoFoldList().slice(), x=fl.indexOf(ck); if(x>=0){ fl.splice(x, 1); vuoCfg.stFold=fl; vuoFoldApply(); vuoSaveCfg(); } }
+        var body=vuoSt.panel.querySelector('.vuo-st-body');
+        if(body){ var br=body.getBoundingClientRect(), er=el.getBoundingClientRect(), k=(body.clientHeight ? br.height/body.clientHeight : 1) || 1; body.scrollTop+=(er.top-br.top-(br.height-er.height)/2)/k; }
+        el.classList.remove('vuo-st-flash'); void el.offsetWidth; el.classList.add('vuo-st-flash');
+        clearTimeout(el._vuoFl); el._vuoFl=setTimeout(function(){ el.classList.remove('vuo-st-flash'); }, 1600);
+        vuoUiPlay('accept');
+    }
+    function vuoStSearchBind(p){
+        var inp=vuoEl('vuo_st_search'); if(!inp || vuoStQ.list) return;
+        var L=document.createElement('div'); L.id='vuo_st_sres'; L.className='vuo-st-sres'; p.appendChild(L); vuoStQ.list=L;
+        inp.placeholder=vuoT('st_search');
+        inp.addEventListener('input', vuoStSearch);
+        inp.addEventListener('focus', function(){ if(this.value) vuoStSearch(); });
+        inp.addEventListener('blur', vuoStSearchHide);
+        inp.addEventListener('keydown', function(e){
+            var k=e.key || '';
+            if(k==='ArrowDown' || k==='ArrowUp'){ e.preventDefault(); if(L.classList.contains('vuo-open')) vuoStSearchHl(vuoStQ.hl+(k==='ArrowDown' ? 1 : -1)); else vuoStSearch(); }
+            else if(k==='Enter' || e.keyCode===13){ e.preventDefault(); if(vuoStQ.hl>=0 && L.classList.contains('vuo-open')) vuoStGo(vuoStQ.hl); }
+        });
+        L.addEventListener('mousedown', function(e){ e.preventDefault(); });
+        L.addEventListener('mouseover', function(e){ var t=e.target.closest('.vuo-st-sit'); if(t && +t.getAttribute('data-i')!==vuoStQ.hl) vuoStSearchHl(+t.getAttribute('data-i'), true); });
+        L.addEventListener('click', function(e){ var t=e.target.closest('.vuo-st-sit'); if(t) vuoStGo(+t.getAttribute('data-i')); });
+    }
+    function vuoTextW(el){ var r=document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; }
+    function vuoStFitSegs(){
+        if(!vuoSt.panel) return;
+        var segs=vuoSt.panel.querySelectorAll('.vuo-st-row > .vuo-st-seg');
+        for(var i=0;i<segs.length;i++){
+            var seg=segs[i], row=seg.parentNode; if(!row.offsetParent || !row.clientWidth) continue;
+            var rw=row.getBoundingClientRect().width; if(!rw) continue;
+            var k=rw/row.clientWidth, lab=row.firstElementChild, b=seg.children, tw=0;
+            for(var j=0;j<b.length;j++) tw+=vuoTextW(b[j]);
+            var lw=(lab && lab!==seg) ? vuoTextW(lab)+12*k : 0, room=rw-2*k-1;
+            var mode=(lw+tw+b.length*16*k<=room) ? 0 : ((lw+tw+b.length*10*k<=room) ? 1 : 2);
+            row.classList.toggle('vuo-st-segtight', mode===1);
+            row.classList.toggle('vuo-st-segstack', mode===2);
+        }
+    }
     var VUO_PRESETS=[['1194f0','3cc88c'],['2387ed','23c8e6'],['e23b3b','ff7a45'],['9b5cff','45c8ff'],['ffae34','ff5a45'],['22c08a','8ad4ff'],['ff5c8a','ffae34'],['8aa0c0','c0ccdd']];
     function vuoHexToRgb(h, short){
         var m=String(h||'').replace(/\s/g,'').replace(/^#/,'');
@@ -2871,6 +3342,18 @@
         for(var j=0;j<VUO_SCALES.length;j++){ var d=Math.abs(VUO_SCALES[j]-cur); if(d<bd){ bd=d; best=VUO_SCALES[j]; } }
         sel.value=String(best);
     }
+    var VUO_TIP_END='</div></div>';
+    function vuoTipShut(k){ return Array.isArray(vuoCfg.tipShut) && vuoCfg.tipShut.indexOf(k)>=0; }
+    function vuoTipOpen(k){ return '<div class="vuo-st-tip'+(vuoTipShut(k) ? ' vuo-shut' : '')+'" data-tip="'+k+'"><div class="vuo-st-tiphead"><span data-l="tip">'+vuoT('tip')+'</span><svg class="vuo-st-tipchev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 3.8L5 6.6l2.8-2.8"/></svg></div><div class="vuo-st-tipbody">'; }
+    function vuoTipClick(e){
+        var th=e.target.closest('.vuo-st-tiphead'); if(!th) return;
+        var k=th.parentNode.getAttribute('data-tip'); if(!k) return;
+        var a=Array.isArray(vuoCfg.tipShut) ? vuoCfg.tipShut.slice() : [], i=a.indexOf(k);
+        if(i>=0) a.splice(i, 1); else a.push(k);
+        vuoCfg.tipShut=a; vuoTipApply(); vuoSaveCfg();
+        vuoUiPlay(i>=0 ? 'accept' : 'back');
+    }
+    function vuoTipApply(){ document.body.classList.toggle('vuo-notips', vuoCfg.tips===false); var t=document.querySelectorAll('.vuo-st-tip'); for(var i=0;i<t.length;i++) t[i].classList.toggle('vuo-shut', vuoTipShut(t[i].getAttribute('data-tip'))); }
     var VUO_FOLD_DEF=['main_menu_text','logo','navbar','loading_screen'];
     function vuoFoldList(){ return Array.isArray(vuoCfg.stFold) ? vuoCfg.stFold : VUO_FOLD_DEF; }
     function vuoCapKey(c){ var s=c.hasAttribute('data-l') ? c : c.querySelector('[data-l]'); return s ? s.getAttribute('data-l') : ''; }
@@ -2881,12 +3364,19 @@
             var c=caps[i], k=vuoCapKey(c); if(!k) continue;
             var shut=fl.indexOf(k)>=0;
             c.classList.add('vuo-st-foldable'); c.classList.toggle('vuo-st-shut', shut);
-            for(var n=c.nextElementSibling; n && !n.classList.contains('vuo-st-cap') && !n.querySelector('.vuo-st-cap'); n=n.nextElementSibling) n.classList.toggle('vuo-st-folded', shut);
+            var cnt=0;
+            for(var n=c.nextElementSibling; n && !n.classList.contains('vuo-st-cap') && !n.querySelector('.vuo-st-cap'); n=n.nextElementSibling){
+                n.classList.toggle('vuo-st-folded', shut);
+                cnt+=n.classList.contains('vuo-st-row') ? 1 : n.querySelectorAll('.vuo-st-row').length;
+            }
+            var lbl=c.hasAttribute('data-l') ? c : c.querySelector('[data-l]');
+            if(lbl){ var want=(shut && cnt) ? String(cnt) : ''; if((lbl.getAttribute('data-n')||'')!==want){ if(want) lbl.setAttribute('data-n', want); else lbl.removeAttribute('data-n'); } }
         }
     }
     function vuoStSync(){
         if(!vuoSt.panel) return;
         vuoFoldApply();
+        vuoTipApply();
         vuoStRenderScale();
         var df=vuoEl('vuo_st_dimfill'); if(df) df.style.width=((vuoCfg.dim/0.85)*100)+'%';
         var pf=vuoEl('vuo_st_panelopfill'); if(pf) pf.style.width=(((vuoPanelOp()-0.3)/0.65)*100)+'%';
@@ -2894,6 +3384,7 @@
         var m=vuoEl('vuo_st_music'); if(m) m.classList.toggle('vuo-on', !!vuoCfg.music);
         var sj=vuoEl('vuo_st_stopjoin'); if(sj) sj.classList.toggle('vuo-on', !!vuoCfg.music && !!vuoCfg.stopOnJoin);
         var nt=vuoEl('vuo_st_nptoast'); if(nt) nt.classList.toggle('vuo-on', !!vuoCfg.music && vuoCfg.npToast!==false);
+        var tg=vuoEl('vuo_st_tips'); if(tg) tg.classList.toggle('vuo-on', vuoCfg.tips!==false);
         var sjr=vuoEl('vuo_st_stopjoinrow'); if(sjr) sjr.classList.toggle('vuo-st-off', !vuoCfg.music);
         var ntr=vuoEl('vuo_st_nptoastrow'); if(ntr) ntr.classList.toggle('vuo-st-off', !vuoCfg.music);
         var sd=vuoEl('vuo_st_sounds'); if(sd) sd.classList.toggle('vuo-on', !!vuoCfg.customSounds);
@@ -2905,23 +3396,24 @@
         var hbr=vuoEl('vuo_st_hoverbarrow'); if(hbr) hbr.classList.toggle('vuo-st-off', hbLock);
         var ap=vuoEl('vuo_st_autoplay'); if(ap) ap.classList.toggle('vuo-on', !!vuoCfg.music && !!vuoCfg.autoplay);
         var apr=vuoEl('vuo_st_autoplayrow'); if(apr) apr.classList.toggle('vuo-st-off', !vuoCfg.music);
-        var ea=vuoAnimEff(), alock=vuoAnimLocked(), lv=!!vuoCfg.liveBg, nOn=(vuoCfg.bgOn||[]).length, hasBg=nOn>0;
-        var ba=vuoEl('vuo_st_bganim'); if(ba){ var bb=ba.querySelectorAll('.vuo-st-segbtn'); for(var i=0;i<bb.length;i++){ bb[i].classList.toggle('vuo-sel', bb[i].getAttribute('data-an')===ea); } }
-        var bar=vuoEl('vuo_st_bganimrow'); if(bar) bar.classList.toggle('vuo-st-off', alock || lv || !hasBg);
+        var ea=vuoAnimEff(), lv=!!vuoCfg.liveBg, nOn=(vuoCfg.bgOn||[]).length, hasBg=nOn>0, vid=(vuoCfg.bgOn||[]).some(vuoIsVideo);
+        var ba=vuoEl('vuo_st_bganim'); if(ba){ var bb=ba.querySelectorAll('.vuo-st-segbtn'); for(var i=0;i<bb.length;i++){ bb[i].classList.toggle('vuo-sel', bb[i].getAttribute('data-an')===(vid?'none':ea)); } }
+        var bar=vuoEl('vuo_st_bganimrow'); if(bar) bar.classList.toggle('vuo-st-off', lv || !hasBg || vid);
         var bsr=vuoEl('vuo_st_bgswaprow'); if(bsr) bsr.classList.toggle('vuo-st-off', lv || nOn<2);
         var bfr=vuoEl('vuo_st_bgfaderow'); if(bfr) bfr.classList.toggle('vuo-st-off', lv || nOn<2);
         var bgl=vuoEl('vuo_st_bglist'); if(bgl) bgl.classList.toggle('vuo-st-off', lv);
-        var alk=vuoEl('vuo_st_animlock'); if(alk) alk.style.display = (alock && hasBg && !lv) ? 'block' : 'none';
         var f;
         f=vuoEl('vuo_st_bgswapfill'); if(f) f.style.width=(((vuoCfg.bgSwap||30)-5)/115*100)+'%';
         f=vuoEl('vuo_st_bgblurfill'); if(f) f.style.width=((vuoCfg.bgBlur||0)*100)+'%';
-        var bo=vuoEl('vuo_st_bgbluron'); if(bo) bo.classList.toggle('vuo-on', !!vuoCfg.bgBlurOn && hasBg);
-        var bor=vuoEl('vuo_st_bgbluronrow'); if(bor) bor.classList.toggle('vuo-st-off', !hasBg || lv);
-        var brw=vuoEl('vuo_st_bgblurrow'); if(brw) brw.classList.toggle('vuo-st-off', !hasBg || !vuoCfg.bgBlurOn || lv);
+        var bo=vuoEl('vuo_st_bgbluron'); if(bo) bo.classList.toggle('vuo-on', !!vuoCfg.bgBlurOn && hasBg && !vid);
+        var bor=vuoEl('vuo_st_bgbluronrow'); if(bor) bor.classList.toggle('vuo-st-off', !hasBg || lv || vid);
+        var brw=vuoEl('vuo_st_bgblurrow'); if(brw) brw.classList.toggle('vuo-st-off', !hasBg || !vuoCfg.bgBlurOn || lv || vid);
         var bnt=vuoEl('vuo_st_fxnote'); if(bnt) bnt.style.display = (!hasBg && !lv) ? 'block' : 'none';
+        var vnt=vuoEl('vuo_st_vidnote'); if(vnt) vnt.style.display = vid ? 'block' : 'none';
+        var bgh=vuoEl('vuo_st_bghint'); if(bgh) bgh.style.display = vid ? 'none' : '';
         var cf=vuoEl('vuo_st_bgfade'); if(cf) cf.classList.toggle('vuo-on', vuoCfg.bgFade!==false && !lv && nOn>=2);
-        var lbt=vuoEl('vuo_st_livebg'); if(lbt) lbt.classList.toggle('vuo-on', !!vuoCfg.liveBg);
-        var lmr=vuoEl('vuo_st_livemaprow'); if(lmr) lmr.classList.toggle('vuo-st-off', !vuoCfg.liveBg);
+        var lbt=vuoEl('vuo_st_livebg'); if(lbt){ lbt.classList.toggle('vuo-on', !!vuoCfg.liveBg && !vid); var lbr=lbt.closest('.vuo-st-row'); if(lbr) lbr.classList.toggle('vuo-st-off', vid); }
+        var lmr=vuoEl('vuo_st_livemaprow'); if(lmr) lmr.classList.toggle('vuo-st-off', !vuoCfg.liveBg || vid);
         var lms=vuoEl('vuo_st_livemap'); if(lms && lms.value!==(vuoCfg.liveBgMap||'random')) lms.value=vuoCfg.liveBgMap||'random';
         f=vuoEl('vuo_st_fsizefill');  if(f) f.style.width=(((vuoCfg.menuFontSize||24)-16)/24*100)+'%';
         f=vuoEl('vuo_st_fspacefill'); if(f) f.style.width=(((vuoCfg.menuSpacing==null?0.04:vuoCfg.menuSpacing)/0.2)*100)+'%';
@@ -2936,9 +3428,9 @@
         var nt=vuoEl('vuo_st_navtarget'); if(nt) nt.value=vuoSt.navTarget||'problems';
         var ni=vuoEl('vuo_st_navicons'); if(ni) ni.classList.toggle('vuo-on', !!vuoCfg.navIconsOnly);
         var nid=vuoEl('vuo_st_navidle'); if(nid) nid.classList.toggle('vuo-on', !!vuoCfg.navIdle);
-        var msh=vuoEl('vuo_st_menushade'); if(msh) msh.classList.toggle('vuo-on', !!vuoCfg.menuShade);
+        var msh=vuoEl('vuo_st_menushade'); if(msh) msh.classList.toggle('vuo-on', vuoShadeOn());
         var shf=vuoEl('vuo_st_shadefill'); if(shf) shf.style.width=(Math.max(0, Math.min(1.5, vuoShadeStr()))/1.5*100)+'%';
-        var shr=vuoEl('vuo_st_shaderow'); if(shr) shr.classList.toggle('vuo-st-off', !vuoCfg.menuShade);
+        var shr=vuoEl('vuo_st_shaderow'); if(shr) shr.classList.toggle('vuo-st-off', !vuoShadeOn());
         var lh=vuoEl('vuo_st_logohide'); if(lh) lh.classList.toggle('vuo-on', !vuoCfg.loLogoHide);
         var la2=vuoEl('vuo_st_lalign'); if(la2){ var laeff=vuoCfg.loLogoAlign||vuoDefaultAlign(), laseg=la2.querySelectorAll('.vuo-st-segbtn'); for(var ls=0;ls<laseg.length;ls++){ laseg[ls].classList.toggle('vuo-sel', laseg[ls].getAttribute('data-la')===laeff); } }
         var lalr=vuoEl('vuo_st_lalignrow'); if(lalr) lalr.classList.toggle('vuo-st-off', !!vuoCfg.loLogoHide || vuoCfg.menuLayout==='gmod10');
@@ -2950,6 +3442,8 @@
         f=vuoEl('vuo_st_ldwfill'); if(f) f.style.width=Math.max(0,Math.min(100,((vuoCfg.ldWidth||VUO_LD.w[2])-VUO_LD.w[0])/(VUO_LD.w[1]-VUO_LD.w[0])*100))+'%';
         f=vuoEl('vuo_st_ldbfill'); if(f) f.style.width=Math.max(0,Math.min(100,((vuoCfg.ldBar||VUO_LD.b[2])-VUO_LD.b[0])/(VUO_LD.b[1]-VUO_LD.b[0])*100))+'%';
         f=vuoEl('vuo_st_ldtfill'); if(f) f.style.width=Math.max(0,Math.min(100,((vuoCfg.ldText||VUO_LD.t[2])-VUO_LD.t[0])/(VUO_LD.t[1]-VUO_LD.t[0])*100))+'%';
+        var lc2=vuoEl('vuo_st_ldicorner'); if(lc2){ var lcseg=lc2.querySelectorAll('.vuo-st-segbtn'); for(var lcj=0;lcj<lcseg.length;lcj++){ lcseg[lcj].classList.toggle('vuo-sel', lcseg[lcj].getAttribute('data-lic')===(vuoCfg.ldInfoCorner==='square' ? 'square' : 'round')); } }
+        var ls2=vuoEl('vuo_st_ldstyle'); if(ls2){ var lsseg=ls2.querySelectorAll('.vuo-st-segbtn'); for(var lsj=0;lsj<lsseg.length;lsj++){ lsseg[lsj].classList.toggle('vuo-sel', lsseg[lsj].getAttribute('data-ls')===vuoLdStyle()); } }
         var lp2=vuoEl('vuo_st_ldpos'); if(lp2){ var lpseg=lp2.querySelectorAll('.vuo-st-segbtn'); for(var lps=0;lps<lpseg.length;lps++){ lpseg[lps].classList.toggle('vuo-sel', lpseg[lps].getAttribute('data-lp')===(vuoCfg.ldPos||'right')); } }
         f=vuoEl('vuo_st_ldyfill'); if(f) f.style.width=vuoLdY('ldY', VUO_LD.y[2])+'%';
         f=vuoEl('vuo_st_ldisfill'); if(f) f.style.width=Math.max(0,Math.min(100,((vuoCfg.ldInfoScale||VUO_LD.s[2])-VUO_LD.s[0])/(VUO_LD.s[1]-VUO_LD.s[0])*100))+'%';
@@ -2957,16 +3451,70 @@
         f=vuoEl('vuo_st_ldiyfill'); if(f) f.style.width=vuoLdY('ldInfoY', VUO_LD.iy[2])+'%';
     }
     function vuoBgIsOn(url){ return (vuoCfg.bgOn||[]).indexOf(url)>=0; }
+    function vuoBgLocked(url){
+        var on=vuoCfg.bgOn||[]; if(!url || !on.length || on.indexOf(url)>=0) return false;
+        return on.some(vuoIsVideo) || vuoIsVideo(url);
+    }
     function vuoBgToggle(url){
         var snd='back';
         if(!url){ vuoCfg.bgOn=[]; }
-        else { var i=(vuoCfg.bgOn||[]).indexOf(url); if(i>=0){ vuoCfg.bgOn.splice(i,1); } else { vuoCfg.bgOn.push(url); snd='accept'; } }
+        else { if(vuoBgLocked(url) || vuoCfg.liveBg) return; var i=(vuoCfg.bgOn||[]).indexOf(url); if(i>=0){ vuoCfg.bgOn.splice(i,1); } else { vuoCfg.bgOn.push(url); snd='accept'; } }
         if(typeof vuoUiPlay==='function') vuoUiPlay(snd);
         vuoApplyBg(); vuoStRenderBg(); vuoStSync(); vuoSaveCfg();
     }
+    var vuoVidThumbs = {}, vuoVidThumbQ = [], vuoVidThumbBusy = false;
+    function vuoVidThumbApply(u, data){
+        var t=document.querySelectorAll('.vuo-st-bg.vuo-st-bgvid');
+        for(var i=0;i<t.length;i++){ if(t[i].getAttribute('data-u')===u){ t[i].style.backgroundImage='url("'+data+'")'; t[i].classList.add('vuo-st-bgthumb'); } }
+    }
+    function vuoVidThumbNext(){
+        if(vuoVidThumbBusy || !vuoVidThumbQ.length) return;
+        vuoVidThumbBusy=true;
+        var u=vuoVidThumbQ.shift(), done=false, blob=null, v=document.createElement('video'), to=null, seekT=null;
+        var fin=function(data){
+            if(done) return; done=true; clearTimeout(to); clearTimeout(seekT);
+            try { v.removeAttribute('src'); v.load(); } catch(e){}
+            if(blob){ try { URL.revokeObjectURL(blob); } catch(e){} }
+            vuoVidThumbs[u]=data||'';
+            if(data) vuoVidThumbApply(u, data);
+            vuoVidThumbBusy=false; vuoVidThumbNext();
+        };
+        var grab=function(){
+            try {
+                var w=320, h=Math.max(1, Math.round(320*(v.videoHeight||9)/(v.videoWidth||16))), c=document.createElement('canvas');
+                c.width=w; c.height=h; c.getContext('2d').drawImage(v, 0, 0, w, h);
+                fin(c.toDataURL('image/jpeg', 0.75));
+            } catch(e){ fin(''); }
+        };
+        to=setTimeout(function(){ fin(''); }, 15000);
+        v.muted=true; v.preload='auto';
+        v.addEventListener('loadeddata', function(){ seekT=setTimeout(grab, 8000); try { v.currentTime=(isFinite(v.duration) && v.duration>0) ? v.duration/2 : 0.5; } catch(e){ grab(); } });
+        v.addEventListener('seeked', grab);
+        v.addEventListener('error', function(){ fin(''); });
+        try {
+            var xhr=new XMLHttpRequest(); xhr.open('GET', u, true); xhr.responseType='blob';
+            xhr.onload=function(){
+                if(done) return;
+                if((xhr.status===200||xhr.status===0) && xhr.response && xhr.response.size>0){ try { blob=URL.createObjectURL(xhr.response); v.src=blob; return; } catch(e){} }
+                v.src=u;
+            };
+            xhr.onerror=function(){ if(!done) v.src=u; };
+            xhr.send();
+        } catch(e){ v.src=u; }
+    }
+    function vuoVidThumbScan(){
+        if(!vuoSt.open) return;
+        var t=document.querySelectorAll('.vuo-st-bg.vuo-st-bgvid:not(.vuo-st-bgthumb)');
+        for(var i=0;i<t.length;i++){
+            var u=t[i].getAttribute('data-u'); if(!u || !t[i].offsetParent) continue;
+            if(vuoVidThumbs[u]===undefined){ vuoVidThumbs[u]=null; vuoVidThumbQ.push(u); }
+            else if(vuoVidThumbs[u]) vuoVidThumbApply(u, vuoVidThumbs[u]);
+        }
+        vuoVidThumbNext();
+    }
     function vuoBgTile(b){
-        var sel=vuoBgIsOn(b.url);
-        return '<div class="vuo-st-bg'+(sel?' vuo-sel':'')+'" data-u="'+b.url+'" title="'+vuoEsc(b.name)+'" style="background-image:url(\''+b.url+'\')">'+
+        var sel=vuoBgIsOn(b.url), vid=vuoIsVideo(b.url), lock=vuoBgLocked(b.url), th=(vid && vuoVidThumbs[b.url]) || '';
+        return '<div class="vuo-st-bg'+(sel?' vuo-sel':'')+(vid?' vuo-st-bgvid':'')+(th?' vuo-st-bgthumb':'')+(lock?' vuo-st-bglock':'')+'" data-u="'+vuoEsc(b.url)+'" title="'+vuoEsc(b.name)+'"'+(vid?(th?' style="background-image:url(\''+th+'\')"':''):' style="background-image:url(\''+vuoEsc(b.url)+'\')"')+'>'+(vid?vuoMpIco('play'):'')+
                '<span class="vuo-st-bgcheck'+(sel?' on':'')+'"></span><span class="vuo-st-bgname">'+vuoEsc(b.name)+'</span></div>';
     }
     function vuoStRenderBg(){
@@ -2983,7 +3531,7 @@
         var h='<div class="vuo-st-bg vuo-st-bgdefault'+(on.length===0?' vuo-sel':'')+'" data-u=""><span class="vuo-st-bgname">'+vuoT('default_3d')+'</span></div>';
         h+=vuoBgFolder('def',vuoT('default_bgs'), vuoSt.defbgs, !!vuoSt.defOpen);
         h+=vuoBgFolder('cus',vuoT('custom'), vuoSt.bgs, !!vuoSt.cusOpen);
-        h+='<div class="vuo-st-bgempty"><span class="vuo-st-copy" title="Click to copy the path from your Steam folder">'+(vuoSt.bgs.length?vuoT('add_images'):vuoT('drop_images'))+'<br><b>garrysmod/materials/vuo_backgrounds/</b></span><span class="vuo-mp-fmt">.png / .jpg</span><span class="vuo-mp-msg"></span></div>';
+        h+='<div class="vuo-st-bgempty">'+vuoTipOpen('bgs')+'<span class="vuo-st-copy" title="Click to copy the path from your Steam folder">'+(vuoSt.bgs.length?vuoT('add_images'):vuoT('drop_images'))+'<br><b>garrysmod/materials/vuo_backgrounds/</b></span><span class="vuo-mp-fmt">.png / .jpg / .webm</span><span class="vuo-mp-fmt" data-l="bg_res">'+vuoT('bg_res')+'</span><span class="vuo-mp-msg"></span>'+VUO_TIP_END+'</div>';
         list.innerHTML=h;
         var bgCopy=list.querySelector('.vuo-st-bgempty .vuo-st-copy');
         if(bgCopy) bgCopy.addEventListener('click', function(){ vuoCopyPath(['materials','vuo_backgrounds'], list.querySelector('.vuo-st-bgempty .vuo-mp-msg')); });
@@ -3025,7 +3573,11 @@
             var el = e.target;
             while (el && el !== navbar) {
                 if (el.classList && (el.classList.contains('button') || el.classList.contains('smallicon') || el.classList.contains('bigicon'))) {
-                    if ((el.getAttribute('ng-click') || '') === 'ToggleProblems()') return;
+                    if ((el.getAttribute('ng-click') || '') === 'ToggleProblems()') {
+                        if (window.vuoProblemsOpen) { vuoProblemsClose(); e.stopPropagation(); e.preventDefault(); }
+                        else { vuoCloseTopPanels('problems'); window.vuoProblemsOpen = true; }
+                        return;
+                    }
                     if (typeof lua !== 'undefined') lua.PlaySound('garrysmod/ui_click.wav');
                     return;
                 }

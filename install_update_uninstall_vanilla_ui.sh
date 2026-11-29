@@ -1,8 +1,8 @@
 #!/usr/bin/env -S bash \c
 grep -q $'\r' "$0" 2> /dev/null && sed -i 's/\r$//' "$0" && exec bash "$0" "$@";
 
-ARCHIVE="Vanilla_UI_Overhaul_v1.5.1.zip"
-URL="https://github.com/qudeowl/vanilla-ui-overhaul/releases/download/vuo_v1.5.1/$ARCHIVE"
+ARCHIVE="Vanilla_UI_Overhaul_v1.5.2.zip"
+URL="https://github.com/qudeowl/vanilla-ui-overhaul/releases/download/vuo_v1.5.2/$ARCHIVE"
 CSS_URL="https://raw.githubusercontent.com/Facepunch/garrysmod/master/garrysmod/html/awesomium_global.css"
 
 FILES=(
@@ -54,6 +54,36 @@ DATA=(
 	"materials/vuo_fonts"
 	"sound/vuo_music"
 	"sound/vuo_sounds"
+)
+
+DATA_FILES=(
+	"materials/vuo_backgrounds/hunter.png"
+	"materials/vuo_backgrounds/veryimportantbunny.png"
+	"materials/vuo_backgrounds/whysoblue.png"
+	"materials/vuo_backgrounds/README.txt"
+	"materials/vuo_fonts/Balsamiq Sans.ttf"
+	"materials/vuo_fonts/Barlow.ttf"
+	"materials/vuo_fonts/Inter.ttf"
+	"materials/vuo_fonts/Quicksand.ttf"
+	"materials/vuo_fonts/Segoe UI.ttf"
+	"materials/vuo_fonts/Trade Gothic.otf"
+	"materials/vuo_fonts/README.txt"
+	"sound/vuo_music/Hazardous Environments.ogg"
+	"sound/vuo_music/Love's Official Theme.ogg"
+	"sound/vuo_music/Reconstructing More Science.mp3"
+	"sound/vuo_music/Self Esteem Fund.ogg"
+	"sound/vuo_music/Taste of Blood.ogg"
+	"sound/vuo_music/Very Important Bunny.ogg"
+	"sound/vuo_music/Hazardous Environments.flac"
+	"sound/vuo_music/Love's Official Theme.flac"
+	"sound/vuo_music/Self Esteem Fund.flac"
+	"sound/vuo_music/Taste of Blood.flac"
+	"sound/vuo_music/Very Important Bunny.flac"
+	"sound/vuo_music/README.txt"
+	"sound/vuo_sounds/menu_accept.wav"
+	"sound/vuo_sounds/menu_back.wav"
+	"sound/vuo_sounds/menu_focus.wav"
+	"sound/vuo_sounds/README.txt"
 )
 
 ACTION=""
@@ -123,7 +153,8 @@ update_info() {
 		screen
 		echo
 		echo " Update removes the files of every previous version, then installs"
-		echo " v1.5.1. Your settings, music, sounds, backgrounds and fonts are kept."
+		echo " v1.5.2. Your settings, music, sounds, backgrounds and fonts are kept."
+		echo " Default tracks you deleted stay deleted."
 		echo
 		echo "  1. Continue"
 		echo "  2. Back"
@@ -302,26 +333,58 @@ remove_files() {
 	for d in "materials/vuo_ui" "workshop/materials/console" "workshop/materials" "workshop"; do
 		rmdir "$GMOD/$d" 2> /dev/null
 	done
+	if [ -d "$GMOD/html/img/flags" ]; then
+		rm -rf "$GMOD/html/img/flags" && echo "  Removed html/img/flags"
+	fi
 	if [ -d "$GMOD/addons/Vanilla_UI_StartupScreen" ]; then
 		rm -rf "$GMOD/addons/Vanilla_UI_StartupScreen" && echo "  Removed addons/Vanilla_UI_StartupScreen"
 	fi
 	if [ -d "$GMOD/addons/garrysmod" ]; then
-		if [ "$1" = "keepdata" ]; then
-			for d in "$GMOD/addons/garrysmod"/*; do
-				case "$(basename "$d")" in
-					materials|sound) continue ;;
-				esac
-				rm -rf "$d"
-			done
-		else
-			rm -rf "$GMOD/addons/garrysmod"
-		fi
+		for d in "$GMOD/addons/garrysmod"/*; do
+			case "$(basename "$d")" in
+				materials|sound) continue ;;
+			esac
+			rm -rf "$d"
+		done
 		echo "  Removed addons/garrysmod"
 	fi
 	[ "$1" = "keepdata" ] && return 0
+	if [ "$1" = "all" ]; then
+		purge_data "$GMOD" ""
+		purge_data "$GMOD/addons/garrysmod" "addons/garrysmod/"
+	else
+		clean_data "$GMOD" ""
+		clean_data "$GMOD/addons/garrysmod" "addons/garrysmod/"
+	fi
+	rm -f "$GMOD/addons/garrysmod/materials/vuo_ui/check.png"
+	for d in "materials/vuo_ui" "materials" "sound" ""; do
+		rmdir "$GMOD/addons/garrysmod/$d" 2> /dev/null
+	done
+	return 0
+}
+
+clean_data() {
+	local base="$1" label="$2" f d
+	[ -d "$base" ] || return 0
+	for f in "${DATA_FILES[@]}"; do
+		rm -f "$base/$f"
+	done
 	for d in "${DATA[@]}"; do
-		if [ -d "$GMOD/$d" ]; then
-			rm -rf "$GMOD/$d" && echo "  Removed $d"
+		[ -d "$base/$d" ] || continue
+		if rmdir "$base/$d" 2> /dev/null; then
+			echo "  Removed $label$d"
+		else
+			echo "  Kept your own files in $label$d"
+		fi
+	done
+}
+
+purge_data() {
+	local base="$1" label="$2" d
+	[ -d "$base" ] || return 0
+	for d in "${DATA[@]}"; do
+		if [ -d "$base/$d" ]; then
+			rm -rf "$base/$d" && echo "  Removed $label$d"
 		fi
 	done
 }
@@ -382,6 +445,23 @@ run_install() {
 	if [ "$ACTION" = "update" ]; then
 		echo
 		echo " Removing previous version..."
+		if [ -f "$GMOD/lua/autorun/vuo_livebg.lua" ] || [ -f "$GMOD/addons/garrysmod/lua/autorun/vuo_livebg.lua" ]; then
+			local t e r has
+			for t in "Hazardous Environments" "Love's Official Theme" "Reconstructing More Science" "Self Esteem Fund" "Taste of Blood" "Very Important Bunny"; do
+				has=""
+				for e in ogg mp3 flac wav; do
+					if [ -f "$GMOD/sound/vuo_music/$t.$e" ] || [ -f "$GMOD/addons/garrysmod/sound/vuo_music/$t.$e" ]; then has=1; fi
+				done
+				if [ -z "$has" ]; then
+					for r in "$TMP/out"/*; do
+						for e in ogg mp3 flac wav; do
+							rm -f "$r/garrysmod/sound/vuo_music/$t.$e" "$r/sound/vuo_music/$t.$e"
+						done
+					done
+					echo "  Not adding back $t"
+				fi
+			done
+		fi
 		remove_files keepdata
 		for f in "Hazardous Environments" "Love's Official Theme" "Self Esteem Fund" "Taste of Blood" "Very Important Bunny"; do
 			rm -f "$GMOD/sound/vuo_music/$f.flac" "$GMOD/addons/garrysmod/sound/vuo_music/$f.flac"
@@ -423,21 +503,40 @@ run_install() {
 }
 
 run_uninstall() {
+	local purge=""
 	if [ "$SILENT" = 0 ]; then
 		while true; do
-			screen
-			echo
-			echo " This removes the mod files. Afterwards, verify the game files"
-			echo " in Steam to bring the original ones back."
-			echo
-			echo "  1. Continue"
-			echo "  2. Back"
-			echo
-			read -r -p "Select an option: " u || exit 0
-			case "$u" in
-				1) break ;;
-				2) return 1 ;;
-			esac
+			while true; do
+				screen
+				echo
+				echo " This removes the mod files. Afterwards, verify the game files"
+				echo " in Steam to bring the original ones back."
+				echo
+				echo "  1. Continue"
+				echo "  2. Back"
+				echo
+				read -r -p "Select an option: " u || exit 0
+				case "$u" in
+					1) break ;;
+					2) return 1 ;;
+				esac
+			done
+			while true; do
+				screen
+				echo
+				echo " Keep the music, backgrounds, fonts and sounds you added yourself?"
+				echo
+				echo "  1. Keep them"
+				echo "  2. Delete them too"
+				echo "  3. Back"
+				echo
+				read -r -p "Select an option: " k || exit 0
+				case "$k" in
+					1) purge=""; break 2 ;;
+					2) purge="all"; break 2 ;;
+					3) break ;;
+				esac
+			done
 		done
 	fi
 
@@ -455,7 +554,7 @@ run_uninstall() {
 
 	echo " Removing files from $GMOD"
 	echo
-	remove_files
+	remove_files "$purge"
 
 	screen
 	echo
@@ -520,7 +619,7 @@ main() {
 	while true; do
 		screen
 		echo
-		echo " Vanilla UI+ v1.5.1"
+		echo " Vanilla UI+ v1.5.2"
 		echo " github.com/qudeowl/vanilla-ui-overhaul"
 		echo
 		echo "  1. Install"
