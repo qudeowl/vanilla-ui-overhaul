@@ -5,7 +5,7 @@ title Vanilla UI Overhaul
 :menu
 cls
 echo.
-echo  Vanilla UI+ v1.5.2
+echo  Vanilla UI+ v1.5.3
 echo  github.com/qudeowl/vanilla-ui-overhaul
 echo.
 echo   1. Install
@@ -24,7 +24,7 @@ goto menu
 cls
 echo.
 echo  Update removes the files of every previous version, then installs
-echo  v1.5.2. Your settings, music, sounds, backgrounds and fonts are kept.
+echo  v1.5.3. Your settings, music, sounds, backgrounds and fonts are kept.
 echo  Default tracks you deleted stay deleted.
 echo.
 echo   1. Continue
@@ -37,7 +37,7 @@ set "action=update"
 goto variant
 
 :variant
-set "archive=Vanilla_UI_Overhaul_v1.5.2.zip"
+set "archive=Vanilla_UI_Overhaul_v1.5.3.zip"
 set "mode="
 set "cssfail="
 cls
@@ -68,6 +68,7 @@ goto variant
 :checkgame
 set "running="
 tasklist /fi "imagename eq gmod.exe" 2>nul | find /i "gmod.exe" >nul && set "running=1"
+tasklist /fi "imagename eq gmod_win64.exe" 2>nul | find /i "gmod_win64.exe" >nul && set "running=1"
 tasklist /fi "imagename eq hl2.exe" 2>nul | find /i "hl2.exe" >nul && set "running=1"
 if defined running (
     echo.
@@ -89,7 +90,7 @@ echo  Found Garry's Mod at: !gmod!
 echo  Downloading...
 set "tmp=%TEMP%\vuo_%RANDOM%"
 mkdir "!tmp!" 2>nul
-set "url=https://github.com/qudeowl/vanilla-ui-overhaul/releases/download/vuo_v1.5.2/!archive!"
+set "url=https://github.com/qudeowl/vanilla-ui-overhaul/releases/download/vuo_v1.5.3/!archive!"
 curl -fL --ssl-no-revoke -o "!tmp!\!archive!" "!url!"
 if not exist "!tmp!\!archive!" powershell -Command "[Net.ServicePointManager]::SecurityProtocol='Tls12';(New-Object Net.WebClient).DownloadFile('!url!','!tmp!\!archive!')"
 if not exist "!tmp!\!archive!" (
@@ -174,7 +175,8 @@ if not "%u%"=="1" goto uninstall
 :userfiles
 cls
 echo.
-echo  Keep the music, backgrounds, fonts and sounds you added yourself?
+echo  Keep your Vanilla UI+ settings, and the music, backgrounds, fonts and
+echo  sounds you added yourself?
 echo.
 echo   1. Keep them
 echo   2. Delete them too
@@ -323,6 +325,8 @@ if exist "!gmod!\addons\garrysmod" (
 if "%~1"=="keepdata" exit /b
 
 if "%~1"=="all" (
+    del /f /q "!gmod!\data\vuo_settings.txt" 2>nul
+    if exist "!gmod!\data" (echo reset>"!gmod!\data\vuo_reset.txt")
     call :purgedata "!gmod!" ""
     call :purgedata "!gmod!\addons\garrysmod" "addons\garrysmod\"
 ) else (

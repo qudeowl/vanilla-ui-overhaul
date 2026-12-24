@@ -21,6 +21,7 @@
 }
 
 :root {
+    --vuo-nothumb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg opacity='.5' fill='none' stroke='%23fff' stroke-width='1.3' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3.5 8h3.4l1.6-2.4h7L17.1 8h3.4v11h-17z'/%3E%3Ccircle cx='12' cy='13.2' r='3.3'/%3E%3Cpath d='M4 3.5 20.5 21'/%3E%3C/g%3E%3C/svg%3E");
     --vuo-font: 'Roboto', 'Segoe UI', 'Noto Sans', 'Helvetica Neue',
                 Arial, 'Microsoft YaHei', 'PingFang SC', sans-serif;
     --vuo-blue-rgb:   17, 148, 240;
@@ -375,6 +376,44 @@ DIV.page[ng-controller="ControllerDemos"] DIV.options A {
     }
 }
 
+html.vuo-short DIV.page[ng-controller="ControllerAddons"] DIV.options {
+    padding-top: calc(var(--vuo-vh, 1vh) * 4) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+html.vuo-short DIV.page[ng-controller="ControllerAddons"] DIV.options,
+html.vuo-short DIV.page[ng-controller="ControllerAddons"] DIV.options A {
+    font-size: min(23px, calc(var(--vuo-vh, 1vh) * 2.4)) !important;
+    line-height: calc(var(--vuo-vh, 1vh) * 2.95) !important;
+}
+html.vuo-short DIV.page[ng-controller="ControllerAddons"] DIV.options h2 {
+    margin: 0 0 calc(var(--vuo-vh, 1vh) * 1.2) !important;
+    font-size: min(30px, calc(var(--vuo-vh, 1vh) * 3.8)) !important;
+    line-height: 1.2 !important;
+}
+html.vuo-short DIV.page[ng-controller="ControllerAddons"] DIV.options > UL {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding: 0 !important;
+}
+html.vuo-short DIV.page[ng-controller="ControllerAddons"] DIV.options LI UL {
+    margin-top: calc(var(--vuo-vh, 1vh) * 0.4) !important;
+    margin-bottom: 0 !important;
+}
+html.vuo-short DIV.page[ng-controller="ControllerAddons"] DIV.options LI UL LI { margin: 0 !important; }
+html.vuo-short DIV.page[ng-controller="ControllerAddons"] DIV.options LI UL A {
+    font-size: min(17px, calc(var(--vuo-vh, 1vh) * 2.1)) !important;
+    line-height: calc(var(--vuo-vh, 1vh) * 3) !important;
+}
+html.vuo-short DIV.page[ng-controller="ControllerAddons"] DIV.options .search_bar { margin: 5px 0 0 !important; }
+@media screen and (max-width: 1024px) {
+    html.vuo-short DIV.page[ng-controller="ControllerAddons"] DIV.options { padding-left: 6px !important; }
+    html.vuo-short DIV.page[ng-controller="ControllerAddons"] DIV.options > UL { margin-left: 4px !important; }
+    html.vuo-short DIV.page[ng-controller="ControllerAddons"] DIV.options > UL > LI { padding: 0 4px !important; }
+    html.vuo-short DIV.page[ng-controller="ControllerAddons"] DIV.options LI UL { margin-left: 14px !important; }
+    html.vuo-short DIV.page[ng-controller="ControllerAddons"] DIV.options .search_bar { width: 100% !important; }
+}
+
 .news {
     top: 50px !important;
     left: 5px !important;
@@ -567,7 +606,7 @@ gamesettings {
 }
 
 div.centermessage {
-    background: var(--vuo-panel) !important;
+    background: rgba(24, 25, 28, 0.97) !important;
     border: 1px solid rgba(255, 255, 255, 0.05) !important;
     border-radius: 5px !important;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65) !important;
@@ -581,14 +620,17 @@ div.centermessage li { color: rgba(255, 255, 255, 0.85) !important; }
 div.centermessage select,
 div.centermessage ul.presetlist,
 div.centermessage ul {
-    background: rgba(0, 0, 0, 0.92) !important;
+    background: rgba(255, 255, 255, 0.05) !important;
     color: rgba(255, 255, 255, 0.85) !important;
     border: 1px solid rgba(255, 255, 255, 0.10) !important;
     border-radius: 4px !important;
 }
-div.centermessage select option,
+div.centermessage select option {
+    background: #1c1d20 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
 div.centermessage ul li {
-    background: rgba(0, 0, 0, 0.92) !important;
+    background: none !important;
     color: rgba(255, 255, 255, 0.85) !important;
 }
 div.centermessage select option:hover,
@@ -599,7 +641,7 @@ div.centermessage label {
     color: rgba(255, 255, 255, 0.85) !important;
     vertical-align: middle !important;
     display: inline-block !important;
-    line-height: 1.4 !important;
+    line-height: 22px !important;
     margin-left: 4px !important;
     position: relative !important;
     top: 0px !important;
@@ -617,14 +659,26 @@ div.centermessage input[type="password"] {
     color: #eee !important;
     background: rgba(255, 255, 255, 0.08) !important;
 }
+div.centermessage > b:first-child {
+    color: #fff !important;
+    font-size: 17px !important;
+}
 div.centermessage a {
-    background: rgba(22, 22, 22, 0.70) !important;
-    color: #ddd !important;
-    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    padding: 7px 14px !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: #c3cedd !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    border: 1px solid transparent !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+div.centermessage a.big {
+    padding: 9px 14px !important;
+    font-size: 17px !important;
 }
 div.centermessage a:hover {
-    background: rgba(var(--vuo-blue-rgb), 0.30) !important;
-    border-color: rgba(var(--vuo-blue-rgb), 0.50) !important;
+    background: rgba(255, 255, 255, 0.14) !important;
     color: #fff !important;
 }
 div.centermessage a.warning {
@@ -634,11 +688,39 @@ div.centermessage a.warning {
 }
 div.centermessage a.warning:hover { background: rgba(220, 60, 40, 0.85) !important; }
 div.centermessage a.create {
-    background: rgba(var(--vuo-blue-rgb), 0.65) !important;
-    border-color: rgba(var(--vuo-blue-rgb), 0.50) !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
     color: #fff !important;
 }
-div.centermessage a.create:hover { background: rgba(var(--vuo-blue-rgb), 0.90) !important; }
+div.centermessage a.create:hover {
+    background: rgba(var(--vuo-blue-rgb), 0.28) !important;
+    border-color: rgba(var(--vuo-blue-rgb), 0.65) !important;
+}
+div.centermessage a.create.disabled {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: transparent !important;
+    color: rgba(255, 255, 255, 0.35) !important;
+}
+.preset_side { width: 170px !important; }
+.preset_list {
+    margin-right: 8px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 3px !important;
+}
+.preset_list font {
+    padding: 6px 9px !important;
+    color: #c3cedd !important;
+    font-size: 13px !important;
+}
+.preset_list font:hover {
+    background: rgba(255, 255, 255, 0.10) !important;
+    color: #fff !important;
+}
+.preset_list font.active {
+    background: rgba(var(--vuo-green-rgb), 0.30) !important;
+    color: #fff !important;
+}
+.preset_data { padding-left: 8px !important; }
 div.centermessage hr {
     border: none !important;
     height: 1px !important;
@@ -667,21 +749,21 @@ div.centermessage hr {
 }
 
 .gamemode {
-    background-color: rgba(0, 0, 0, 0.55) !important;
+    background-color: rgba(255, 255, 255, 0.06) !important;
     background-image: none !important;
-    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid transparent !important;
     border-radius: 3px !important;
 }
 .gamemode:hover {
-    background-color: rgba(var(--vuo-blue-rgb), 0.18) !important;
+    background-color: rgba(255, 255, 255, 0.13) !important;
     background-image: none !important;
-    border: 1px solid rgba(var(--vuo-blue-rgb), 0.40) !important;
+    border: 1px solid transparent !important;
 }
 .gamemode:not(.noplayers) .name { color: #e8f0ff !important; }
-.gamemode:not(.noplayers) .stats { color: #8ab4cc !important; }
+.gamemode:not(.noplayers) .stats { color: rgba(200, 212, 230, 0.65) !important; }
 .gamemode.noplayers {
     opacity: 0.6 !important;
-    background-color: rgba(0, 0, 0, 0.35) !important;
+    background-color: rgba(255, 255, 255, 0.03) !important;
 }
 .gamemode.noplayers:hover { opacity: 1 !important; }
 
@@ -752,6 +834,15 @@ li.sb_filters label {
     transition: color 0.15s ease !important;
 }
 li.sb_filters label:hover { color: #fff !important; }
+.gmfilter_rev {
+    filter: grayscale(1) !important;
+    opacity: 0.45 !important;
+    transition: opacity 0.15s ease !important;
+}
+.gmfilter_rev:hover {
+    filter: none !important;
+    opacity: 1 !important;
+}
 DIV.page DIV.options, h1.menuheader, .menuheader { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important; }
 li.sb_filters input[type="radio"],
 li.sb_filters input[type="checkbox"] {
@@ -816,9 +907,35 @@ h1.menuheader small, .menuheader small {
     vertical-align: middle !important;
 }
 
+name .favbutton,
+name .favbutton:hover {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.3 4.2 12.6a4.9 4.9 0 0 1 0-6.9 4.8 4.8 0 0 1 6.8 0l1 1 1-1a4.8 4.8 0 0 1 6.8 0 4.9 4.9 0 0 1 0 6.9z' fill='none' stroke='%23c3cedd' stroke-width='2'/%3E%3C/svg%3E") center / 14px no-repeat !important;
+    opacity: 0.40 !important;
+    transition: opacity 0.15s ease !important;
+}
+name .favbutton:hover { opacity: 1 !important; }
+name .favbutton.favorited {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.3 4.2 12.6a4.9 4.9 0 0 1 0-6.9 4.8 4.8 0 0 1 6.8 0l1 1 1-1a4.8 4.8 0 0 1 6.8 0 4.9 4.9 0 0 1 0 6.9z' fill='%23e0566b' stroke='%23e0566b' stroke-width='2'/%3E%3C/svg%3E") center / 14px no-repeat !important;
+    opacity: 1 !important;
+}
+name .favbutton.favorited:hover {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.3 4.2 12.6a4.9 4.9 0 0 1 0-6.9 4.8 4.8 0 0 1 6.8 0l1 1 1-1a4.8 4.8 0 0 1 6.8 0 4.9 4.9 0 0 1 0 6.9z' fill='none' stroke='%23e0566b' stroke-width='2'/%3E%3C/svg%3E") center / 14px no-repeat !important;
+}
+.server_browser img.passworded {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 10.5V7.8a4.5 4.5 0 0 1 9 0v2.7' fill='none' stroke='%23d9b45a' stroke-width='2.2'/%3E%3Crect x='4.5' y='10.5' width='15' height='10.5' rx='2' fill='%23d9b45a'/%3E%3C/svg%3E") !important;
+    width: 14px !important;
+    height: 14px !important;
+}
+.serverlist_layout .serverlist .body {
+    top: 34px !important;
+    overflow-y: scroll !important;
+}
+.serverlist_layout .serverlist .body::-webkit-scrollbar { background: transparent !important; }
+.serverlist_layout .serverlist .body::-webkit-scrollbar-track { margin-top: 5px !important; }
+.serverlist_layout .serverlist .header { padding-right: 11px !important; }
 .serverlist .header {
-    background: rgba(var(--vuo-blue-rgb), 0.12) !important;
-    border-bottom: 1px solid rgba(var(--vuo-blue-rgb), 0.25) !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
     border-radius: 4px 4px 0 0 !important;
 }
 .serverlist .header ping,
@@ -851,17 +968,16 @@ h1.menuheader small, .menuheader small {
 }
 
 .serverlist .server {
-    background-color: rgba(0, 0, 0, 0.52) !important;
+    background-color: rgba(255, 255, 255, 0.03) !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
     color: #cdd8ea !important;
     transition: background-color 0.15s ease !important;
 }
 .serverlist .server:nth-child(odd) {
-    background-color: rgba(5, 5, 5, 0.52) !important;
+    background-color: rgba(255, 255, 255, 0.06) !important;
 }
 .serverlist .server:hover {
-    background-color: rgba(var(--vuo-blue-rgb), 0.22) !important;
-    border-bottom-color: rgba(var(--vuo-blue-rgb), 0.20) !important;
+    background-color: rgba(255, 255, 255, 0.13) !important;
     color: #fff !important;
 }
 .activeserver,
@@ -871,7 +987,10 @@ h1.menuheader small, .menuheader small {
 .innerpage .serverlist_layout { top: 100px !important; }
 .server_browser .options li.small { letter-spacing: 0.08em !important; }
 .server_browser .options h2 { letter-spacing: 0.01em !important; }
-DIV.page DIV.options h2 { font-size: 30px !important; }
+DIV.page DIV.options h2 {
+    font-size: 30px !important;
+    letter-spacing: 0.01em !important;
+}
 .serverlist players { width: 62px !important; }
 .serverlist ping { width: 50px !important; }
 .serverlist .server name span { letter-spacing: 0.02em !important; }
@@ -895,7 +1014,7 @@ A.bglink img {
     opacity: 1 !important;
 }
 .serverlist map, .serverlist .server map {
-    color: #56c8e0 !important;
+    color: #c3cedd !important;
     text-align: center !important;
 }
 .serverlist .server players,
@@ -938,8 +1057,8 @@ A.bglink img {
 
 .server_browser input[type="number"],
 .server_browser input[type="text"]:not([class*="search"]) {
-    background: rgba(0, 0, 0, 0.82) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    background: rgba(0, 0, 0, 0.50) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
     border-radius: 3px !important;
     color: #d0e0f0 !important;
     padding: 2px 4px !important;
@@ -975,8 +1094,8 @@ button.return:active, a[href*="gamemodes"]:active {
 }
 
 .add_fav_server {
-    background: rgba(0, 0, 0, 0.70) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid transparent !important;
     border-radius: 5px !important;
     left: 4px !important;
     right: 4px !important;
@@ -990,8 +1109,13 @@ button.return:active, a[href*="gamemodes"]:active {
     flex-wrap: nowrap !important;
     box-sizing: border-box !important;
 }
+.add_fav_server .serverlist.found_servers {
+    background: none !important;
+    border: none !important;
+}
 .add_fav_server .header > span {
-    color: #aab8cc !important;
+    color: #c3cedd !important;
+    letter-spacing: 0 !important;
     white-space: nowrap !important;
     flex-grow: 1 !important;
     flex-shrink: 1 !important;
@@ -1006,9 +1130,9 @@ button.return:active, a[href*="gamemodes"]:active {
     gap: 6px !important;
     flex-shrink: 0 !important;
 }
-.add_fav_server .fav_inputs input {
-    background: rgba(0, 0, 0, 0.50) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+DIV.page .add_fav_server .fav_inputs input[type="text"] {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid transparent !important;
     color: #fff !important;
     border-radius: 3px !important;
     width: 200px !important;
@@ -1029,11 +1153,11 @@ DIV.page .add_fav_server .fav_inputs button {
     box-sizing: border-box !important;
     background: rgba(255, 255, 255, 0.08) !important;
     background-image: none !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border: 1px solid transparent !important;
     border-radius: 4px !important;
     color: #fff !important;
-    font-weight: 600 !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
     transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease !important;
 }
 DIV.page .add_fav_server .fav_inputs button:hover {
@@ -1050,13 +1174,13 @@ DIV.page .add_fav_server .fav_inputs button:active {
 }
 
 .flags_filter {
-    background: var(--vuo-panel) !important;
-    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    background: rgba(0, 0, 0, 0.50) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
     border-radius: 4px !important;
 }
 .flags_filter .flag {
-    background: rgba(36, 44, 70, 0.82) !important;
-    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid transparent !important;
 }
 .flags_filter .flag.prefer { background: rgba(35, 180, 80, 0.50) !important; }
 .flags_filter .flag.avoid  { background: rgba(200, 50, 50, 0.50) !important; }
@@ -1077,9 +1201,9 @@ div.serverinfo, #serverinfo {
 }
 .serverinfo subinfo { color: #c0d4f0 !important; }
 .serverinfo players {
-    background-color: rgba(0, 0, 0, 0.50) !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
     border-radius: 4px !important;
-    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid transparent !important;
 }
 .serverinfo td, .serverinfo th {
     background-color: transparent !important;
@@ -1116,31 +1240,46 @@ div.serverinfo, #serverinfo {
 }
 
 .controls LI.category {
-    background-color: rgba(0, 0, 0, 0.82) !important;
-    border: 1px solid rgba(255, 255, 255, 0.07) !important;
-    color: #b0c0d8 !important;
+    background-color: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid transparent !important;
+    color: #c3cedd !important;
     border-radius: 3px !important;
 }
+.controls LI.category .name {
+    right: 40px !important;
+    text-overflow: ellipsis !important;
+}
 .controls LI.category:hover {
-    background-color: rgba(var(--vuo-blue-rgb), 0.20) !important;
-    border-color: rgba(var(--vuo-blue-rgb), 0.35) !important;
+    background-color: rgba(255, 255, 255, 0.13) !important;
+    border-color: transparent !important;
     color: #fff !important;
 }
 .controls LI.active {
-    background-color: rgba(var(--vuo-blue-rgb), 0.30) !important;
-    border-color: rgba(var(--vuo-blue-rgb), 0.50) !important;
+    background-color: rgba(var(--vuo-green-rgb), 0.30) !important;
+    border-color: rgba(var(--vuo-green-rgb), 0.50) !important;
     color: #fff !important;
 }
 .controls LI.category .count {
+    position: absolute !important;
+    top: 50% !important;
+    right: 5px !important;
+    transform: translateY(-50%) !important;
+    float: none !important;
+    min-width: 30px !important;
+    height: 18px !important;
+    margin: 0 !important;
+    padding: 0 4px !important;
+    box-sizing: border-box !important;
+    line-height: 16px !important;
+    text-align: center !important;
     background-color: rgba(255, 255, 255, 0.06) !important;
-    color: rgba(180, 195, 220, 0.75) !important;
-    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    color: rgba(200, 212, 230, 0.80) !important;
+    border: 1px solid transparent !important;
 }
 .controls LI.category.active .count,
 .controls LI.active .count {
-    background-color: rgba(var(--vuo-green-rgb), 0.18) !important;
-    color: rgb(var(--vuo-green-rgb)) !important;
-    border: 1px solid rgba(var(--vuo-green-rgb), 0.35) !important;
+    background-color: rgba(255, 255, 255, 0.14) !important;
+    color: #fff !important;
 }
 .maplist .controls LI.category::before {
     content: '';
@@ -1173,46 +1312,99 @@ body:not(.vuo-hover-vanilla) .maplist .controls LI.category {
 body:not(.vuo-hover-vanilla) .maplist .controls LI.category .name {
     transition: padding-left 0.18s ease !important;
 }
-body:not(.vuo-hover-vanilla) .maplist .controls LI.category:hover .name,
-body:not(.vuo-hover-vanilla) .maplist .controls LI.category.active .name {
+body:not(.vuo-hover-nobar):not(.vuo-hover-vanilla) .maplist .controls LI.category:hover .name,
+body:not(.vuo-hover-nobar):not(.vuo-hover-vanilla) .maplist .controls LI.category.active .name {
     padding-left: 5px !important;
 }
 body:not(.vuo-hover-vanilla) .maplist .controls LI.category .count {
     transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease !important;
 }
 body:not(.vuo-hover-vanilla) .maplist .controls LI.category:not(.active):hover .count {
-    background-color: rgba(var(--vuo-blue-rgb), 0.22) !important;
-    color: #e0ecff !important;
-    border-color: rgba(var(--vuo-blue-rgb), 0.45) !important;
+    background-color: rgba(255, 255, 255, 0.10) !important;
+    color: #fff !important;
 }
 body:not(.vuo-hover-vanilla) .maplist .controls LI.category:active {
     background-color: rgba(var(--vuo-green-rgb), 0.22) !important;
     border-color: rgba(var(--vuo-green-rgb), 0.55) !important;
 }
 
-UL.category LI.mapicon.selected {
-    background-color: rgba(var(--vuo-green-rgb), 0.25) !important;
-    border-radius: 3px !important;
-    border: 1px solid rgba(var(--vuo-green-rgb), 0.60) !important;
+.maplist .controls .search input {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid transparent !important;
+    color: #e8eef7 !important;
+}
+.maplist .controls .search input:hover {
+    background: rgba(255, 255, 255, 0.11) !important;
+}
+.maplist .controls .search input:focus {
+    background: rgba(255, 255, 255, 0.11) !important;
+    border-color: rgba(var(--vuo-blue-rgb), 0.70) !important;
+}
+.maplist .controls .search input::placeholder {
+    color: rgba(200, 212, 230, 0.55) !important;
+}
+
+.maplist UL.category:not(.ng-hide) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+}
+.maplist UL.category > li:not(.mapicon) {
+    flex: 0 0 100% !important;
 }
 UL.category LI.mapicon {
-    color: rgba(220, 235, 255, 0.92) !important;
-    letter-spacing: 0.08em !important;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.80) !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 142px !important;
+    margin: 0 !important;
+    padding: 6px !important;
+    background-color: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid transparent !important;
+    border-radius: 4px !important;
+    color: #c3cedd !important;
+}
+UL.category LI.mapicon br { display: none !important; }
+UL.category LI.mapicon IMG.thumbnail {
+    display: block !important;
+    border-radius: 3px !important;
 }
 UL.category LI.mapicon span {
-    color: #d8eaff !important;
-    text-shadow: 0 1px 4px rgba(0,0,0,1), 0 0 8px rgba(0,0,0,0.9) !important;
-    background: rgba(0, 0, 0, 0.45) !important;
-    border-radius: 3px !important;
-    padding: 1px 4px !important;
-    display: inline-block !important;
+    display: block !important;
+    padding: 7px 0 2px !important;
+    background: none !important;
+    color: #c3cedd !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    line-height: 14px !important;
+    letter-spacing: 0 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.60) !important;
 }
 UL.category LI.mapicon:hover {
-    background-color: rgba(var(--vuo-blue-rgb), 0.15) !important;
-    border-radius: 3px !important;
+    background-color: rgba(255, 255, 255, 0.13) !important;
 }
-UL.category LI.mapicon IMG.favtoggle { z-index: 3 !important; }
+UL.category LI.mapicon.selected {
+    background-color: rgba(var(--vuo-green-rgb), 0.25) !important;
+    border-color: rgba(var(--vuo-green-rgb), 0.60) !important;
+}
+UL.category LI.mapicon:hover span,
+UL.category LI.mapicon.selected span {
+    color: #fff !important;
+}
+UL.category LI.mapicon IMG.favtoggle {
+    z-index: 3 !important;
+    top: 8px !important;
+    right: 8px !important;
+    width: 26px !important;
+    height: 26px !important;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.3 4.2 12.6a4.9 4.9 0 0 1 0-6.9 4.8 4.8 0 0 1 6.8 0l1 1 1-1a4.8 4.8 0 0 1 6.8 0 4.9 4.9 0 0 1 0 6.9z' fill='%23000' fill-opacity='.45' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center / 18px no-repeat !important;
+}
+UL.category LI.mapicon.favmap IMG.favtoggle,
+UL.category LI.mapicon:not(.favmap) IMG.favtoggle:hover {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.3 4.2 12.6a4.9 4.9 0 0 1 0-6.9 4.8 4.8 0 0 1 6.8 0l1 1 1-1a4.8 4.8 0 0 1 6.8 0 4.9 4.9 0 0 1 0 6.9z' fill='%23e0566b' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") !important;
+}
+UL.category LI.mapicon.favmap IMG.favtoggle:hover {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.3 4.2 12.6a4.9 4.9 0 0 1 0-6.9 4.8 4.8 0 0 1 6.8 0l1 1 1-1a4.8 4.8 0 0 1 6.8 0 4.9 4.9 0 0 1 0 6.9z' fill='%23000' fill-opacity='.45' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") !important;
+}
 body:not(.vuo-hover-vanilla) UL.category LI.mapicon {
     transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease !important;
 }
@@ -1239,60 +1431,138 @@ body:not(.vuo-hover-vanilla) UL.category LI.mapicon:active {
 }
 
 UL.category > li:not(.mapicon) {
-    color: #e0ecff !important;
+    color: #fff !important;
     font-size: 18px !important;
     font-weight: 600 !important;
-    padding: 6px 4px 8px !important;
-    letter-spacing: 0.04em !important;
+    padding:  4px 0 2px !important;
+    letter-spacing:  0 !important;
 }
 UL.category > li:not(.mapicon) small {
-    color: #7a9abb !important;
+    color: rgba(200, 212, 230, 0.65) !important;
     font-size: 13px !important;
     font-weight: normal !important;
     letter-spacing: 0 !important;
 }
 
+gamesettings bottom button {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 10px !important;
+    width: calc(100% - 20px) !important;
+    margin: 0 !important;
+}
+gamesettings .scrollable {
+    top: 40px !important;
+}
+gamesettings .scrollable::-webkit-scrollbar {
+    background: transparent !important;
+}
+gamesettings .control {
+    margin-top: 0 !important;
+    padding: 3px 0 !important;
+}
 gamesettings .control LABEL {
-    color: #8a9bb8 !important;
-    letter-spacing: 0.08em !important;
+    color: #c3cedd !important;
+    font-size: 12px !important;
+    line-height: 16px !important;
+    letter-spacing: 0.01em !important;
+    overflow-wrap: break-word !important;
 }
-gamesettings .control:not(.control-numeric):not(.control-text) LABEL {
+gamesettings .control-text {
+    padding-bottom: 8px !important;
+}
+gamesettings .control-text LABEL {
+    margin-bottom: 4px !important;
+}
+gamesettings .control:not(.control-text):not(.ng-hide) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    min-height: 24px !important;
+    box-sizing: border-box !important;
+}
+gamesettings .control:not(.control-text) LABEL {
     position: static !important;
-    vertical-align: middle !important;
+    flex: 1 !important;
+    min-width: 0 !important;
 }
-
-gamesettings select {
-    -webkit-appearance: none !important;
-    appearance: none !important;
-    padding: 5px 26px 5px 8px !important;
-    background:
-        linear-gradient(rgba(var(--vuo-green-rgb), 0.16), rgba(var(--vuo-green-rgb), 0.16)),
-        rgba(0, 0, 0, 0.85) !important;
-    border: 1px solid rgba(var(--vuo-green-rgb), 0.45) !important;
-    color: #e6f2ec !important;
+gamesettings .control-numeric {
+    padding: 1px 0 !important;
+}
+gamesettings .control-sub {
+    margin-left: 12px !important;
+}
+gamesettings .control:not(.control-numeric):not(.ng-hide) + .control-numeric:not(.ng-hide),
+gamesettings .control-numeric:not(.ng-hide) + .control:not(.control-numeric):not(.ng-hide) {
+    margin-top: 8px !important;
+    padding-top: 11px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+gamesettings .control input[type="text"] {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid transparent !important;
     border-radius: 3px !important;
-    font-family: var(--vuo-font) !important;
-    letter-spacing: 0.04em !important;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+    color: #e8eef7 !important;
+    transition: background-color 0.18s ease, border-color 0.18s ease !important;
 }
-gamesettings select:hover,
-gamesettings select:focus {
+gamesettings .control input[type="text"]:hover {
+    background: rgba(255, 255, 255, 0.11) !important;
+}
+gamesettings .control input[type="text"]:focus {
+    background: rgba(255, 255, 255, 0.11) !important;
+    border-color: rgba(var(--vuo-blue-rgb), 0.70) !important;
+}
+gamesettings .control-numeric input[type="text"] {
+    flex-shrink: 0 !important;
+    float: none !important;
+    width: 54px !important;
+    height: 22px !important;
+    margin-left: 6px !important;
+    padding: 0 6px !important;
+    text-align: center !important;
+}
+gamesettings .control input[type="checkbox"] {
+    order: 2 !important;
+    flex-shrink: 0 !important;
+    width: 30px !important;
+    height: 16px !important;
+    margin: 0 0 0 10px !important;
+    border: 1.5px solid rgba(220, 232, 250, 0.45) !important;
+    border-radius: 9999px !important;
+    background: transparent !important;
+}
+gamesettings .control input[type="checkbox"]::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 9px;
+    height: 9px;
+    box-sizing: border-box;
+    border: 1.5px solid rgba(220, 232, 250, 0.75);
+    border-radius: 50%;
+    transition: left 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+gamesettings .control input[type="checkbox"]:hover {
+    border-color: rgba(var(--vuo-blue-rgb), 0.9) !important;
+}
+gamesettings .control input[type="checkbox"]:hover::after {
+    border-color: rgb(var(--vuo-blue-rgb));
+}
+gamesettings .control input[type="checkbox"]:checked {
+    background: rgba(var(--vuo-green-rgb), 0.85) !important;
     border-color: rgba(var(--vuo-green-rgb), 0.85) !important;
 }
-gamesettings select option {
-    background: rgba(0, 0, 0, 0.97) !important;
-    color: #e0ecff !important;
+gamesettings .control input[type="checkbox"]:checked:hover {
+    background: rgb(var(--vuo-green-rgb)) !important;
+    border-color: rgb(var(--vuo-green-rgb)) !important;
 }
-gamesettings input,
-gamesettings input[type="text"],
-gamesettings input[type="number"] {
-    background: rgba(0, 0, 0, 0.80) !important;
-    border: 1px solid rgba(255, 255, 255, 0.10) !important;
-    color: #e0ecff !important;
-    border-radius: 3px !important;
-    transition: border-color 0.18s ease !important;
+gamesettings .control input[type="checkbox"]:checked::after,
+gamesettings .control input[type="checkbox"]:checked:hover::after {
+    left: 16px;
+    background: #fff;
+    border-color: #fff;
 }
-gamesettings input:focus { border-color: rgba(var(--vuo-blue-rgb), 0.70) !important; }
 
 SELECT {
     background: rgba(0, 0, 0, 0.80) !important;
@@ -1315,39 +1585,41 @@ INPUT.searchbox:focus, INPUT.gm_search:focus, INPUT[type="text"]:focus {
     border-color: rgba(var(--vuo-blue-rgb), 0.70) !important;
     outline: none !important;
 }
-gamesettings label {
-    letter-spacing: 0.08em !important;
-    color: rgba(200, 216, 240, 0.85) !important;
-    padding-right: 8px !important;
-    box-sizing: border-box !important;
-}
-
 .dropdown .label {
-    background-color: rgba(0, 0, 0, 0.88) !important;
-    background-image: linear-gradient(0deg, rgba(var(--vuo-green-rgb), 0.16), rgba(var(--vuo-green-rgb), 0.16)) !important;
-    border: 1px solid rgba(var(--vuo-green-rgb), 0.45) !important;
-    color: #d9f5e8 !important;
+    height: 30px !important;
+    line-height: 30px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
     border-radius: 3px !important;
-    transition:
-        border-color 0.18s ease,
-        box-shadow 0.18s ease,
-        background-color 0.18s ease !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    color: #e8eef7 !important;
+    font-weight: 600 !important;
+    transition: border-color 0.18s ease, background-color 0.18s ease !important;
 }
 .dropdown .label:hover {
-    background-color: rgba(var(--vuo-green-rgb), 0.20) !important;
-    background-image: none !important;
-    border-color: rgba(var(--vuo-green-rgb), 0.85) !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
 }
+.dropdown .caret {
+    width: 10px !important;
+    height: 10px !important;
+    margin-top: 10px !important;
+    border: none !important;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23e8eef7' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.2 3.8L5 6.6l2.8-2.8'/%3E%3C/svg%3E") center / contain no-repeat !important;
+    opacity: 0.7;
+}
+.dropdown .label:hover .caret { opacity: 1; }
 .dropdown .contents {
-    background-color: rgba(0, 0, 0, 0.95) !important;
-    background-image: linear-gradient(0deg, rgba(var(--vuo-green-rgb), 0.12), rgba(var(--vuo-green-rgb), 0.12)) !important;
-    border: 1px solid rgba(var(--vuo-green-rgb), 0.35) !important;
-    color: #d9f5e8 !important;
+    top: 35px !important;
+    background: rgba(18, 20, 24, 0.97) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
     border-radius: 4px !important;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55) !important;
+    color: #dbe4f0 !important;
 }
 .dropdown .contents div:hover {
-    background-color: rgba(var(--vuo-green-rgb), 0.22) !important;
+    background: rgba(255, 255, 255, 0.10) !important;
     color: #fff !important;
 }
 
@@ -1755,6 +2027,12 @@ UL.language_list LI.vuo-active .nf-langname {
     font-weight: 600 !important;
 }
 UL.games_list LI SPAN { color: #ddd !important; }
+UL.games_list hr {
+    height: 1px !important;
+    margin: 6px 8px !important;
+    border: none !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+}
 html.vuo-zoom-int img[src*="localization/"] { image-rendering: pixelated; }
 
 UL.gamemode_list LI, UL.gamemode_list LI *,
@@ -1918,6 +2196,10 @@ DIV.page BUTTON:not(.btn-primary-disabled) {
         transform 0.15s ease !important;
 }
 DIV.installgamemode {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: transparent !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
     top: 6px !important;
     height: auto !important;
     padding: 5px 12px !important;
@@ -1997,19 +2279,19 @@ DIV.page BUTTON.btn-primary-disabled:active {
     cursor: default !important;
 }
 SPAN.installgamemode {
-    background-color: rgba(var(--vuo-blue-rgb), 0.65) !important;
-    text-align: center !important;
-    text-indent: -4px !important;
+    background: rgba(255, 255, 255, 0.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23eeeeee' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.5v7.2M4.9 6.9 8 10l3.1-3.1M2.8 11.2v1.3a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1v-1.3'/%3E%3C/svg%3E") center / 16px no-repeat !important;
+    transition: background-color 0.15s ease !important;
 }
-SPAN.installgamemode:hover { background-color: rgba(var(--vuo-blue-rgb), 0.90) !important; }
+SPAN.installgamemode:hover { background-color: rgba(var(--vuo-blue-rgb), 0.55) !important; }
+.gamemode .stats { left: 40px !important; }
 
 A.bglink {
-    background-color: rgba(0, 0, 0, 0.68) !important;
-    border: 1px solid rgba(255, 255, 255, 0.10) !important;
-    border-radius: 3px !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid transparent !important;
+    border-radius: 4px !important;
     color: #fff !important;
     letter-spacing: 0.05em !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+    box-shadow: none !important;
     transition:
         background-color 0.18s ease,
         border-color 0.18s ease,
@@ -2108,6 +2390,7 @@ workshopicon.invalid size {
     background: rgba(90, 16, 16, 0.70) !important;
     color: #ffc0c0 !important;
 }
+workshopicon:not(:hover) controls { bottom: -90px !important; }
 workshopicon description {
     background: linear-gradient(rgba(8, 10, 14, 0.58), rgba(8, 10, 14, 0.80)) !important;
     -webkit-backdrop-filter: blur(8px) !important;
@@ -2118,29 +2401,36 @@ workshopicon description {
     line-height: 1.55 !important;
     padding: 30px 12px 42px !important;
     overflow: hidden !important;
-    -webkit-mask-image: linear-gradient(#000 72%, transparent 96%) !important;
+}
+workshopicon description::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    height: 62px !important;
+    background: linear-gradient(rgba(8, 10, 14, 0), rgba(8, 10, 14, 0.96) 42%) !important;
 }
 
 .ugc_settings {
-    background: rgba(0, 0, 0, 0.75) !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
-}
-.ugc_settings span { color: #c8d8f0 !important; }
-.ugc_settings a {
-    background: rgba(0, 0, 0, 0.75) !important;
-    color: #ccc !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-}
-.ugc_settings a:hover {
-    background: rgba(var(--vuo-blue-rgb), 0.30) !important;
-    color: #fff !important;
+    bottom: 62px !important;
+    padding: 14px 12px !important;
+    background: rgba(18, 19, 21, 0.93) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
 .ugc_settings_button {
-    background: rgba(var(--vuo-blue-rgb), 0.60) !important;
-    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    right: 14px !important;
+    bottom: 14px !important;
+    width: 40px !important;
+    height: 34px !important;
+    padding: 5px 8px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: none !important;
     border-radius: 4px !important;
+    transition: background-color 0.15s ease !important;
 }
-.ugc_settings_button:hover { background: rgba(var(--vuo-blue-rgb), 0.90) !important; }
+.ugc_settings_button img { display: block !important; width: 24px !important; height: 24px !important; }
+.ugc_settings_button:hover { background: rgba(255, 255, 255, 0.18) !important; }
 .ugc_settings_button:active {
     background: rgba(var(--vuo-green-rgb), 0.90) !important;
 }
@@ -2156,38 +2446,47 @@ workshopicon description {
 .ugc_content.vuo-ugc-personal .vuo-ugc-subonly { display: none !important; }
 
 pagination {
-    background-color: rgba(0, 0, 0, 0.65) !important;
-    border: 1px solid rgba(255, 255, 255, 0.05) !important;
-    border-radius: 4px !important;
-    box-shadow:
-        0 2px 12px rgba(0, 0, 0, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    bottom: 14px !important;
+    max-width: 480px !important;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 pagination .back, pagination .next {
-    background-color: rgba(var(--vuo-blue-rgb), 0.80) !important;
-    transition: background-color 0.15s ease, box-shadow 0.15s ease !important;
+    width: 40px !important;
+    height: 34px !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    background-size: 17px auto !important;
+    border-radius: 4px !important;
+    transition: background-color 0.15s ease !important;
 }
 pagination .back:hover, pagination .next:hover {
-    background-color: rgb(var(--vuo-blue-rgb)) !important;
+    background-color: rgba(255, 255, 255, 0.18) !important;
 }
 pagination .back:active, pagination .next:active {
     background-color: rgb(var(--vuo-green-rgb)) !important;
 }
+pagination .pages { margin-top: 0 !important; line-height: 16px !important; }
 pagination a.page img { display: none !important; }
 pagination a.page {
     display: inline-block !important;
-    width: 10px !important;
-    height: 10px !important;
-    margin: 2px 3px !important;
+    width: 8px !important;
+    height: 8px !important;
+    margin: 2px !important;
     border-radius: 50% !important;
-    background-color: rgb(var(--vuo-blue-rgb)) !important;
+    background-color: #ffffff !important;
+    opacity: 0.3 !important;
     transition: background-color 0.15s ease, opacity 0.15s ease !important;
 }
+pagination a.page:hover { opacity: 0.7 !important; }
 pagination a.page.active {
     background-color: rgb(var(--vuo-green-rgb)) !important;
+    opacity: 1 !important;
 }
 pagination span.pagenum {
-    color: #d8e8ff !important;
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-size: 12px !important;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
 }
 
@@ -2210,14 +2509,14 @@ pagination span.pagenum {
 INPUT.searchbox, INPUT.gm_search,
 input[type="text"], input[type="password"],
 input.search_bar, input[type="number"] {
-    background: rgba(0, 0, 0, 0.78) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    background: rgba(0, 0, 0, 0.50) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
     color: #e0ecff !important;
     border-radius: 3px !important;
     outline-color: rgba(var(--vuo-blue-rgb), 0.60) !important;
 }
 input[type="text"]::placeholder,
-input[type="password"]::placeholder { color: #4a5a78 !important; }
+input[type="password"]::placeholder { color: rgba(200, 212, 230, 0.50) !important; }
 
 .servers label, .newgame label { color: #9aabcc !important; }
 
@@ -2251,6 +2550,30 @@ body[ng-controller="CDupes"] .options UL LI UL {
     padding: 0 !important;
     box-shadow: none !important;
 }
+@media screen and (min-width: 1025px) {
+    div[ng-controller="ControllerSaves"] .options > UL,
+    div[ng-controller="ControllerDupes"] .options > UL,
+    div[ng-controller="ControllerDemos"] .options > UL {
+        margin: 23px 0 23px 20px !important;
+        padding: 2px 0 !important;
+    }
+    div[ng-controller="ControllerSaves"] .options > UL > LI,
+    div[ng-controller="ControllerDupes"] .options > UL > LI,
+    div[ng-controller="ControllerDemos"] .options > UL > LI { padding-right: 0 !important; }
+    html.vuo-short div[ng-controller="ControllerSaves"] .options,
+    html.vuo-short div[ng-controller="ControllerDupes"] .options,
+    html.vuo-short div[ng-controller="ControllerDemos"] .options { padding-top: calc(var(--vuo-vh, 1vh) * 4) !important; }
+    html.vuo-short div[ng-controller="ControllerSaves"] .options > UL,
+    html.vuo-short div[ng-controller="ControllerDupes"] .options > UL,
+    html.vuo-short div[ng-controller="ControllerDemos"] .options > UL {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding: 0 !important;
+    }
+}
+div[ng-controller="ControllerSaves"] .options h2,
+div[ng-controller="ControllerDupes"] .options h2,
+div[ng-controller="ControllerDemos"] .options h2 { color: #fff !important; }
 div[ng-controller="ControllerSaves"] .options UL LI,
 div[ng-controller="ControllerDupes"] .options UL LI,
 div[ng-controller="ControllerDemos"] .options UL LI,
@@ -2377,25 +2700,6 @@ body[ng-controller="CDupes"]:not(.vuo-hover-vanilla) .options UL LI.active > A::
     box-shadow: none !important;
 }
 
-body[ng-controller="CSaves"] .options UL LI.headline,
-body[ng-controller="CDupes"] .options UL LI.headline {
-    color: #fff !important;
-    font-size: 32px !important;
-    font-weight: bolder !important;
-    text-shadow: 2px 2px 1px rgba(0, 0, 0, 0.80) !important;
-    padding: 5px !important;
-    letter-spacing: -2px !important;
-    background: none !important;
-}
-body[ng-controller="CSaves"] .options UL LI.subtitle,
-body[ng-controller="CDupes"] .options UL LI.subtitle {
-    color: rgba(255, 255, 255, 0.65) !important;
-    border-bottom: none !important;
-    background: none !important;
-    font-size: 10px !important;
-    margin-bottom: 8px !important;
-}
-
 div[ng-controller="ControllerSaves"] .options UL LI button,
 div[ng-controller="ControllerDupes"] .options UL LI button,
 div[ng-controller="ControllerDemos"] .options UL LI button,
@@ -2416,36 +2720,163 @@ body[ng-controller="CDupes"] .options UL LI button:hover {
     color: #fff !important;
 }
 
+body.vuo-spawn {
+    --vuo-sp-col: 290px;
+    --vuo-sp-fs: 22px;
+}
+body.vuo-spawn DIV.page { left: var(--vuo-sp-col) !important; }
+body.vuo-spawn div[ng-view] > div { animation: none !important; }
+body.vuo-spawn .options {
+    width: var(--vuo-sp-col) !important;
+    box-sizing: border-box !important;
+    padding: 0 8px 0 4px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+body.vuo-spawn .options UL LI {
+    padding: 0 !important;
+    margin: 0 !important;
+    transition: none !important;
+}
+body.vuo-spawn .options UL LI A {
+    font-size: var(--vuo-sp-fs) !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.02em !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-wrap: break-word !important;
+}
+body.vuo-spawn:not(.vuo-hover-vanilla) .options UL LI A:not(.active):not(:hover) { color: var(--vuo-text-dim) !important; }
+body.vuo-spawn .options UL LI UL { margin: 2px 0 8px 14px !important; }
+body.vuo-spawn .options UL LI UL LI A {
+    font-size: calc(var(--vuo-sp-fs) * 0.8) !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.01em !important;
+}
+body.vuo-spawn:not(.vuo-hover-vanilla) .options UL LI UL LI A:not(.active):not(:hover) { color: rgba(255, 255, 255, 0.65) !important; }
+body.vuo-spawn .options UL LI.headline {
+    padding: 2px 0 0 12px !important;
+    text-align: left !important;
+    color: #fff !important;
+    font-size: calc(var(--vuo-sp-fs) * 1.4) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+}
+body.vuo-spawn .options UL LI.subtitle {
+    height: 12px !important;
+    border: none !important;
+}
+body.vuo-spawn .options UL LI button {
+    box-sizing: border-box !important;
+    width: calc(100% - 20px) !important;
+    margin: 4px 0 4px 12px !important;
+    padding: 9px 12px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: none !important;
+    border-radius: 4px !important;
+    font-family: var(--vuo-font) !important;
+    font-size: calc(var(--vuo-sp-fs) * 0.75) !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.02em !important;
+    color: rgba(255, 255, 255, 0.90) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+    transition: background 0.18s ease !important;
+}
+body.vuo-spawn .options UL LI button:hover {
+    background: rgba(255, 255, 255, 0.18) !important;
+    border: none !important;
+}
+body.vuo-spawn .options UL LI button.disabled { opacity: 0.45 !important; }
+body.vuo-spawn workshopmessage {
+    margin: 64px 24px 0 !important;
+    font-size: 30px !important;
+    font-weight: 500 !important;
+    color: rgba(220, 235, 255, 0.60) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+}
+body.vuo-spawn pagination {
+    left: 14px !important;
+    right: 14px !important;
+    margin: 0 auto !important;
+}
+@keyframes vuoSpawnMsg {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+body.vuo-spawn workshopmessage[ng-show="Loading"] { animation: vuoSpawnMsg 0.2s ease 0.5s both; }
+@media (max-width: 1150px) {
+    body.vuo-spawn {
+        --vuo-sp-col: 240px;
+        --vuo-sp-fs: 19px;
+    }
+}
+@media (max-width: 900px) {
+    body.vuo-spawn {
+        --vuo-sp-col: 190px;
+        --vuo-sp-fs: 16px;
+    }
+    body.vuo-spawn workshopmessage { font-size: 24px !important; }
+}
+@media (max-width: 560px) {
+    body.vuo-spawn {
+        --vuo-sp-col: 150px;
+        --vuo-sp-fs: 14px;
+    }
+    body.vuo-spawn .options { padding: 0 4px 0 0 !important; }
+    body.vuo-spawn .options UL LI button { width: calc(100% - 14px) !important; }
+    body.vuo-spawn workshopmessage { font-size: 20px !important; }
+}
+
 .ugc_settings .ugc_settings_cat > span {
-    color: rgba(160, 180, 210, 0.75) !important;
-    font-size: 13px !important;
+    color: rgba(200, 212, 230, 0.60) !important;
+    font-size: 12px !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.08em !important;
+    letter-spacing: 0.06em !important;
     display: block !important;
-    margin-bottom: 4px !important;
+    margin-bottom: 5px !important;
 }
 .ugc_settings .ugc_settings_cat a {
     display: block !important;
-    padding: 3px 0 !important;
-    color: rgba(200, 216, 240, 0.85) !important;
-    font-size: 15px !important;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.80) !important;
-    background: none !important;
+    box-sizing: border-box !important;
+    min-width: 150px !important;
+    margin: 0 0 4px !important;
+    padding: 0 12px !important;
+    line-height: 24px !important;
+    color: #c3cedd !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.60) !important;
+    background: rgba(255, 255, 255, 0.07) !important;
     border: none !important;
-    transition: color 0.15s ease !important;
+    border-radius: 3px !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+.ugc_settings .ugc_settings_cat a:last-child { margin-bottom: 0 !important; }
+@media (max-width: 1100px) {
+    .ugc_settings .ugc_settings_cat { padding: 0 6px !important; }
+    .ugc_settings .ugc_settings_cat a {
+        min-width: 0 !important;
+        padding: 0 8px !important;
+        font-size: 12px !important;
+    }
 }
 .ugc_settings .ugc_settings_cat a:hover {
-    color: rgb(var(--vuo-blue-rgb)) !important;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.80) !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #fff !important;
 }
-.ugc_settings .ugc_settings_cat span {
-    color: rgba(160, 180, 210, 0.70) !important;
-    font-size: 14px !important;
-    display: block !important;
+.ugc_settings .ugc_settings_cat a:active {
+    background: rgba(var(--vuo-green-rgb), 0.45) !important;
+    color: #fff !important;
+}
+.ugc_settings .ugc_settings_cat a[ng-click*="uninstall"]:hover {
+    background: rgba(180, 40, 40, 0.75) !important;
 }
 .ugc_settings label {
-    color: rgba(200, 216, 240, 0.80) !important;
-    font-size: 14px !important;
+    color: #c3cedd !important;
+    font-size: 13px !important;
     cursor: pointer !important;
     display: inline !important;
     vertical-align: middle !important;
@@ -2465,9 +2896,9 @@ body[ng-controller="CDupes"] .options UL LI button:hover {
 }
 
 controls control {
-    background-color: rgba(0, 0, 0, 0.80) !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    border-radius: 2px !important;
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid transparent !important;
+    border-radius: 3px !important;
     box-shadow: none !important;
     -webkit-box-shadow: none !important;
     color: #ffffff !important;
@@ -2679,6 +3110,12 @@ controls control[ng-click="Favorite( file, false )"] img {
 .vuo-mp-searchrow .vuo-mp-search::placeholder { color: rgba(150,175,215,0.5) !important; }
 .vuo-mp-list { flex: 1; min-height: 0; overflow-y: auto; margin: 0 0 6px; padding-right: 4px; }
 #vuo_music_panel.vuo-mp-scroll .vuo-mp-body { overflow-y: auto; }
+.vuo-edge {
+    -webkit-mask-image: linear-gradient(transparent 0, #000 var(--vuo-et, 0px), #000 calc(100% - var(--vuo-eb, 0px)), transparent 100%), linear-gradient(#000, #000);
+    -webkit-mask-size: calc(100% - 7px) 100%, 7px 100%;
+    -webkit-mask-position: 0 0, 100% 0;
+    -webkit-mask-repeat: no-repeat;
+}
 #vuo_music_panel.vuo-mp-scroll .vuo-mp-right, #vuo_music_panel.vuo-mp-scroll .vuo-mp-list { flex: none; overflow: visible; }
 .vuo-mp-item { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 3px; cursor: pointer; transition: background 0.12s ease; }
 .vuo-mp-item:hover { background: rgba(var(--vuo-blue-rgb),0.12); }
@@ -3042,7 +3479,9 @@ body.vuo-notips .vuo-st-tip, body.vuo-notips .vuo-st-bgempty, body.vuo-notips .v
 .vuo-upd-actions .vuo-st-link { margin-left: auto; }
 #vuo_update:not(.vuo-upd-ok) .vuo-upd-cur, #vuo_update.vuo-upd-ok .vuo-upd-new { display: none; }
 #vuo_update:not(.vuo-upd-lua) .vuo-upd-luax, #vuo_update.vuo-upd-lua .vuo-upd-new, #vuo_update.vuo-upd-lua .vuo-upd-cur, #vuo_update.vuo-upd-lua #vuo_upd_notes { display: none; }
-#vuo_update .vuo-upd-cap.vuo-upd-luax { color: rgba(255, 176, 64, 0.90); }
+#vuo_update .vuo-upd-cap.vuo-upd-luax, #vuo_update .vuo-upd-cap.vuo-upd-livex { color: rgba(255, 176, 64, 0.90); }
+#vuo_update:not(.vuo-upd-live) .vuo-upd-livex, #vuo_update.vuo-upd-live .vuo-upd-new, #vuo_update.vuo-upd-live .vuo-upd-cur, #vuo_update.vuo-upd-live .vuo-upd-title, #vuo_update.vuo-upd-live .vuo-upd-actions { display: none; }
+#vuo_update .vuo-upd-sub.vuo-upd-livex { margin-top: 6px; line-height: 1.45; }
 
 @keyframes vuoBgZoom  { 0%{transform:scale(1)}      50%{transform:scale(1.08)}            100%{transform:scale(1)} }
 @keyframes vuoBgPan   { 0%{transform:scale(1.09) translate(-1.2%,-1.2%)} 50%{transform:scale(1.09) translate(1.2%,1.2%)} 100%{transform:scale(1.09) translate(-1.2%,-1.2%)} }
@@ -3620,10 +4059,10 @@ body.vuo-layout-cinematic.vuo-malign-right div[ng-controller="ControllerMain"] .
     z-index: 10000 !important; box-sizing: border-box !important;
     display: flex !important; flex-direction: row !important; align-items: center !important; gap: 12px !important;
     padding: 14px 16px 12px 16px !important;
-    background: rgba(0, 0, 0, 0.70) !important;
-    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    background: rgba(6, 6, 7, 0.92) !important;
+    border: 1px solid transparent !important;
     border-radius: 5px !important;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
     font-family: var(--vuo-font) !important; letter-spacing: 0.06em !important;
     pointer-events: none !important;
     opacity: 0 !important; transform: translateY(calc(-100% * var(--ld-y, 1) + 6px)) !important;
@@ -3635,30 +4074,30 @@ body.vuo-layout-cinematic.vuo-malign-right div[ng-controller="ControllerMain"] .
 #vuo_ld_preview[data-pos="center"].vuo-open { transform: translate(-50%, calc(-100% * var(--ld-y, 1))) !important; }
 .vuo-ldp-info { display: flex; flex-direction: column; gap: 10px; width: var(--ld-w, 280px); }
 .vuo-ldp-status {
-    font-size: var(--ld-text, 13px); font-weight: 500; color: rgba(225, 238, 255, 0.90);
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.90); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.4;
+    font-size: var(--ld-text, 13px); font-weight: 500; color: #eef1f6;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.50); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.4;
 }
-.vuo-ldp-track { width: 100%; height: var(--ld-bar, 7px); background: rgba(255, 255, 255, 0.07); border-radius: 9999px; overflow: hidden; }
+.vuo-ldp-track { width: 100%; height: var(--ld-bar, 7px); background: rgba(255, 255, 255, 0.12); border-radius: 9999px; overflow: hidden; }
 .vuo-ldp-fill { height: 100%; width: 65%; border-radius: 9999px; background: rgba(var(--vuo-blue-rgb), 0.95); }
 #vuo_ld_preview[data-style="square"] .vuo-ldp-track, #vuo_ld_preview[data-style="square"] .vuo-ldp-fill,
 #vuo_ld_preview[data-style="blocks"] .vuo-ldp-track, #vuo_ld_preview[data-style="blocks"] .vuo-ldp-fill { border-radius: 0; }
 #vuo_ld_preview[data-style="blocks"] .vuo-ldp-track { width: calc(100% + 3px); -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 3px), transparent calc(100% - 3px)); -webkit-mask-size: calc(var(--ld-bar, 7px) * 1.6 + 3px) 100%; -webkit-mask-repeat: round; }
 #vuo_ld_preview[data-style="square"], #vuo_ld_preview[data-style="blocks"], #vuo_ld_preview[data-style="square"] .vuo-ldp-cancel, #vuo_ld_preview[data-style="blocks"] .vuo-ldp-cancel { border-radius: 0 !important; }
-#vuo_ldi_preview[data-corner="square"] { border-radius: 0 !important; }
+#vuo_ldi_preview[data-corner="square"], #vuo_ldi_preview[data-corner="square"] .vuo-ldi-map { border-radius: 0 !important; }
 .vuo-ldp-cancel {
     font-size: calc(var(--ld-text, 13px) * 0.77); width: 6.6em; height: 2.2em; flex-shrink: 0; font-weight: 500;
-    color: rgba(210, 225, 248, 0.85); border-radius: 4px; border: 1px solid transparent;
-    background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center;
+    color: #e4e8ef; border-radius: 4px; border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.10); display: flex; align-items: center; justify-content: center;
 }
 
 #vuo_ldi_preview {
     position: fixed !important; top: calc(16px + (var(--vuo-vh, 1vh) * 100 - 32px) * var(--ld-iy, 0)) !important; left: 16px !important; right: auto !important;
     z-index: 10000 !important; box-sizing: border-box !important;
     display: inline-flex !important; flex-direction: row !important; align-items: center !important;
-    background: rgba(0, 0, 0, 0.70) !important;
-    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    background: rgba(6, 6, 7, 0.92) !important;
+    border: 1px solid transparent !important;
     border-radius: 5px !important; overflow: hidden !important; white-space: nowrap !important;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
     font-family: var(--vuo-font) !important;
     pointer-events: none !important; opacity: 0 !important;
     transform: translateY(calc(-100% * var(--ld-iy, 0) * var(--ld-info, 1))) scale(var(--ld-info, 1)) !important; transform-origin: top left !important;
@@ -3668,14 +4107,13 @@ body.vuo-layout-cinematic.vuo-malign-right div[ng-controller="ControllerMain"] .
 #vuo_ldi_preview[data-pos="center"] { left: 50% !important; transform: translateX(-50%) translateY(calc(-100% * var(--ld-iy, 0) * var(--ld-info, 1))) scale(var(--ld-info, 1)) !important; transform-origin: top center !important; }
 #vuo_ldi_preview[data-pos="right"] { left: auto !important; right: 16px !important; transform-origin: top right !important; }
 .vuo-ldi-map {
-    width: 72px; height: 72px; flex-shrink: 0;
-    border-right: 1px solid rgba(255, 255, 255, 0.05);
-    background: url('asset://mapimage/gm_construct') center / cover no-repeat, rgba(0, 0, 0, 0.65);
+    width: 58px; height: 58px; margin: 7px; flex-shrink: 0; border-radius: 3px;
+    background: url('asset://mapimage/gm_construct') center / cover no-repeat, rgba(255, 255, 255, 0.08);
 }
-.vuo-ldi-text { display: flex; flex-direction: column; justify-content: center; padding: 12px 18px; gap: 3px; }
-.vuo-ldi-name { font-size: 14px; font-weight: 500; color: rgba(225, 238, 255, 0.95); letter-spacing: 0.05em; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.90); }
-.vuo-ldi-mapname { font-size: 12px; color: rgba(160, 190, 230, 0.75); letter-spacing: 0.05em; }
-.vuo-ldi-gm { font-size: 11px; font-weight: 500; color: rgba(var(--vuo-blue-rgb), 0.85); letter-spacing: 0.08em; text-transform: uppercase; }
+.vuo-ldi-text { display: flex; flex-direction: column; justify-content: center; padding: 0 18px 0 6px; gap: 3px; }
+.vuo-ldi-name { font-size: 14px; font-weight: 500; color: #eef1f6; letter-spacing: 0.05em; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.50); }
+.vuo-ldi-mapname { font-size: 12px; color: #b9c1cd; letter-spacing: 0.05em; }
+.vuo-ldi-gm { font-size: 11px; font-weight: 500; color: rgb(var(--vuo-blue-rgb)); letter-spacing: 0.08em; text-transform: uppercase; }
 
 
 input[type="checkbox"] {
@@ -3750,4 +4188,32 @@ input[type="radio"]:checked:hover {
 input[type="radio"]:disabled {
     cursor: default !important;
     opacity: 0.45 !important;
+}
+
+html body INPUT.search_bar.search_bar.search_bar { padding-right: 24px !important; }
+html body INPUT.search_bar.search_bar.search_bar:not(:placeholder-shown),
+html body INPUT.search.search.search:not(:placeholder-shown),
+html body INPUT.gm_search.gm_search.gm_search:not(:placeholder-shown),
+html body INPUT.searchbox.searchbox.searchbox:not(:placeholder-shown),
+html body INPUT#vuo_mp_search:not(:placeholder-shown),
+html body INPUT#vuo_st_search:not(:placeholder-shown) {
+    padding-right: 24px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 4l8 8M12 4l-8 8'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 7px center !important;
+    background-size: 12px 12px !important;
+}
+html body INPUT#vuo_mp_search:not(:placeholder-shown),
+html body INPUT#vuo_st_search:not(:placeholder-shown) {
+    padding-right: 18px !important;
+    background-position: right 0 center !important;
+}
+html body INPUT.search_bar.search_bar.search_bar.vuo-qx:not(:placeholder-shown),
+html body INPUT.search.search.search.vuo-qx:not(:placeholder-shown),
+html body INPUT.gm_search.gm_search.gm_search.vuo-qx:not(:placeholder-shown),
+html body INPUT.searchbox.searchbox.searchbox.vuo-qx:not(:placeholder-shown),
+html body INPUT#vuo_mp_search.vuo-qx:not(:placeholder-shown),
+html body INPUT#vuo_st_search.vuo-qx:not(:placeholder-shown) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-opacity='0.95' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 4l8 8M12 4l-8 8'/%3E%3C/svg%3E") !important;
+    cursor: pointer !important;
 }

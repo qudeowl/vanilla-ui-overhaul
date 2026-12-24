@@ -1,8 +1,34 @@
+do
+	if ( cookie and file.Exists( "vuo_reset.txt", "DATA" ) ) then
+		cookie.Delete( "vuo_settings" )
+		file.Delete( "vuo_settings.txt" )
+		file.Delete( "vuo_reset.txt" )
+	end
+end
+
+local function nfLiveMark( on )
+	if ( on ) then
+		sql.Query( "INSERT OR REPLACE INTO cookies ( key, value ) VALUES ( 'vuo_livebg_try', '1' )" )
+	else
+		sql.Query( "DELETE FROM cookies WHERE key = 'vuo_livebg_try'" )
+	end
+end
+
 local function nfSettingsRaw()
 	local raw = cookie and cookie.GetString( "vuo_settings" )
 	if ( isstring( raw ) and raw ~= "" ) then return raw end
 	local ok, legacy = pcall( file.Read, "vuo_settings.txt", "DATA" )
 	if ( ok and isstring( legacy ) and legacy ~= "" ) then return legacy end
+end
+
+if ( cookie and sql.QueryValue( "SELECT value FROM cookies WHERE key = 'vuo_livebg_try'" ) ) then
+	nfLiveMark( false )
+	local raw = nfSettingsRaw()
+	if ( raw ) then
+		raw = string.gsub( raw, "\"liveBgAuto\"%s*:%s*%a+,?", "" )
+		local new, n = string.gsub( raw, "\"liveBg\"%s*:%s*true", "\"liveBg\":false,\"liveBgAuto\":true" )
+		if ( n > 0 ) then cookie.Set( "vuo_settings", new ) end
+	end
 end
 
 local function nfSettingsJS( raw )
@@ -78,7 +104,7 @@ local function nfStyleInjectJS()
 	end
 
 	if ( cfg.ldInfoCorner == "square" ) then
-		css = css .. ".server_info{border-radius:0 !important}"
+		css = css .. ".server_info,#mapimg{border-radius:0 !important}"
 	end
 
 	if ( cfg.ldPos == "left" ) then
@@ -192,15 +218,15 @@ function PANEL:RunJavascript( str )
 end
 
 local _nfCSS = [[
-#nf_loading{position:fixed;right:24px;top:calc(28px + (var(--vuo-vh,1vh) * 100 - 56px) * var(--ld-y,1));transform:translateY(calc(-100% * var(--ld-y,1)));background:rgba(0,0,0,0.70);border:1px solid rgba(255,255,255,0.05);border-radius:5px;padding:14px 16px 12px 16px;display:flex;flex-direction:row;align-items:center;gap:12px;z-index:2147483647;pointer-events:none;font-family:'Roboto','Segoe UI','Noto Sans','Helvetica Neue',Arial,sans-serif;box-shadow:0 4px 24px rgba(0,0,0,0.60),inset 0 1px 0 rgba(255,255,255,0.04)}
+#nf_loading{position:fixed;right:24px;top:calc(28px + (var(--vuo-vh,1vh) * 100 - 56px) * var(--ld-y,1));transform:translateY(calc(-100% * var(--ld-y,1)));background:rgba(0,0,0,0.70);border:1px solid transparent;border-radius:5px;padding:14px 16px 12px 16px;display:flex;flex-direction:row;align-items:center;gap:12px;z-index:2147483647;pointer-events:none;font-family:'Roboto','Segoe UI','Noto Sans','Helvetica Neue',Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,0.35)}
 #nf_info{display:flex;flex-direction:column;gap:10px;width:var(--ld-w,280px)}
 #nf_head{display:flex;align-items:baseline;gap:10px;min-width:0}
-#nf_count{display:none;flex-shrink:0;font-size:calc(var(--ld-text,13px) * 0.85);font-weight:500;color:rgba(210,225,248,0.60);letter-spacing:0.04em;text-shadow:0 1px 6px rgba(0,0,0,0.90);white-space:nowrap;line-height:1.4;font-variant-numeric:tabular-nums}
-#nf_status{flex:1 1 auto;min-width:0;font-size:var(--ld-text,13px);font-weight:500;color:rgba(225,238,255,0.90);letter-spacing:0.06em;text-shadow:0 1px 6px rgba(0,0,0,0.90);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
-#nf_cancel{font-size:calc(var(--ld-text,13px) * 0.77);width:6.6em;height:2.2em;flex-shrink:0;font-weight:500;color:rgba(210,225,248,0.85);letter-spacing:0.06em;border-radius:4px;border:1px solid transparent;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-select:none;transition:background 0.15s,color 0.15s}
-#nf_cancel:hover{background:rgba(255,255,255,0.14);color:#fff}
-#nf_cancel:active{background:rgba(255,255,255,0.20)}
-#nf_track{width:100%;height:var(--ld-bar,7px);background:rgba(255,255,255,0.07);border-radius:9999px;overflow:hidden}
+#nf_count{display:none;flex-shrink:0;font-size:calc(var(--ld-text,13px) * 0.85);font-weight:500;color:rgba(214,220,230,0.70);letter-spacing:0.04em;text-shadow:0 1px 2px rgba(0,0,0,0.50);white-space:nowrap;line-height:1.4;font-variant-numeric:tabular-nums}
+#nf_status{flex:1 1 auto;min-width:0;font-size:var(--ld-text,13px);font-weight:500;color:#eef1f6;letter-spacing:0.06em;text-shadow:0 1px 2px rgba(0,0,0,0.50);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+#nf_cancel{font-size:calc(var(--ld-text,13px) * 0.77);width:6.6em;height:2.2em;flex-shrink:0;font-weight:500;color:#e4e8ef;letter-spacing:0.06em;border-radius:4px;border:1px solid transparent;background:rgba(255,255,255,0.10);display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-select:none;transition:background 0.15s,color 0.15s}
+#nf_cancel:hover{background:rgba(255,255,255,0.18);color:#fff}
+#nf_cancel:active{background:rgba(255,255,255,0.24)}
+#nf_track{width:100%;height:var(--ld-bar,7px);background:rgba(255,255,255,0.12);border-radius:9999px;overflow:hidden}
 #nf_fill{height:100%;width:0%;border-radius:9999px;background:rgba(var(--vuo-a,17,148,240),0.95);transition:width 0.40s cubic-bezier(0.4,0,0.2,1)}
 ]]
 
@@ -580,6 +606,10 @@ function GameDetails( servername, serverurl, mapname, maxplayers, maxplayers_vis
 		servername:JavascriptSafe(), serverurl:JavascriptSafe(), mapname:JavascriptSafe(), maxplayers_visible, steamid:JavascriptSafe(), gamemode:JavascriptSafe(),
 		GetConVarNumber( "snd_musicvolume" ), GetConVarString( "gmod_language" ):JavascriptSafe(), niceGamemode:JavascriptSafe() )
 
+	if ( not file.Exists( "maps/thumb/" .. mapname .. ".png", "GAME" ) ) then
+		pnlLoading.JavascriptRun = pnlLoading.JavascriptRun .. "if ( window.nfNoThumb ) nfNoThumb();"
+	end
+
 end
 
 do
@@ -694,6 +724,20 @@ do
 		if ( n < 15 ) then timer.Simple( 1, loop ) end
 	end
 	timer.Simple( 1.2, loop )
+end
+
+function VUO_MapThumbs()
+	if ( not IsValid( pnlMainMenu ) or not isfunction( GetMapList ) ) then return end
+	local seen, out = {}, {}
+	for _, list in pairs( GetMapList() or {} ) do
+		for _, name in ipairs( list ) do
+			if ( not seen[ name ] ) then
+				seen[ name ] = true
+				if ( not file.Exists( "maps/thumb/" .. string.Trim( name ) .. ".png", "GAME" ) ) then out[ #out + 1 ] = name end
+			end
+		end
+	end
+	pnlMainMenu:Call( "if(window.vuoSetNoThumbs){vuoSetNoThumbs(" .. ( util.TableToJSON( out ) or "[]" ) .. ");}" )
 end
 
 function VUO_FetchLatest()
@@ -963,6 +1007,19 @@ do
 end
 
 do
+	local last, again = false, 0
+	timer.Create( "VUO_MusicAway", 0.25, 0, function()
+		if ( not IsValid( pnlMainMenu ) ) then return end
+		local away = isfunction( system.HasFocus ) and not system.HasFocus() and ( tonumber( GetConVarString( "snd_mute_losefocus" ) ) or 0 ) ~= 0
+		if ( away == last and not ( away and SysTime() > again ) ) then return end
+		last, again = away, SysTime() + 2
+		pcall( function()
+			pnlMainMenu:Call( "if(window.vuoMusicAway){vuoMusicAway(" .. ( away and "true" or "false" ) .. ");}" )
+		end )
+	end )
+end
+
+do
 	local last = nil
 	timer.Create( "VUO_MusicGameState", 0.25, 0, function()
 		if ( not IsValid( pnlMainMenu ) ) then return end
@@ -1003,7 +1060,7 @@ do
 		RunConsoleCommand( "vuo_livebg_map", m )
 	end
 	local GMOD_MAPS = { "gm_construct", "gm_flatgrass" }
-	local st = { on = false, loaded = false, map = nil, startedAt = 0, idleSince = nil, enabled = nil, want = "random", pushes = 0, pushAt = 0 }
+	local st = { on = false, loaded = false, map = nil, startedAt = 0, idleSince = nil, enabled = nil, want = "random", pushes = 0, pushAt = 0, marked = false }
 
 	local function vuoLiveRead()
 		local raw = nfSettingsRaw()
@@ -1049,8 +1106,15 @@ do
 		vuoLiveJS( "if(window.vuoLiveBg){vuoLiveBg(" .. ( on and "true" or "false" ) .. ");}" )
 	end
 
+	local function vuoLiveMark( on )
+		if ( st.marked == on ) then return end
+		st.marked = on
+		nfLiveMark( on )
+	end
+
 	local function vuoLiveStop()
 		st.on, st.loaded, st.hiddenAt = false, false, nil
+		vuoLiveMark( false )
 		vuoLiveFlag( "" )
 		if ( st.textmsg ) then
 			RunConsoleCommand( "cl_showtextmsg", st.textmsg )
@@ -1075,6 +1139,7 @@ do
 		if ( not table.HasValue( list, m ) ) then m = list[ math.random( #list ) ] end
 		st.on, st.loaded, st.map, st.startedAt = true, false, m, SysTime()
 		vuoLiveFlag( m )
+		vuoLiveMark( true )
 		if ( not st.textmsg ) then
 			local tm = GetConVarString( "cl_showtextmsg" )
 			st.textmsg = ( tm ~= nil and tm ~= "" ) and tm or "1"
@@ -1125,6 +1190,9 @@ do
 	end )
 
 	hook.Add( "StartGame", "VUO_LiveBG", vuoLiveEnd )
+	hook.Add( "ShutDown", "VUO_LiveBG", function()
+		if ( ( st.loaded and st.fadeAt ) or SysTime() - st.startedAt < 20 ) then vuoLiveMark( false ) end
+	end )
 	hook.Add( "GameContentChanged", "VUO_LiveBG", function()
 		st.pushes, st.pushAt = 0, SysTime() + 0.5
 	end )
@@ -1227,6 +1295,7 @@ do
 			else
 				st.hiddenAt = nil
 			end
+			if ( st.marked and st.fadeAt and SysTime() - st.fadeAt > 10 ) then vuoLiveMark( false ) end
 		end
 
 		if ( st.on ) then return end

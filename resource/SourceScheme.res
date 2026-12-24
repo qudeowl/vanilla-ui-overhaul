@@ -302,12 +302,13 @@ Scheme
 		{
 			"1"
 			{
-				"name"		"Tahoma" [$WINDOWS]
+				"name"		"Roboto Medium" [$WINDOWS]
 				"name"		"Verdana" [!$WINDOWS]
-				"tall"		"12" [$WINDOWS]
+				"tall"		"15" [$WINDOWS]
 				"tall"		"14" [$OSX]
 				"tall"		"16" [$LINUX]
 				"weight"	"0"
+				"antialias"	"1" [$WINDOWS]
 			}
 		}
 		"DefaultSmallDropShadow"
@@ -1281,6 +1282,7 @@ Scheme
 		"1"		"resource/HALFLIFE2.ttf"
 		"2"		"resource/HL2EP2.ttf"
 		"3"		"resource/marlett.ttf"
+		"4"		"resource/fonts/Roboto-Medium.ttf"
 
 	}
 }

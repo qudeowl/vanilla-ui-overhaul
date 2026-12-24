@@ -11,7 +11,7 @@
 				transform: translateY(calc(-100% * var(--ld-y, 1)));
 
 				background: rgba(0, 0, 0, 0.70);
-				border: 1px solid rgba(255, 255, 255, 0.05);
+				border: 1px solid transparent;
 				border-radius: 5px;
 				padding: 14px 16px 12px 16px;
 				display: flex;
@@ -21,9 +21,7 @@
 				z-index: 99999;
 				pointer-events: none;
 				font-family: 'Roboto', 'Segoe UI', 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
-				box-shadow:
-					0 4px 24px rgba(0, 0, 0, 0.60),
-					inset 0 1px 0 rgba(255, 255, 255, 0.04);
+				box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
 			}
 
 			#nf_info {
@@ -45,9 +43,9 @@
 				flex-shrink: 0;
 				font-size: calc(var(--ld-text, 13px) * 0.85);
 				font-weight: 500;
-				color: rgba(210, 225, 248, 0.60);
+				color: rgba(214, 220, 230, 0.70);
 				letter-spacing: 0.04em;
-				text-shadow: 0 1px 6px rgba(0, 0, 0, 0.90);
+				text-shadow: 0 1px 2px rgba(0, 0, 0, 0.50);
 				white-space: nowrap;
 				line-height: 1.4;
 				font-variant-numeric: tabular-nums;
@@ -58,9 +56,9 @@
 				min-width: 0;
 				font-size: var(--ld-text, 13px);
 				font-weight: 500;
-				color: rgba(225, 238, 255, 0.90);
+				color: #eef1f6;
 				letter-spacing: 0.06em;
-				text-shadow: 0 1px 6px rgba(0, 0, 0, 0.90);
+				text-shadow: 0 1px 2px rgba(0, 0, 0, 0.50);
 				white-space: nowrap;
 				overflow: hidden;
 				text-overflow: ellipsis;
@@ -73,11 +71,11 @@
 				height: 2.2em;
 				flex-shrink: 0;
 				font-weight: 500;
-				color: rgba(210, 225, 248, 0.85);
+				color: #e4e8ef;
 				letter-spacing: 0.06em;
 				border-radius: 4px;
 				border: 1px solid transparent;
-				background: rgba(255, 255, 255, 0.08);
+				background: rgba(255, 255, 255, 0.10);
 				display: flex;
 				align-items: center;
 				justify-content: center;
@@ -89,18 +87,18 @@
 			}
 
 			#nf_cancel:hover {
-				background: rgba(255, 255, 255, 0.14);
+				background: rgba(255, 255, 255, 0.18);
 				color: #ffffff;
 			}
 
 			#nf_cancel:active {
-				background: rgba(255, 255, 255, 0.20);
+				background: rgba(255, 255, 255, 0.24);
 			}
 
 			#nf_track {
 				width: 100%;
 				height: var(--ld-bar, 7px);
-				background: rgba(255, 255, 255, 0.07);
+				background: rgba(255, 255, 255, 0.12);
 				border-radius: 9999px;
 				overflow: hidden;
 			}
@@ -224,14 +222,18 @@
 				}
 			}
 
+			function nfNoThumb() {
+				document.querySelector("#mapimg").classList.add("nothumb");
+			}
+
 			function GameDetails(servername, serverurl, mapname, maxplayers, steamid, gamemode, volume, lang, gamemodeNice) {
 				var mapImg = "asset://mapimage/" + mapname;
 				document.querySelector("#serverName").innerText = servername;
 				document.querySelector("#serverMap").innerText = mapname;
 				document.querySelector("#serverGamemode").innerText = gamemodeNice;
 				document.querySelector("#mapimg").setAttribute("src", mapImg);
+				document.querySelector("#mapimg").classList.remove("nothumb");
 
-				document.body.style.backgroundImage = "url('" + mapImg + "')";
 				document.querySelector(".server_info").classList.add("visible");
 			}
 

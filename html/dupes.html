@@ -22,9 +22,34 @@
 
 	<script type="text/javascript" src="js/menu/TestWorkshop.js"></script>
 
+	<script type="text/javascript">
+		var vuoResizeTimer = 0;
+
+		window.addEventListener( 'resize', function()
+		{
+			if ( window.Scope && !Scope.Loading ) Scope.ReloadedView = true;
+		} );
+
+		function VuoResized()
+		{
+			clearTimeout( vuoResizeTimer );
+			vuoResizeTimer = setTimeout( function()
+			{
+				if ( !window.Scope ) return;
+				if ( Scope.Loading ) return VuoResized();
+
+				var before = [ Scope.PerPage, Scope.IconWidth, Scope.IconHeight ].join();
+				dupe.RefreshDimensions();
+				dupe.UpdatePageNav();
+
+				if ( Scope.TotalResults > 0 && before != [ Scope.PerPage, Scope.IconWidth, Scope.IconHeight ].join() ) Scope.Go( 0 );
+			}, 80 );
+		}
+	</script>
+
 </head>
 
-<body ng-app="CDupesApp" ng-controller="CDupes" onresize="WindowResized()">
+<body class="vuo-spawn" ng-app="CDupesApp" ng-controller="CDupes" onresize="VuoResized()">
 
 	<div class="options">
 

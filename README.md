@@ -19,7 +19,7 @@ A redesigned main menu. Choose your own fonts, backgrounds, music and layout.
 
 > Already installed? Run the installer again and pick **2. Update**. Your settings and files stay.
 
-> Menu not responding with Live Background on? Open the console and type `vuo_livebg_off`. If the console doesn't open, add `-console` to the game's launch options in Steam.
+> Menu not responding with Live Background on? Close the game and launch it again, it should turn itself off. If it doesn't, open the console and type `vuo_livebg_off`. If the console doesn't open, add `-console` to the game's launch options in Steam.
 
 **Linux**
 
@@ -60,7 +60,7 @@ If your Garry's Mod folder isn't found automatically, set `GMOD_DIR` to it, for 
 1. Run the .bat (or the .sh on Linux)
 2. Select **3. Uninstall (Reset To Default)**
 3. Verify game files on Steam
-> You'll be asked whether to keep the music, backgrounds, fonts and sounds you added yourself. On Linux, `-r` keeps them.
+> You'll be asked whether to keep your settings and the files you added yourself. On Linux, `-r` keeps them.
 
 **Manual**
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env -S bash \c
 grep -q $'\r' "$0" 2> /dev/null && sed -i 's/\r$//' "$0" && exec bash "$0" "$@";
 
-ARCHIVE="Vanilla_UI_Overhaul_v1.5.2.zip"
-URL="https://github.com/qudeowl/vanilla-ui-overhaul/releases/download/vuo_v1.5.2/$ARCHIVE"
+ARCHIVE="Vanilla_UI_Overhaul_v1.5.3.zip"
+URL="https://github.com/qudeowl/vanilla-ui-overhaul/releases/download/vuo_v1.5.3/$ARCHIVE"
 CSS_URL="https://raw.githubusercontent.com/Facepunch/garrysmod/master/garrysmod/html/awesomium_global.css"
 
 FILES=(
@@ -137,7 +137,7 @@ gmod_running() {
 	command -v pgrep > /dev/null 2>&1 || return 1
 	pgrep -x hl2_linux > /dev/null 2>&1 && return 0
 	pgrep -x gmod > /dev/null 2>&1 && return 0
-	pgrep -f -i 'gmod\.exe|hl2\.exe' > /dev/null 2>&1 && return 0
+	pgrep -f -i 'gmod\.exe|gmod_win64\.exe|hl2\.exe' > /dev/null 2>&1 && return 0
 	return 1
 }
 
@@ -153,7 +153,7 @@ update_info() {
 		screen
 		echo
 		echo " Update removes the files of every previous version, then installs"
-		echo " v1.5.2. Your settings, music, sounds, backgrounds and fonts are kept."
+		echo " v1.5.3. Your settings, music, sounds, backgrounds and fonts are kept."
 		echo " Default tracks you deleted stay deleted."
 		echo
 		echo "  1. Continue"
@@ -350,6 +350,8 @@ remove_files() {
 	fi
 	[ "$1" = "keepdata" ] && return 0
 	if [ "$1" = "all" ]; then
+		rm -f "$GMOD/data/vuo_settings.txt"
+		[ -d "$GMOD/data" ] && echo reset > "$GMOD/data/vuo_reset.txt"
 		purge_data "$GMOD" ""
 		purge_data "$GMOD/addons/garrysmod" "addons/garrysmod/"
 	else
@@ -524,7 +526,8 @@ run_uninstall() {
 			while true; do
 				screen
 				echo
-				echo " Keep the music, backgrounds, fonts and sounds you added yourself?"
+				echo " Keep your Vanilla UI+ settings, and the music, backgrounds, fonts and"
+				echo " sounds you added yourself?"
 				echo
 				echo "  1. Keep them"
 				echo "  2. Delete them too"
@@ -619,7 +622,7 @@ main() {
 	while true; do
 		screen
 		echo
-		echo " Vanilla UI+ v1.5.2"
+		echo " Vanilla UI+ v1.5.3"
 		echo " github.com/qudeowl/vanilla-ui-overhaul"
 		echo
 		echo "  1. Install"

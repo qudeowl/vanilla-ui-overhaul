@@ -430,6 +430,7 @@
                 if (onMain) vuoLogoTick();
                 vuoG10Tick(onMain);
                 vuoDdTick();
+                vuoEdgeTick();
             }
 
             var nfLeft = document.querySelectorAll('#NavBar .group.left .button');
@@ -657,6 +658,7 @@
         livebg_hl2_none: {'en':'Half-Life 2 scenes need Half-Life 2 to be installed.','bg':'Сцените от Half-Life 2 изискват инсталиран Half-Life 2.','cs':'Scény z Half-Life 2 vyžadují nainstalovaný Half-Life 2.','da':'Half-Life 2-scener kræver, at Half-Life 2 er installeret.','de':'Half-Life-2-Szenen benötigen ein installiertes Half-Life 2.','el':'Οι σκηνές του Half-Life 2 απαιτούν εγκατεστημένο το Half-Life 2.','es-es':'Las escenas de Half-Life 2 requieren tener Half-Life 2 instalado.','et':'Half-Life 2 stseenide jaoks peab Half-Life 2 olema paigaldatud.','fi':'Half-Life 2 -näkymät vaativat, että Half-Life 2 on asennettu.','fr':'Les scènes de Half-Life 2 nécessitent que Half-Life 2 soit installé.','he':'סצנות Half-Life 2 דורשות ש-Half-Life 2 יהיה מותקן.','hr':'Scene iz Half-Life 2 zahtijevaju instaliran Half-Life 2.','hu':'A Half-Life 2 jelenetekhez telepített Half-Life 2 szükséges.','it':'Le scene di Half-Life 2 richiedono Half-Life 2 installato.','ja':'Half-Life 2 のシーンには Half-Life 2 のインストールが必要です。','ko':'Half-Life 2 장면을 사용하려면 Half-Life 2가 설치되어 있어야 합니다.','lt':'Half-Life 2 scenoms reikia įdiegto Half-Life 2.','nl':'Half-Life 2-scènes vereisen dat Half-Life 2 is geïnstalleerd.','no':'Half-Life 2-scener krever at Half-Life 2 er installert.','pl':'Sceny z Half-Life 2 wymagają zainstalowanego Half-Life 2.','pt-br':'As cenas de Half-Life 2 exigem o Half-Life 2 instalado.','pt-pt':'As cenas de Half-Life 2 exigem o Half-Life 2 instalado.','ru':'Для сцен Half-Life 2 нужен установленный Half-Life 2.','sk':'Scény z Half-Life 2 vyžadujú nainštalovaný Half-Life 2.','sv-se':'Half-Life 2-scener kräver att Half-Life 2 är installerat.','th':'ฉากของ Half-Life 2 ต้องติดตั้ง Half-Life 2 ก่อน','tr':'Half-Life 2 sahneleri için Half-Life 2 yüklü olmalı.','uk':'Для сцен Half-Life 2 потрібен встановлений Half-Life 2.','vi':'Các cảnh Half-Life 2 cần cài đặt Half-Life 2.','zh-cn':'Half-Life 2 场景需要安装 Half-Life 2。','zh-tw':'Half-Life 2 場景需要安裝 Half-Life 2。'},
         livebg_hl2_off: {'en':'Half-Life 2 scenes need Half-Life 2 to be enabled in the Games menu.','bg':'Сцените от Half-Life 2 изискват Half-Life 2 да е включен в менюто Игри.','cs':'Scény z Half-Life 2 vyžadují zapnutý Half-Life 2 v nabídce Hry.','da':'Half-Life 2-scener kræver, at Half-Life 2 er slået til i menuen Spil.','de':'Half-Life-2-Szenen benötigen Half-Life 2, aktiviert im Spiele-Menü.','el':'Οι σκηνές του Half-Life 2 απαιτούν να είναι ενεργό το Half-Life 2 στο μενού Παιχνίδια.','es-es':'Las escenas de Half-Life 2 requieren activar Half-Life 2 en el menú Juegos.','et':'Half-Life 2 stseenide jaoks peab Half-Life 2 olema menüüs Mängud sisse lülitatud.','fi':'Half-Life 2 -näkymät vaativat, että Half-Life 2 on otettu käyttöön Pelit-valikossa.','fr':"Les scènes de Half-Life 2 nécessitent d'activer Half-Life 2 dans le menu Jeux.",'he':'סצנות Half-Life 2 דורשות להפעיל את Half-Life 2 בתפריט המשחקים.','hr':'Scene iz Half-Life 2 zahtijevaju uključen Half-Life 2 u izborniku Igre.','hu':'A Half-Life 2 jelenetekhez engedélyezni kell a Half-Life 2-t a Játékok menüben.','it':'Le scene di Half-Life 2 richiedono Half-Life 2 attivato nel menu Giochi.','ja':'Half-Life 2 のシーンを使うには、ゲームメニューで Half-Life 2 を有効にしてください。','ko':'Half-Life 2 장면을 사용하려면 게임 메뉴에서 Half-Life 2를 켜야 합니다.','lt':'Half-Life 2 scenoms reikia įjungti Half-Life 2 meniu „Žaidimai“.','nl':'Half-Life 2-scènes vereisen dat Half-Life 2 is ingeschakeld in het menu Games.','no':'Half-Life 2-scener krever at Half-Life 2 er slått på i Spill-menyen.','pl':'Sceny z Half-Life 2 wymagają włączenia Half-Life 2 w menu Gry.','pt-br':'As cenas de Half-Life 2 exigem o Half-Life 2 ativado no menu Jogos.','pt-pt':'As cenas de Half-Life 2 exigem o Half-Life 2 ativado no menu Jogos.','ru':'Для сцен Half-Life 2 включите Half-Life 2 в меню «Игры».','sk':'Scény z Half-Life 2 vyžadujú zapnutý Half-Life 2 v ponuke Hry.','sv-se':'Half-Life 2-scener kräver att Half-Life 2 är aktiverat i menyn Spel.','th':'ฉากของ Half-Life 2 ต้องเปิด Half-Life 2 ในเมนูเกม','tr':'Half-Life 2 sahneleri için Half-Life 2, Oyunlar menüsünde etkin olmalı.','uk':'Для сцен Half-Life 2 увімкніть Half-Life 2 у меню «Ігри».','vi':'Các cảnh Half-Life 2 cần bật Half-Life 2 trong menu Trò chơi.','zh-cn':'Half-Life 2 场景需要在游戏菜单中启用 Half-Life 2。','zh-tw':'Half-Life 2 場景需要在遊戲選單中啟用 Half-Life 2。'},
         livebg_hint:   {'en':'Experimental. Loads a map behind the menu with its sounds. Addons load with it, so it can take a moment.','bg':'Експериментално. Зарежда карта със звуците ѝ зад менюто. Добавките се зареждат с нея, така че може да отнеме малко време.','cs':'Experimentální. Načte za menu mapu i s jejími zvuky. Doplňky se načtou s ní, takže to může chvíli trvat.','da':'Eksperimentel. Indlæser en bane med dens lyde bag menuen. Addons indlæses også, så det kan tage et øjeblik.','de':'Experimentell. Lädt eine Karte mit ihren Geräuschen hinter dem Menü. Addons werden mitgeladen, das kann einen Moment dauern.','el':'Πειραματικό. Φορτώνει έναν χάρτη με τους ήχους του πίσω από το μενού. Φορτώνονται και τα πρόσθετα, οπότε ίσως πάρει λίγο χρόνο.','es-es':'Experimental. Carga un mapa con sus sonidos detrás del menú. Los addons también se cargan, así que puede tardar un poco.','et':'Eksperimentaalne. Laadib menüü taha kaardi koos helidega. Lisandmoodulid laaditakse ka, nii et see võib veidi aega võtta.','fi':'Kokeellinen. Lataa kartan äänineen valikon taakse. Lisäosat latautuvat mukana, joten se voi kestää hetken.','fr':'Expérimental. Charge une carte avec ses sons derrière le menu. Les addons se chargent aussi, cela peut prendre un moment.','he':'ניסיוני. טוען מפה עם הצלילים שלה מאחורי התפריט. גם התוספים נטענים איתה, כך שזה עשוי לקחת רגע.','hr':'Eksperimentalno. Učitava mapu sa zvukovima iza izbornika. Dodaci se učitavaju s njom, pa može potrajati.','hu':'Kísérleti. Egy pályát tölt be a menü mögé a hangjaival együtt. A kiegészítők is betöltődnek, így eltarthat egy ideig.','it':'Sperimentale. Carica una mappa con i suoi suoni dietro il menu. Si caricano anche gli addon, quindi può richiedere un momento.','ja':'実験的機能。メニューの背後にマップをサウンド付きで読み込みます。アドオンも一緒に読み込まれるため、少し時間がかかることがあります。','ko':'실험적 기능. 메뉴 뒤에 소리와 함께 맵을 불러옵니다. 애드온도 함께 불러오므로 시간이 조금 걸릴 수 있습니다.','lt':'Eksperimentinė. Už meniu įkelia žemėlapį su jo garsais. Kartu įkeliami ir priedai, todėl gali šiek tiek užtrukti.','nl':'Experimenteel. Laadt een map met geluid achter het menu. Addons laden mee, dus het kan even duren.','no':'Eksperimentell. Laster et kart med lydene bak menyen. Tillegg lastes også, så det kan ta litt tid.','pl':'Eksperymentalne. Wczytuje mapę z jej dźwiękami za menu. Dodatki wczytują się razem z nią, więc może to chwilę potrwać.','pt-br':'Experimental. Carrega um mapa com seus sons atrás do menu. Os addons carregam junto, então pode demorar um pouco.','pt-pt':'Experimental. Carrega um mapa com os seus sons atrás do menu. Os addons carregam também, por isso pode demorar um pouco.','ru':'Экспериментально. Загружает карту со звуками за меню. Аддоны загружаются вместе с ней, поэтому это может занять время.','sk':'Experimentálne. Načíta za menu mapu aj s jej zvukmi. Doplnky sa načítajú s ňou, takže to môže chvíľu trvať.','sv-se':'Experimentell. Laddar en karta med ljud bakom menyn. Tillägg laddas också, så det kan ta en stund.','th':'ทดลองใช้ โหลดแผนที่พร้อมเสียงไว้หลังเมนู แอดออนจะโหลดตามไปด้วย จึงอาจใช้เวลาสักครู่','tr':'Deneysel. Menünün arkasında sesleriyle birlikte bir harita yükler. Eklentiler de onunla yüklendiği için biraz sürebilir.','uk':'Експериментально. Завантажує мапу зі звуками за меню. Аддони завантажуються разом із нею, тож це може зайняти час.','vi':'Thử nghiệm. Tải một bản đồ kèm âm thanh phía sau menu. Addon cũng được tải theo nên có thể mất một lúc.','zh-cn':'实验性功能。在菜单后方加载带有音效的地图。插件也会随之加载，可能需要一点时间。','zh-tw':'實驗性功能。在選單後方載入帶有音效的地圖。模組也會一併載入，可能需要一點時間。'},
+        livebg_auto:   {'en':'The game closed before the live background finished loading, so it was turned off. You can turn it on again in Settings.','bg':'Играта се затвори, преди живият фон да се зареди докрай, затова той беше изключен. Можеш да го включиш отново в Настройки.','cs':'Hra se zavřela dřív, než se živé pozadí stihlo načíst, proto bylo vypnuto. Znovu ho můžeš zapnout v Nastavení.','da':'Spillet lukkede, før den levende baggrund var indlæst, så den blev slået fra. Du kan slå den til igen i Indstillinger.','de':'Das Spiel wurde geschlossen, bevor der Live-Hintergrund fertig geladen war, deshalb wurde er deaktiviert. Du kannst ihn in den Einstellungen wieder aktivieren.','el':'Το παιχνίδι έκλεισε πριν φορτώσει πλήρως το ζωντανό φόντο, γι’ αυτό απενεργοποιήθηκε. Μπορείς να το ενεργοποιήσεις ξανά στις Ρυθμίσεις.','es-es':'El juego se cerró antes de que el fondo en vivo terminara de cargar, así que se ha desactivado. Puedes volver a activarlo en Ajustes.','et':'Mäng sulgus enne, kui elav taust jõudis laadida, seega lülitati see välja. Saad selle Seadetes uuesti sisse lülitada.','fi':'Peli sulkeutui ennen kuin elävä tausta ehti latautua, joten se poistettiin käytöstä. Voit ottaa sen uudelleen käyttöön Asetuksissa.','fr':'Le jeu s’est fermé avant la fin du chargement de l’arrière-plan animé, il a donc été désactivé. Vous pouvez le réactiver dans les Paramètres.','he':'המשחק נסגר לפני שהרקע החי סיים להיטען, ולכן הוא כובה. אפשר להפעיל אותו שוב בהגדרות.','hr':'Igra se zatvorila prije nego što se živa pozadina učitala, pa je isključena. Možeš je ponovno uključiti u Postavkama.','hu':'A játék bezárult, mielőtt az élő háttér betöltődött volna, ezért ki lett kapcsolva. A Beállításokban újra bekapcsolhatod.','it':'Il gioco si è chiuso prima che lo sfondo dal vivo finisse di caricarsi, quindi è stato disattivato. Puoi riattivarlo nelle Impostazioni.','ja':'ライブ背景の読み込みが終わる前にゲームが終了したため、オフにしました。設定からもう一度オンにできます。','ko':'라이브 배경을 모두 불러오기 전에 게임이 종료되어 배경을 껐습니다. 설정에서 다시 켤 수 있습니다.','lt':'Žaidimas užsidarė anksčiau, nei spėjo įsikelti gyvas fonas, todėl jis buvo išjungtas. Jį vėl gali įjungti Nustatymuose.','nl':'Het spel werd gesloten voordat de live-achtergrond klaar was met laden, dus die is uitgezet. Je kunt hem weer aanzetten in Instellingen.','no':'Spillet ble lukket før den levende bakgrunnen var ferdig lastet, så den ble slått av. Du kan slå den på igjen i Innstillinger.','pl':'Gra została zamknięta, zanim żywe tło zdążyło się wczytać, więc zostało wyłączone. Możesz włączyć je ponownie w Ustawieniach.','pt-br':'O jogo fechou antes de o fundo ao vivo terminar de carregar, então ele foi desativado. Você pode ativá-lo de novo nas Configurações.','pt-pt':'O jogo fechou antes de o fundo ao vivo acabar de carregar, por isso foi desativado. Podes voltar a ativá-lo nas Definições.','ru':'Игра закрылась до того, как живой фон успел загрузиться, поэтому он был отключён. Его можно снова включить в Настройках.','sk':'Hra sa zavrela skôr, než sa živé pozadie stihlo načítať, preto bolo vypnuté. Znova ho môžeš zapnúť v Nastaveniach.','sv-se':'Spelet stängdes innan den levande bakgrunden hann laddas, så den stängdes av. Du kan slå på den igen i Inställningar.','th':'เกมปิดก่อนที่พื้นหลังสดจะโหลดเสร็จ จึงถูกปิดไว้ คุณเปิดใหม่ได้ในการตั้งค่า','tr':'Canlı arka planın yüklenmesi bitmeden oyun kapandığı için canlı arka plan kapatıldı. Ayarlardan yeniden açabilirsin.','uk':'Гра закрилася раніше, ніж живий фон встиг завантажитися, тому його вимкнено. Його можна знову ввімкнути в Налаштуваннях.','vi':'Trò chơi đã đóng trước khi nền sống động tải xong nên nền này đã được tắt. Bạn có thể bật lại trong Cài đặt.','zh-cn':'游戏在实时背景加载完成前就关闭了，因此已将其关闭。你可以在设置中重新开启。','zh-tw':'遊戲在即時背景載入完成前就關閉了，因此已將其關閉。你可以在設定中重新開啟。'},
         cap_sounds:    {'en':'Sounds','bg':'Звуци','cs':'Zvuky','da':'Lyde','de':'Sounds','el':'Ήχοι','es-es':'Sonidos','et':'Helid','fi':'Äänet','fr':'Sons','he':'צלילים','hr':'Zvukovi','hu':'Hangok','it':'Suoni','ja':'サウンド','ko':'사운드','lt':'Garsai','nl':'Geluiden','no':'Lyder','pl':'Dźwięki','pt-br':'Sons','pt-pt':'Sons','ru':'Звуки','sk':'Zvuky','sv-se':'Ljud','th':'เสียง','tr':'Sesler','uk':'Звуки','vi':'Âm thanh','zh-cn':'音效','zh-tw':'音效'},
         preset:        {'en':'Preset','bg':'Шаблон','cs':'Předvolba','da':'Forvalg','de':'Vorlage','el':'Προεπιλογή','es-es':'Preajuste','et':'Eelseade','fi':'Esiasetus','fr':'Préréglage','he':'תבנית','hr':'Predložak','hu':'Előbeállítás','ja':'プリセット','ko':'프리셋','lt':'Šablonas','nl':'Voorinstelling','no':'Forhåndsvalg','pl':'Szablon','pt-br':'Predefinição','pt-pt':'Predefinição','ru':'Пресет','sk':'Predvoľba','sv-se':'Förval','th':'พรีเซ็ต','tr':'Ön ayar','uk':'Пресет','vi':'Cài sẵn','zh-cn':'预设','zh-tw':'預設集'},
         lo_centered:   {'en':'Centered','bg':'Центрирано','cs':'Na střed','da':'Centreret','de':'Zentriert','el':'Στο κέντρο','es-es':'Centrado','et':'Keskel','fi':'Keskitetty','fr':'Centré','he':'ממורכז','hr':'Centrirano','hu':'Középre','it':'Centrato','ja':'中央','ko':'중앙','lt':'Centre','nl':'Gecentreerd','no':'Sentrert','pl':'Środek','pt-br':'Centralizado','pt-pt':'Centrado','ru':'По центру','sk':'Na stred','sv-se':'Centrerad','th':'กึ่งกลาง','tr':'Ortalanmış','uk':'По центру','vi':'Giữa','zh-cn':'居中','zh-tw':'置中'},
@@ -826,7 +828,7 @@
     }
 
     var vuoMusic = { built:false, open:false, audio:null, panel:null, tracks:[], idx:-1, loadTok:0, shuffle:false, repeat:'off', filter:'', disabled:[], artUrl:null,
-                     players:[], ai:0, blobUrls:[null,null], vol:0.7, xfTok:0, xfTimer:null, xfActive:false, xfArmed:false, xfNext:-1, xfBlob:null, seekUntil:0,
+                     players:[], ai:0, blobUrls:[null,null], vol:0.7, xfTok:0, xfTimer:null, xfActive:false, xfArmed:false, xfNext:-1, xfBlob:null, seekUntil:0, away:false, awayResume:false,
                      durations:{}, durScanning:false, np:null, meta:{}, metaScanning:false, resumeAfter:false };
 
     function vuoMusicRightSide() {
@@ -978,6 +980,7 @@
         root.style.zoom=(z===1 ? '' : String(z));
         root.classList.toggle('vuo-zoom-int', z>1 && z===Math.round(z));
         root.style.setProperty('--vuo-vh', ((window.innerHeight||1080)/z/100)+'px');
+        root.classList.toggle('vuo-short', (window.innerHeight||1080)/z<970);
         root.style.setProperty('--vuo-vw', ((window.innerWidth||1920)/z/100)+'px');
         vuoMeasureZoom();
     }
@@ -1863,7 +1866,7 @@
 
     function vuoMpTipText(el){
         var k=el.getAttribute('data-tip');
-        if(k==='repeat') return vuoT('repeat')+' · '+(vuoMusic.repeat==='one'?vuoT('rep_one'):(vuoMusic.repeat==='all'?vuoT('rep_all'):vuoT('rep_off')));
+        if(k==='repeat') return vuoT('repeat')+' - '+(vuoMusic.repeat==='one'?vuoT('rep_one'):(vuoMusic.repeat==='all'?vuoT('rep_all'):vuoT('rep_off')));
         return vuoT(k);
     }
     function vuoMusicSyncState(){
@@ -1917,6 +1920,7 @@
 
     function vuoStopForGame(){
         if(!vuoCfg.stopOnJoin) return;
+        if(vuoMusic.awayResume){ vuoMusic.awayResume=false; vuoMusic.resumeAfter=true; }
         for(var p=0;p<vuoMusic.players.length;p++){ if(!vuoMusic.players[p].paused){ vuoMusic.resumeAfter=true; break; } }
         vuoMusicFadeStop();
         vuoCancelCrossfade();
@@ -1932,11 +1936,30 @@
         }
         if(!vuoMusic.resumeAfter) return;
         vuoMusic.resumeAfter=false;
+        if(vuoMusic.away){ vuoMusic.awayResume=true; return; }
+        vuoMusicResume();
+    }
+    window.vuoGameState = vuoGameState;
+
+    function vuoMusicResume(){
         if(!vuoCfg.music || !vuoMusic.audio || !vuoMusic.audio.src) return;
         vuoMusicFadeIn(vuoMusic.audio);
         try{ var pr=vuoMusic.audio.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){}
     }
-    window.vuoGameState = vuoGameState;
+    window.vuoMusicAway = function(on){
+        vuoMusic.away=!!on;
+        if(!on){
+            if(!vuoMusic.awayResume) return;
+            vuoMusic.awayResume=false;
+            vuoMusicResume();
+            return;
+        }
+        if(!vuoMusic.players.some(function(a){ return !a.paused; })) return;
+        vuoMusic.awayResume=true;
+        vuoMusicFadeStop();
+        vuoCancelCrossfade();
+        for(var i=0;i<vuoMusic.players.length;i++){ try{ vuoMusic.players[i].pause(); }catch(e){} }
+    };
 
     function vuoMusicYouTube(){
         if(vuoMusic.idx<0 || !vuoMusic.tracks.length) return;
@@ -1948,14 +1971,14 @@
 
     window.vuoSetMusic = function(tracks){ vuoMusic.tracks = tracks||[]; if(!vuoMusic.built) vuoMusicBuild(); vuoMusicRenderList(); };
 
-    var vuoCfg = { uiScale:0, dim:0.48, panelOp:0.68, stFold:null, tipShut:[], tips:true, mpListShut:false, accentBlue:'17,148,240', accentGreen:'60,200,140', oneColor:false, accentGreenPrev:'', music:true, autoplay:false, bg:'', bgOn:[], bgSwap:30, bgFade:true, bgBlurOn:false, bgBlur:0, bganim:'none', liveBg:false, liveBgMap:'random', shuffle:false, repeat:'off', disabled:[], crossfade:0, stopOnJoin:false, npToast:true, customSounds:true, hoverStyle:'vuo', hoverBar:false, font:'', menuFontSize:24, menuSpacing:0.04, vol:0.7,
+    var vuoCfg = { uiScale:0, dim:0.48, panelOp:0.68, stFold:null, tipShut:[], tips:true, mpListShut:false, accentBlue:'17,148,240', accentGreen:'60,200,140', oneColor:false, accentGreenPrev:'', music:true, autoplay:false, bg:'', bgOn:[], bgSwap:30, bgFade:true, bgBlurOn:false, bgBlur:0, bganim:'none', liveBg:false, liveBgAuto:false, liveBgMap:'random', shuffle:false, repeat:'off', disabled:[], crossfade:0, stopOnJoin:false, npToast:true, customSounds:true, hoverStyle:'vuo', hoverBar:false, font:'', menuFontSize:24, menuSpacing:0.04, vol:0.7,
                     menuLayout:'cinematic', menuAlign:'center', menuShade:null, menuShadeStr:0.5, cfgV:2, loBtnX:0, loBtnY:0, loLogoX:0, loLogoY:0, loLogoScale:1, loLogoHide:false, loLogoAlign:null, logoIdle:true, textIdle:true, navIdle:true, navIconsOnly:false,
                     navPbX:0, navPbY:0, navGmX:0, navGmY:0, navGtX:0, navGtY:0, navLgX:0, navLgY:0,
                     navNwX:0, navNwY:0, navStX:0, navStY:0, navMuX:0, navMuY:0,
                     ldWidth:280, ldBar:7, ldStyle:'round', ldText:13, ldPos:'right', ldY:0, ldInfoScale:1, ldInfoPos:'left', ldInfoY:100, ldInfoCorner:'round', updSeen:'', updOk:'' };
     var vuoSt  = { built:false, open:false, panel:null, btn:null, bgs:[], defbgs:[], defOpen:false, cusOpen:false, navTarget:'problems' };
-    var VUO_VERSION = '1.5.2';
-    var VUO_BUILD = 20261129;
+    var VUO_VERSION = '1.5.3';
+    var VUO_BUILD = 20261225;
     var VUO_RELEASES = 'https://github.com/qudeowl/vanilla-ui-overhaul/releases/latest';
     var VUO_BUILD_URL = 'https://raw.githubusercontent.com/qudeowl/vanilla-ui-overhaul/main/build.txt';
     var vuoUpd = { latest:'', build:0, lua:null, state:'', cfg:false, ingame:false, el:null, okHide:false, okTimer:0, failTimer:0 };
@@ -1985,7 +2008,7 @@
         try { return d.toLocaleDateString(l==='en-pt' ? 'en' : l, { day:'numeric', month:'short' }); }
         catch(e){ return String(b).replace(/^(\d{4})(\d\d)(\d\d)$/, '$1-$2-$3'); }
     }
-    function vuoUpdLabel(){ return vuoVerOlder(VUO_VERSION, vuoUpd.latest) ? 'v'+vuoUpd.latest : 'v'+VUO_VERSION+' · '+vuoBuildDate(vuoUpd.build); }
+    function vuoUpdLabel(){ return vuoVerOlder(VUO_VERSION, vuoUpd.latest) ? 'v'+vuoUpd.latest : 'v'+VUO_VERSION+' - '+vuoBuildDate(vuoUpd.build); }
     window.vuoSetBuild = function(t){
         var p=String(t||'').trim().split(/\s+/);
         if(p[0]===VUO_VERSION && /^\d{8}$/.test(p[1]||'')) vuoUpd.build=+p[1];
@@ -2023,17 +2046,19 @@
         if(vuoUpd.el) return vuoUpd.el;
         var d=document.createElement('div'); d.id='vuo_update';
         d.innerHTML =
-          '<div class="vuo-upd-head"><span class="vuo-upd-cap vuo-upd-new" data-l="upd_available">Update available</span><span class="vuo-upd-cap vuo-upd-cur" data-l="upd_uptodate">Up to date</span><span class="vuo-upd-cap vuo-upd-luax" data-l="lua_missing_cap">Not fully loaded</span><span id="vuo_upd_close" class="vuo-st-close">&#10005;</span></div>'+
+          '<div class="vuo-upd-head"><span class="vuo-upd-cap vuo-upd-new" data-l="upd_available">Update available</span><span class="vuo-upd-cap vuo-upd-cur" data-l="upd_uptodate">Up to date</span><span class="vuo-upd-cap vuo-upd-luax" data-l="lua_missing_cap">Not fully loaded</span><span class="vuo-upd-cap vuo-upd-livex" data-l="cap_livebg">Live background</span><span id="vuo_upd_close" class="vuo-st-close">&#10005;</span></div>'+
           '<div class="vuo-upd-title">Vanilla UI+ <span id="vuo_upd_ver"></span></div>'+
           '<div class="vuo-upd-sub vuo-upd-new"><span data-l="upd_installed">Installed</span>: <span id="vuo_upd_inst"></span></div>'+
           '<div class="vuo-upd-sub vuo-upd-cur" data-l="upd_latest_msg">You’re using the latest version.</div>'+
           '<div class="vuo-upd-sub vuo-upd-luax" data-l="lua_missing">Run the installer again and pick 2. Update.</div>'+
+          '<div class="vuo-upd-sub vuo-upd-livex" data-l="livebg_auto">The game closed before the live background finished loading, so it was turned off. You can turn it on again in Settings.</div>'+
           '<div class="vuo-upd-actions"><span id="vuo_upd_get" class="vuo-upd-get vuo-upd-new" data-l="upd_download">Download</span><span id="vuo_upd_fix" class="vuo-upd-get vuo-upd-luax" data-l="upd_download">Download</span><span id="vuo_upd_notes" class="vuo-st-link" data-l="upd_whatsnew">What’s new</span></div>';
         document.body.appendChild(d); vuoUpd.el=d;
         vuoPanelSounds(d, '.vuo-upd-get,.vuo-st-link,.vuo-st-close', '.vuo-upd-get,.vuo-st-link');
         vuoEl('vuo_upd_close').addEventListener('click', function(){
             vuoUiPlay('back');
-            if(d.classList.contains('vuo-upd-lua')) vuoCfg.luaSeen=VUO_VERSION+'@'+VUO_BUILD;
+            if(d.classList.contains('vuo-upd-live')) vuoCfg.liveBgAuto=false;
+            else if(d.classList.contains('vuo-upd-lua')) vuoCfg.luaSeen=VUO_VERSION+'@'+VUO_BUILD;
             else if(vuoUpdNewer()) vuoCfg.updSeen=vuoUpdKey(); else vuoCfg.updOk=VUO_VERSION+'@'+VUO_BUILD;
             vuoSaveCfg();
         });
@@ -2047,7 +2072,7 @@
         var s=vuoEl('vuo_st_updstate'); if(!s) return;
         var st=vuoUpd.state;
         var t = st==='checking' ? vuoT('upd_checking') : st==='ok' ? vuoT('upd_uptodate') :
-                st==='new' ? vuoT('upd_available')+' · '+vuoUpdLabel() : st==='fail' ? vuoT('upd_failed') : '';
+                st==='new' ? vuoT('upd_available')+' - '+vuoUpdLabel() : st==='fail' ? vuoT('upd_failed') : '';
         if(s.textContent!==t) s.textContent=t;
         if(s.getAttribute('data-s')!==st) s.setAttribute('data-s', st);
         var b=vuoEl('vuo_st_updcheck'); if(b) b.classList.toggle('vuo-busy', st==='checking');
@@ -2060,8 +2085,8 @@
     }
     function vuoUpdTick(onMain){
         vuoUpdStatus();
-        var u=vuoUpd, lost=u.lua===false && vuoCfg.luaSeen!==VUO_VERSION+'@'+VUO_BUILD, newer=!lost && u.latest!=='' && vuoUpdNewer();
-        var shown = lost || (newer ? (vuoUpdKey()!==vuoCfg.updSeen) : (u.latest!=='' && !u.okHide && VUO_VERSION+'@'+VUO_BUILD!==vuoCfg.updOk));
+        var u=vuoUpd, lost=u.lua===false && vuoCfg.luaSeen!==VUO_VERSION+'@'+VUO_BUILD, live=!lost && !!vuoCfg.liveBgAuto, newer=!lost && !live && u.latest!=='' && vuoUpdNewer();
+        var shown = lost || live || (newer ? (vuoUpdKey()!==vuoCfg.updSeen) : (u.latest!=='' && !u.okHide && VUO_VERSION+'@'+VUO_BUILD!==vuoCfg.updOk));
         var on = onMain && u.cfg && !u.ingame && !vuoSt.open && !vuoMusic.open && !vuoOtherPanelOpen() && shown;
         if(!on && !u.el) return;
         var d=vuoUpdBuild();
@@ -2069,11 +2094,12 @@
             var bld=newer && !vuoVerOlder(VUO_VERSION, u.latest);
             var ver=newer ? vuoUpdLabel() : 'v'+VUO_VERSION, v=vuoEl('vuo_upd_ver');
             if(v.textContent!==ver) v.textContent=ver;
-            var inst='v'+VUO_VERSION+(bld ? ' · '+vuoBuildDate(VUO_BUILD) : ''), iv=vuoEl('vuo_upd_inst');
+            var inst='v'+VUO_VERSION+(bld ? ' - '+vuoBuildDate(VUO_BUILD) : ''), iv=vuoEl('vuo_upd_inst');
             if(iv.textContent!==inst) iv.textContent=inst;
             d.classList.toggle('vuo-upd-lua', lost);
-            d.classList.toggle('vuo-upd-ok', !lost && !newer);
-            if(!lost && !newer && !u.okTimer) u.okTimer=setTimeout(function(){ u.okHide=true; }, 8000);
+            d.classList.toggle('vuo-upd-live', live);
+            d.classList.toggle('vuo-upd-ok', !lost && !live && !newer);
+            if(!lost && !live && !newer && !u.okTimer) u.okTimer=setTimeout(function(){ u.okHide=true; }, 8000);
             vuoPositionPanel(d, vuoSt.btn);
         }
         d.classList.toggle('vuo-open', on);
@@ -2675,6 +2701,18 @@
         if(vuoUpd.lua || typeof lua==='undefined' || !lua.Run) return;
         try { lua.Run("if VUO_LiveBGRefresh and IsValid(pnlMainMenu) then pnlMainMenu:Call('if(window.vuoLuaOk){vuoLuaOk();}') end"); } catch(e){}
     }
+    var vuoNoThumb={ got:false, t:null };
+    window.vuoSetNoThumbs = function(list){
+        vuoNoThumb.got=true;
+        var st=document.getElementById('vuo_nothumb');
+        if(!st){ st=document.createElement('style'); st.id='vuo_nothumb'; document.head.appendChild(st); }
+        var sel=(list||[]).map(function(n){ return 'UL.category LI.mapicon IMG.thumbnail[src="asset://mapimage/'+String(n).replace(/["\\]/g,'\\$&')+'"]'; });
+        st.textContent=sel.length ? sel.join(',')+'{object-position:-999px 0 !important;background:var(--vuo-nothumb) center / 44px no-repeat,rgba(255,255,255,0.08) !important;}' : '';
+    };
+    function vuoAskThumbs(){ clearTimeout(vuoNoThumb.t); vuoNoThumb.t=setTimeout(function(){ try { if(typeof lua!=='undefined' && lua.Run) lua.Run('if VUO_MapThumbs then VUO_MapThumbs() end'); } catch(e){} }, 250); }
+    if(typeof window.UpdateMaps==='function'){ var vuoMapsOrig=window.UpdateMaps; window.UpdateMaps=function(m){ vuoMapsOrig(m); vuoAskThumbs(); }; }
+    window.addEventListener('hashchange', function(){ if(!vuoNoThumb.got && location.hash.indexOf('#/newgame')===0) vuoAskThumbs(); });
+    setTimeout(vuoAskThumbs, 2500);
     setTimeout(vuoLuaCheck, 3000);
     setTimeout(vuoLuaCheck, 8000);
     setTimeout(function(){ if(!vuoUpd.lua && typeof lua!=='undefined' && lua.Run) vuoUpd.lua=false; }, 12000);
@@ -2845,6 +2883,22 @@
         if(vuoSt.open){ vuoStToggle(); vuoUiPlay('back'); e.preventDefault(); return; }
         if(vuoMusic.open){ if(ae && ae.blur) ae.blur(); vuoMusicToggle(); vuoUiPlay('back'); e.preventDefault(); }
     });
+    var VUO_QBOX='input.search_bar, input.search, input.gm_search, input.searchbox, #vuo_mp_search, #vuo_st_search', vuoQOver=null;
+    function vuoQHit(e){
+        var t=e.target; if(!t || !t.matches || !t.value || !t.matches(VUO_QBOX)) return null;
+        var r=vuoRect(t); return e.clientX/vuoEvtK>=r.right-24 ? t : null;
+    }
+    document.addEventListener('mousemove', function(e){
+        var t=vuoQHit(e); if(t===vuoQOver) return;
+        if(vuoQOver) vuoQOver.classList.remove('vuo-qx');
+        vuoQOver=t; if(t){ t.classList.add('vuo-qx'); vuoUiPlay('focus'); }
+    });
+    document.addEventListener('mousedown', function(e){
+        if(e.button) return;
+        var t=vuoQHit(e); if(!t) return;
+        e.preventDefault(); t.value=''; t.classList.remove('vuo-qx'); vuoQOver=null;
+        t.dispatchEvent(new Event('input', { bubbles:true })); t.focus(); vuoUiPlay('accept');
+    });
     function vuoDdPlace(){
         var o=vuoDd.open; if(!o) return;
         var br=vuoRect(o.wrap), W=vuoVW(), H=vuoVH(), g=6;
@@ -2886,6 +2940,21 @@
         });
         vuoDdSync();
     }
+    var VUO_EDGE='.vuo-st-body, .vuo-st-bglist, .vuo-mp-list, .vuo-mp-body, gamesettings .scrollable';
+    function vuoEdge(el){
+        var max=el.scrollHeight-el.clientHeight, t=el.scrollTop, on=max>2 && el.clientHeight>60 && /auto|scroll/.test(getComputedStyle(el).overflowY);
+        if(on){
+            el.style.setProperty('--vuo-et', Math.max(0, Math.min(18, t))+'px');
+            el.style.setProperty('--vuo-eb', Math.max(0, Math.min(18, max-t))+'px');
+        }
+        el.classList.toggle('vuo-edge', on);
+    }
+    function vuoEdgeTick(){
+        if(!vuoSt.open && !vuoMusic.open && !document.querySelector('gamesettings')) return;
+        var e=document.querySelectorAll(VUO_EDGE);
+        for(var i=0;i<e.length;i++) if(e[i].offsetParent || e[i].getClientRects().length) vuoEdge(e[i]);
+    }
+    document.addEventListener('scroll', function(e){ var t=e.target; if(t && t.matches && t.matches(VUO_EDGE)) vuoEdge(t); }, true);
     function vuoDdTick(){
         if(vuoSt.open) vuoDdSync();
         var o=vuoDd.open; if(!o) return;
@@ -3004,7 +3073,7 @@
               '</div>'+
             '</div>'+
             '<div class="vuo-st-page" data-p="about">'+
-              '<div class="vuo-st-abouthead"><span class="vuo-st-abouttitle">Vanilla UI+ v'+VUO_VERSION+' · <span id="vuo_st_build">'+vuoBuildDate(VUO_BUILD)+'</span></span><span class="vuo-st-by"><span data-l="made_by">Made by</span> <b id="vuo_st_author" class="vuo-st-link">Qude</b></span></div>'+
+              '<div class="vuo-st-abouthead"><span class="vuo-st-abouttitle">Vanilla UI+ v'+VUO_VERSION+' - <span id="vuo_st_build">'+vuoBuildDate(VUO_BUILD)+'</span></span><span class="vuo-st-by"><span data-l="made_by">Made by</span> <b id="vuo_st_author" class="vuo-st-link">Qude</b></span></div>'+
               '<div class="vuo-st-about" data-l="about_desc">A redesigned main menu. Pick your own layout, fonts, backgrounds and music.</div>'+
               '<div class="vuo-st-about vuo-st-thanks" data-l="about_thanks">Thanks for all the support so far!</div>'+
               '<div class="vuo-st-updrow"><span id="vuo_st_updstate" class="vuo-st-updstate"></span><span id="vuo_st_updcheck" class="vuo-st-link" data-l="upd_check">Check for updates</span></div>'+
@@ -3064,7 +3133,7 @@
 
         vuoSliderBind('vuo_st_bgswap', function(f){ vuoCfg.bgSwap=Math.round(5+f*115); vuoApplyBg(); });
         vuoEl('vuo_st_bgfade').addEventListener('click', function(){ vuoCfg.bgFade=(vuoCfg.bgFade===false); vuoApplyBg(); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.bgFade!==false ? 'accept' : 'back'); });
-        vuoEl('vuo_st_livebg').addEventListener('click', function(){ if(vuoBgOn().some(vuoIsVideo)) return; vuoCfg.liveBg=!vuoCfg.liveBg; vuoStSync(); vuoSaveCfg(); vuoLiveRefresh(); vuoUiPlay(vuoCfg.liveBg ? 'accept' : 'back'); });
+        vuoEl('vuo_st_livebg').addEventListener('click', function(){ if(vuoBgOn().some(vuoIsVideo)) return; vuoCfg.liveBg=!vuoCfg.liveBg; vuoCfg.liveBgAuto=false; vuoStSync(); vuoSaveCfg(); vuoLiveRefresh(); vuoUiPlay(vuoCfg.liveBg ? 'accept' : 'back'); });
         vuoEl('vuo_st_livemap').addEventListener('change', function(){ vuoCfg.liveBgMap=this.value; vuoSaveCfg(); vuoLiveRefresh(); });
         vuoSliderBind('vuo_st_bgblur', function(f){ vuoCfg.bgBlur=Math.round(f*1000)/1000; vuoApplyBg(); });
         vuoEl('vuo_st_bgbluron').addEventListener('click', function(){ if(vuoBgOn().some(vuoIsVideo)) return; vuoCfg.bgBlurOn=!vuoCfg.bgBlurOn; vuoApplyBg(); vuoStSync(); vuoSaveCfg(); vuoUiPlay(vuoCfg.bgBlurOn ? 'accept' : 'back'); });
@@ -3220,7 +3289,7 @@
             var r=vuoStQ.items[j], d=document.createElement('div'), a=document.createElement('div'), pa=document.createElement('div');
             d.className='vuo-st-sit'; d.setAttribute('data-i', j);
             a.className='vuo-st-sit-l'; vuoStMark(a, r.it.label, q);
-            if(r.opt){ var o=document.createElement('span'); o.className='vuo-st-sit-o'; vuoStMark(o, ' · '+r.opt, q); a.appendChild(o); }
+            if(r.opt){ var o=document.createElement('span'); o.className='vuo-st-sit-o'; vuoStMark(o, ' - '+r.opt, q); a.appendChild(o); }
             pa.className='vuo-st-sit-p'; pa.textContent=r.it.path.filter(function(x){ return !!x; }).join(' › ');
             d.appendChild(a); d.appendChild(pa); L.appendChild(d);
         }
