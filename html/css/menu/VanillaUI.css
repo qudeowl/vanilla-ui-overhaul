@@ -678,7 +678,8 @@ div.centermessage a.big {
     font-size: 17px !important;
 }
 div.centermessage a:hover {
-    background: rgba(255, 255, 255, 0.14) !important;
+    background: rgba(var(--vuo-blue-rgb), 0.28) !important;
+    border-color: rgba(var(--vuo-blue-rgb), 0.65) !important;
     color: #fff !important;
 }
 div.centermessage a.warning {
@@ -713,7 +714,7 @@ div.centermessage a.create.disabled {
     font-size: 13px !important;
 }
 .preset_list font:hover {
-    background: rgba(255, 255, 255, 0.10) !important;
+    background: rgba(var(--vuo-blue-rgb), 0.20) !important;
     color: #fff !important;
 }
 .preset_list font.active {
@@ -755,9 +756,13 @@ div.centermessage hr {
     border-radius: 3px !important;
 }
 .gamemode:hover {
-    background-color: rgba(255, 255, 255, 0.13) !important;
+    background-color: rgba(var(--vuo-blue-rgb), 0.20) !important;
     background-image: none !important;
-    border: 1px solid transparent !important;
+    border: 1px solid rgba(var(--vuo-blue-rgb), 0.40) !important;
+}
+.gamemode:active {
+    background-color: rgba(var(--vuo-green-rgb), 0.22) !important;
+    border-color: rgba(var(--vuo-green-rgb), 0.55) !important;
 }
 .gamemode:not(.noplayers) .name { color: #e8f0ff !important; }
 .gamemode:not(.noplayers) .stats { color: rgba(200, 212, 230, 0.65) !important; }
@@ -765,7 +770,11 @@ div.centermessage hr {
     opacity: 0.6 !important;
     background-color: rgba(255, 255, 255, 0.03) !important;
 }
-.gamemode.noplayers:hover { opacity: 1 !important; }
+.gamemode.noplayers:hover {
+    opacity: 1 !important;
+    background-color: rgba(var(--vuo-blue-rgb), 0.20) !important;
+}
+.gamemode.noplayers:active { background-color: rgba(var(--vuo-green-rgb), 0.22) !important; }
 
 .gamemode .name tag {
     border-radius: 3px !important;
@@ -977,8 +986,11 @@ name .favbutton.favorited:hover {
     background-color: rgba(255, 255, 255, 0.06) !important;
 }
 .serverlist .server:hover {
-    background-color: rgba(255, 255, 255, 0.13) !important;
+    background-color: rgba(var(--vuo-blue-rgb), 0.20) !important;
     color: #fff !important;
+}
+.serverlist .server:active {
+    background-color: rgba(var(--vuo-green-rgb), 0.22) !important;
 }
 .activeserver,
 .serverlist .server.activeserver {
@@ -1182,6 +1194,16 @@ DIV.page .add_fav_server .fav_inputs button:active {
     background: rgba(255, 255, 255, 0.07) !important;
     border: 1px solid transparent !important;
 }
+.serverlist name .flag, .flags_filter .flag {
+    width: 16px !important;
+    height: 12px !important;
+    box-sizing: content-box !important;
+    border-radius: 2px !important;
+}
+.serverlist name .flag {
+    outline: 1px solid rgba(255, 255, 255, 0.16);
+    outline-offset: -1px;
+}
 .flags_filter .flag.prefer { background: rgba(35, 180, 80, 0.50) !important; }
 .flags_filter .flag.avoid  { background: rgba(200, 50, 50, 0.50) !important; }
 
@@ -1250,8 +1272,8 @@ div.serverinfo, #serverinfo {
     text-overflow: ellipsis !important;
 }
 .controls LI.category:hover {
-    background-color: rgba(255, 255, 255, 0.13) !important;
-    border-color: transparent !important;
+    background-color: rgba(var(--vuo-blue-rgb), 0.20) !important;
+    border-color: rgba(var(--vuo-blue-rgb), 0.40) !important;
     color: #fff !important;
 }
 .controls LI.active {
@@ -1380,7 +1402,7 @@ UL.category LI.mapicon span {
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.60) !important;
 }
 UL.category LI.mapicon:hover {
-    background-color: rgba(255, 255, 255, 0.13) !important;
+    background-color: rgba(var(--vuo-blue-rgb), 0.20) !important;
 }
 UL.category LI.mapicon.selected {
     background-color: rgba(var(--vuo-green-rgb), 0.25) !important;
@@ -1598,8 +1620,8 @@ INPUT.searchbox:focus, INPUT.gm_search:focus, INPUT[type="text"]:focus {
     transition: border-color 0.18s ease, background-color 0.18s ease !important;
 }
 .dropdown .label:hover {
-    background: rgba(255, 255, 255, 0.14) !important;
-    border-color: rgba(255, 255, 255, 0.18) !important;
+    background: rgba(var(--vuo-blue-rgb), 0.28) !important;
+    border-color: rgba(var(--vuo-blue-rgb), 0.65) !important;
 }
 .dropdown .caret {
     width: 10px !important;
@@ -1619,7 +1641,7 @@ INPUT.searchbox:focus, INPUT.gm_search:focus, INPUT[type="text"]:focus {
     color: #dbe4f0 !important;
 }
 .dropdown .contents div:hover {
-    background: rgba(255, 255, 255, 0.10) !important;
+    background: rgba(var(--vuo-blue-rgb), 0.20) !important;
     color: #fff !important;
 }
 
@@ -2430,7 +2452,7 @@ workshopicon description::after {
     transition: background-color 0.15s ease !important;
 }
 .ugc_settings_button img { display: block !important; width: 24px !important; height: 24px !important; }
-.ugc_settings_button:hover { background: rgba(255, 255, 255, 0.18) !important; }
+.ugc_settings_button:hover { background: rgba(var(--vuo-blue-rgb), 0.40) !important; }
 .ugc_settings_button:active {
     background: rgba(var(--vuo-green-rgb), 0.90) !important;
 }
@@ -2462,7 +2484,7 @@ pagination .back, pagination .next {
     transition: background-color 0.15s ease !important;
 }
 pagination .back:hover, pagination .next:hover {
-    background-color: rgba(255, 255, 255, 0.18) !important;
+    background-color: rgba(var(--vuo-blue-rgb), 0.40) !important;
 }
 pagination .back:active, pagination .next:active {
     background-color: rgb(var(--vuo-green-rgb)) !important;
@@ -2785,7 +2807,7 @@ body.vuo-spawn .options UL LI button {
     transition: background 0.18s ease !important;
 }
 body.vuo-spawn .options UL LI button:hover {
-    background: rgba(255, 255, 255, 0.18) !important;
+    background: rgba(var(--vuo-blue-rgb), 0.40) !important;
     border: none !important;
 }
 body.vuo-spawn .options UL LI button.disabled { opacity: 0.45 !important; }
@@ -2864,7 +2886,7 @@ body.vuo-spawn workshopmessage[ng-show="Loading"] { animation: vuoSpawnMsg 0.2s 
     }
 }
 .ugc_settings .ugc_settings_cat a:hover {
-    background: rgba(255, 255, 255, 0.14) !important;
+    background: rgba(var(--vuo-blue-rgb), 0.40) !important;
     color: #fff !important;
 }
 .ugc_settings .ugc_settings_cat a:active {

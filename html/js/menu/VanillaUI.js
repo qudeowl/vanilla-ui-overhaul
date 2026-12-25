@@ -806,6 +806,18 @@
         for (var i = 0; i < l.length; i++) { var im = document.createElement('img'); im.src = 'img/flags/' + l[i] + '.svg'; im.alt = ''; d.appendChild(im); }
         return d;
     }
+    (function(){
+        var css='', m={ england:'gb-eng', scotland:'gb-sct', wales:'gb-wls', catalonia:'es-ct', europeanunion:'eu' };
+        var l=('england scotland wales catalonia europeanunion '+
+               'ad ae af ag ai al am ao ar as at au aw ax az ba bb bd be bf bg bh bi bj bm bn bo br bs bt bv bw by bz ca cc cd cf cg ch ci ck cl cm cn '+
+               'co cr cu cv cx cy cz de dj dk dm do dz ec ee eg eh er es et fi fj fk fm fo fr ga gb gd ge gf gg gh gi gl gm gn gp gq gr gs gt gu gw gy '+
+               'hk hm hn hr ht hu ic id ie il in io iq ir is it je jm jo jp ke kg kh ki km kn kp kr kw ky kz la lb lc li lk lr ls lt lu lv ly ma mc md '+
+               'me mg mh mk ml mm mn mo mp mq mr ms mt mu mv mw mx my mz na nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl pm pn pr ps pt pw '+
+               'py qa re ro rs ru rw sa sb sc sd se sg sh si sj sk sl sm sn so sr st sv sy sz tc td tf tg th tj tk tl tm tn to tr tt tv tw tz ua ug um '+
+               'us uy uz va vc ve vg vi vn vu wf ws ye yt za zm zw').split(' ');
+        for(var i=0;i<l.length;i++) css+='img.flag[src$="/flags16/'+l[i]+'.png"]{content:url("img/flags/small/'+(m[l[i]]||l[i])+'.png")}';
+        var s=document.createElement('style'); s.textContent=css; document.head.appendChild(s);
+    })();
     var vuoLang = { head:null, cur:null };
     function vuoLangHead(cur){
         var ul = document.querySelector('ul.language_list'); if (!ul) return;
@@ -1978,7 +1990,7 @@
                     ldWidth:280, ldBar:7, ldStyle:'round', ldText:13, ldPos:'right', ldY:0, ldInfoScale:1, ldInfoPos:'left', ldInfoY:100, ldInfoCorner:'round', updSeen:'', updOk:'' };
     var vuoSt  = { built:false, open:false, panel:null, btn:null, bgs:[], defbgs:[], defOpen:false, cusOpen:false, navTarget:'problems' };
     var VUO_VERSION = '1.5.3';
-    var VUO_BUILD = 20261225;
+    var VUO_BUILD = 20261226;
     var VUO_RELEASES = 'https://github.com/qudeowl/vanilla-ui-overhaul/releases/latest';
     var VUO_BUILD_URL = 'https://raw.githubusercontent.com/qudeowl/vanilla-ui-overhaul/main/build.txt';
     var vuoUpd = { latest:'', build:0, lua:null, state:'', cfg:false, ingame:false, el:null, okHide:false, okTimer:0, failTimer:0 };
