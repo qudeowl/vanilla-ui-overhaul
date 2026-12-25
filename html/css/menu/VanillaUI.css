@@ -3682,6 +3682,12 @@ body.vuo-layout-vanillaright #NavBar number {
 
 body.vuo-nav-icons .vuo-navlabel,
 body.vuo-nav-icons #NavBar .button span { display: none !important; }
+body.vuo-nav-icons #NavBar .button[ng-click="ToggleLanguage()"] > .vuo-flags { left: 11px; }
+body.vuo-nav-icons #NavBar .button[ng-click="ToggleLanguage()"].vuo-lang-dual {
+    width: 59px !important;
+    min-width: 59px !important;
+    box-sizing: border-box !important;
+}
 
 .vuo-st-sfill {
     background: rgba(255, 255, 255, 0.30) !important;
