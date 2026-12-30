@@ -80,8 +80,10 @@ If your Garry's Mod folder isn't found automatically, set `GMOD_DIR` to it, for 
 **Vanilla UI+** is free and always will be. If you enjoy it, you can [support me here](https://buymeacoffee.com/qudeowl). Thank you!
 
 ## Credits
-- Inspired by [TuPiDAn](https://steamcommunity.com/sharedfiles/filedetails/?id=3599195211)'s Dark Main Menu, [Remedy](https://steamcommunity.com/id/voidcubes/myworkshopfiles/)'s Theme Engine and [Portal](https://store.steampowered.com/bundle/234/Portal_Bundle/)
-- Linux Setup & Testing by [Tiddie](https://steamcommunity.com/id/Tiddster/) (Thank you for all your support from the beginning)
-- Flag icons from [flag-icons](https://github.com/lipis/flag-icons) (MIT License)
-- Included fonts Inter, Balsamiq Sans, Barlow and Quicksand are under the SIL Open Font License
-- Made by [Qude](https://steamcommunity.com/id/qudeowl/myworkshopfiles/?p=1&numperpage=30)
+I designed this mod myself. AI was only used to help with the code, and I tested it together with my friends.
+Thanks to everyone who has been part of this mod's journey.
+
+(https://store.steampowered.com/bundle/234/Portal_Bundle/)[Portal], (https://steamcommunity.com/sharedfiles/filedetails/?id=3599195211)[Dark Main Menu], (https://steamcommunity.com/id/voidcubes/myworkshopfiles/?p=1&numperpage=30)[Theme Engine] - Inspiration
+(https://steamcommunity.com/sharedfiles/filedetails/?id=942687142)[Tiddie] - Linux Setup & Testing
+(https://github.com/lipis/flag-icons)[lipis] - Flag icons
+(https://steamcommunity.com/id/qudeowl/myworkshopfiles/?p=1&numperpage=30)[Qude] - Making
