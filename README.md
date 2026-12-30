@@ -83,7 +83,7 @@ If your Garry's Mod folder isn't found automatically, set `GMOD_DIR` to it, for 
 I designed this mod myself. AI was only used to help with the code, and I tested it together with my friends.
 Thanks to everyone who has been part of this mod's journey.
 
-[Portal](https://store.steampowered.com/bundle/234/Portal_Bundle/), [Dark Main Menu](https://steamcommunity.com/sharedfiles/filedetails/?id=3599195211), [Theme Engine](https://steamcommunity.com/id/voidcubes/myworkshopfiles/?p=1&numperpage=30) - Inspiration
-[Tiddie](https://steamcommunity.com/sharedfiles/filedetails/?id=942687142) - Linux Setup & Testing
-[lipis](https://github.com/lipis/flag-icons) - Flag icons
-[Qude](https://steamcommunity.com/id/qudeowl/myworkshopfiles/?p=1&numperpage=30) - Making
+[*][Portal](https://store.steampowered.com/bundle/234/Portal_Bundle/), [Dark Main Menu](https://steamcommunity.com/sharedfiles/filedetails/?id=3599195211), [Theme Engine](https://steamcommunity.com/id/voidcubes/myworkshopfiles/?p=1&numperpage=30) - Inspiration
+[*][Tiddie](https://steamcommunity.com/sharedfiles/filedetails/?id=942687142) - Linux Setup & Testing
+[*][lipis](https://github.com/lipis/flag-icons) - Flag icons
+[*][Qude](https://steamcommunity.com/id/qudeowl/myworkshopfiles/?p=1&numperpage=30) - Making
