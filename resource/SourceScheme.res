@@ -20,28 +20,28 @@ Scheme
 		"BGTransparent"			"26 26 26 0"
 		"WhiteTransparent"		"255 255 255 0"
 
-		"Theme_WindowBG"        "8 10 18 215"
+		"Theme_WindowBG"        "12 12 12 215"
 
-		"Theme_ContentBG"       "14 16 24 165"
+		"Theme_ContentBG"       "16 16 16 165"
 
-		"Theme_TextBG"          "6 8 14 200"
+		"Theme_TextBG"          "8 8 8 200"
 
 		"Theme_Text"            "224 236 255 255"
 
-		"Theme_Button"          "10 12 20 175"
+		"Theme_Button"          "255 255 255 6"
 
-		"Theme_ButtonHover"     "35 135 237 76"
+		"Theme_ButtonHover"     "17 148 240 205"
 
 		"Theme_Border"          "255 255 255 25"
 
-		"Theme_Blue"            "35 135 237 255"
+		"Theme_Blue"            "17 148 240 255"
 
-		"Theme_Blue_Light"      "35 135 237 110"
+		"Theme_Blue_Light"      "17 148 240 110"
 
 		"Theme_Green"           "60 200 140 255"
 		"Theme_Green_Dim"       "60 200 140 180"
 
-		"Theme_TitleBG"         "14 17 26 220"
+		"Theme_TitleBG"         "16 16 16 220"
 	}
 
 	BaseSettings
@@ -49,70 +49,70 @@ Scheme
 
 		Border.Bright					"Theme_Blue"
 		Border.Dark						"26 26 26 198"
-		Border.Selection				"Theme_Blue_Light"
+		Border.Selection				"0 0 0 0"
 		Border.DarkSolid				"0 0 0 0"
 		Border.Subtle					"58 58 58 255"
 
 		Button.TextColor				"Theme_Text"
 		Button.BgColor					"Theme_Button"
-		Button.ArmedTextColor			"Theme_Blue"
+		Button.ArmedTextColor			"White"
 		Button.ArmedBgColor				"Theme_ButtonHover"
 		Button.DepressedTextColor		"White"
 		Button.DepressedBgColor			"Theme_Green_Dim"
-		Button.FocusBorderColor			"Theme_Green"
-		Button.FocusBorderColor			"Theme_Blue"
+		Button.FocusBorderColor			"Blank"
+		Button.FocusBorderColor			"Blank"
 
 		CheckButton.TextColor			"Theme_Text"
-		CheckButton.SelectedTextColor	"White"
+		CheckButton.SelectedTextColor	"Theme_Text"
 		CheckButton.BgColor				"Theme_ContentBG"
-		CheckButton.Border1				"255 255 255 160"
-		CheckButton.Border2				"255 255 255 160"
+		CheckButton.Border1				"110 110 110 255"
+		CheckButton.Border2				"110 110 110 255"
 		CheckButton.Check				"Theme_Green"
 		CheckButton.DisabledFgColor		"140 150 165 255"
-		CheckButton.HighlightFgColor	"Theme_Blue"
+		CheckButton.HighlightFgColor	"White"
 		CheckButton.ArmedBgColor		"Blank"
 		CheckButton.DepressedBgColor	"Blank"
 		CheckButton.DisabledBgColor		"Theme_ContentBG"
 
-		ComboBoxButton.ArrowColor		"Theme_Text"
-		ComboBoxButton.ArmedArrowColor	"Theme_Blue"
-		ComboBoxButton.BgColor			"Theme_Button"
-		ComboBoxButton.DisabledBgColor	"Theme_ContentBG"
+		ComboBoxButton.ArrowColor		"170 174 180 255"
+		ComboBoxButton.ArmedArrowColor	"232 238 247 255"
+		ComboBoxButton.BgColor			"Blank"
+		ComboBoxButton.DisabledBgColor	"Blank"
 
 		Frame.TitleTextInsetX			16
 		Frame.ClientInsetX				8
 		Frame.ClientInsetY				6
 		Frame.BgColor					"0 0 0 175"
-		Frame.OutOfFocusBgColor			"15 20 35 210"
+		Frame.OutOfFocusBgColor			"0 0 0 175"
 		Frame.FocusTransitionEffectTime	"0.3"
 		Frame.TransitionEffectTime		"0.3"
 		Frame.AutoSnapRange				"0"
 		FrameGrip.Color1				"Theme_Blue_Light"
-		FrameGrip.Color2				"15 20 35 196"
+		FrameGrip.Color2				"20 20 20 196"
 		FrameTitleButton.FgColor		"224 236 255 200"
 		FrameTitleButton.BgColor		"0 0 0 0"
-		FrameTitleButton.DisabledFgColor	"58 70 90 192"
+		FrameTitleButton.DisabledFgColor	"140 140 140 192"
 		FrameTitleButton.DisabledBgColor	"0 0 0 0"
 		FrameSystemButton.FgColor		"Blank"
 		FrameSystemButton.BgColor		"Blank"
 		FrameSystemButton.Icon			""
 		FrameSystemButton.DisabledIcon	""
-		FrameTitleBar.Font				"UiBold"		[$WIN32]
+		FrameTitleBar.Font				"Default"		[$WIN32]
 		FrameTitleBar.Font				"DefaultLarge"	[$WIN32]
 		FrameTitleBar.TextColor			"Theme_Blue"
 		FrameTitleBar.BgColor			"Blank"
-		FrameTitleBar.DisabledTextColor	"58 70 90 91"
+		FrameTitleBar.DisabledTextColor	"140 140 140 255"
 		FrameTitleBar.DisabledBgColor	"0 0 0 0"
 
 		GraphPanel.FgColor				"White"
 		GraphPanel.BgColor				"0 0 0 128"
 
-		Label.TextDullColor				"80 100 130 255"
+		Label.TextDullColor				"158 163 170 255"
 		Label.TextColor					"Theme_Text"
 		Label.TextBrightColor			"255 255 255 255"
 		Label.SelectedTextColor			"White"
 		Label.BgColor					"0 0 0 0"
-		Label.DisabledFgColor1			"140 150 165 255"
+		Label.DisabledFgColor1			"Blank"
 		Label.DisabledFgColor2			"140 150 165 255"
 
 		ListPanel.TextColor					"Theme_Text"
@@ -125,7 +125,7 @@ Scheme
 		ListPanel.EmptyListInfoTextColor	"Theme_Text"
 
 		Menu.TextColor					"Theme_Text"
-		Menu.BgColor					"Theme_ContentBG"
+		Menu.BgColor					"26 26 26 255"
 		Menu.ArmedTextColor				"White"
 		Menu.ArmedBgColor				"Theme_Blue_Light"
 		Menu.TextInset					"6"
@@ -150,17 +150,17 @@ Scheme
 		RichText.SelectedTextColor		"White"
 		RichText.SelectedBgColor		"Theme_Green_Dim"
 
-		ScrollBar.Wide					12
+		ScrollBar.Wide					10
 
 		ScrollBarButton.FgColor				"0 0 0 0"
-		ScrollBarButton.BgColor				"0 0 0 0"
+		ScrollBarButton.BgColor				"0 0 0 60"
 		ScrollBarButton.ArmedFgColor		"0 0 0 0"
-		ScrollBarButton.ArmedBgColor		"0 0 0 0"
+		ScrollBarButton.ArmedBgColor		"0 0 0 60"
 		ScrollBarButton.DepressedFgColor	"0 0 0 0"
-		ScrollBarButton.DepressedBgColor	"0 0 0 0"
+		ScrollBarButton.DepressedBgColor	"0 0 0 60"
 
-		ScrollBarSlider.FgColor				"35 135 237 190"
-		ScrollBarSlider.BgColor				"15 20 35 40"
+		ScrollBarSlider.FgColor				"17 148 240 190"
+		ScrollBarSlider.BgColor				"0 0 0 60"
 
 		SectionedListPanel.HeaderTextColor	"Theme_Blue"
 		SectionedListPanel.HeaderBgColor	"Blank"
@@ -175,12 +175,12 @@ Scheme
 
 		Slider.NobColor				"Theme_Blue"
 		Slider.TextColor			"Theme_Text"
-		Slider.TrackColor			"20 28 48 200"
-		Slider.DisabledTextColor1	"140 150 165 255"
+		Slider.TrackColor			"32 32 32 200"
+		Slider.DisabledTextColor1	"Blank"
 		Slider.DisabledTextColor2	"140 150 165 255"
 
 		TextEntry.TextColor			"Theme_Text"
-		TextEntry.BgColor			"26 30 40 255"
+		TextEntry.BgColor			"26 26 26 255"
 		TextEntry.CursorColor		"Theme_Blue"
 		TextEntry.DisabledTextColor	"58 58 58 255"
 		TextEntry.DisabledBgColor	"Theme_ContentBG"
@@ -191,8 +191,8 @@ Scheme
 
 		ToggleButton.SelectedTextColor	"Theme_Blue_Light"
 
-		Tooltip.TextColor			"Theme_WindowBG"
-		Tooltip.BgColor				"Theme_Blue"
+		Tooltip.TextColor			"Theme_Text"
+		Tooltip.BgColor				"24 24 24 255"
 
 		TreeView.BgColor			"26 26 26 0"
 
@@ -302,9 +302,9 @@ Scheme
 		{
 			"1"
 			{
-				"name"		"Roboto Medium" [$WINDOWS]
+				"name"		"Tahoma" [$WINDOWS]
 				"name"		"Verdana" [!$WINDOWS]
-				"tall"		"15" [$WINDOWS]
+				"tall"		"16" [$WINDOWS]
 				"tall"		"14" [$OSX]
 				"tall"		"16" [$LINUX]
 				"weight"	"0"
@@ -484,10 +484,12 @@ Scheme
 		{
 			"1"
 			{
-				"name"		"Marlett"
+				"name"		"VUO Symbols" [$WINDOWS]
+				"name"		"Marlett" [!$WINDOWS]
 				"tall"		"14"
 				"weight"	"0"
-				"symbol"	"1"
+				"antialias"	"1" [$WINDOWS]
+				"symbol"	"1" [!$WINDOWS]
 			}
 		}
 
@@ -851,7 +853,7 @@ Scheme
 	Borders
 	{
 		BaseBorder		SubtleBorder
-		ButtonBorder	RaisedBorder
+		ButtonBorder	DepressedBorder
 		ComboBoxBorder	DepressedBorder
 		MenuBorder		SubtleBorder
 		BrowserBorder	DepressedBorder
@@ -1166,7 +1168,7 @@ Scheme
 			{
 				"1"
 				{
-					"color" "Border.DarkSolid"
+					"color" "Border.Subtle"
 					"offset" "0 0"
 				}
 			}
@@ -1175,7 +1177,7 @@ Scheme
 			{
 				"1"
 				{
-					"color" "Border.DarkSolid"
+					"color" "Border.Subtle"
 					"offset" "0 0"
 				}
 			}
@@ -1184,7 +1186,7 @@ Scheme
 			{
 				"1"
 				{
-					"color" "Border.DarkSolid"
+					"color" "Border.Subtle"
 					"offset" "0 0"
 				}
 			}
@@ -1193,7 +1195,7 @@ Scheme
 			{
 				"1"
 				{
-					"color" "Border.DarkSolid"
+					"color" "Border.Subtle"
 					"offset" "0 0"
 				}
 			}
@@ -1282,7 +1284,6 @@ Scheme
 		"1"		"resource/HALFLIFE2.ttf"
 		"2"		"resource/HL2EP2.ttf"
 		"3"		"resource/marlett.ttf"
-		"4"		"resource/fonts/Roboto-Medium.ttf"
-
+		"4"		"resource/fonts/vuo_symbols.ttf"
 	}
 }

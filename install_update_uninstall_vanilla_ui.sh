@@ -1,8 +1,8 @@
 #!/usr/bin/env -S bash \c
 grep -q $'\r' "$0" 2> /dev/null && sed -i 's/\r$//' "$0" && exec bash "$0" "$@";
 
-ARCHIVE="Vanilla_UI_Overhaul_v1.5.3.zip"
-URL="https://github.com/qudeowl/vanilla-ui-overhaul/releases/download/vuo_v1.5.3/$ARCHIVE"
+ARCHIVE="Vanilla_UI_Overhaul_v1.5.4.zip"
+URL="https://github.com/qudeowl/vanilla-ui-overhaul/releases/download/vuo_v1.5.4/$ARCHIVE"
 CSS_URL="https://raw.githubusercontent.com/Facepunch/garrysmod/master/garrysmod/html/awesomium_global.css"
 
 FILES=(
@@ -13,8 +13,23 @@ FILES=(
 	"html/saves.html"
 	"html/dupes.html"
 	"html/css/menu/VanillaUI.css"
+	"html/css/menu/VanillaUI.pages.css"
+	"html/css/menu/VanillaUI.nav.css"
+	"html/css/menu/VanillaUI.workshop.css"
+	"html/css/menu/VanillaUI.music.css"
+	"html/css/menu/VanillaUI.settings.css"
+	"html/css/menu/VanillaUI.layout.css"
+	"html/css/menu/VanillaUI.controls.css"
 	"html/css/menu/Custom.css"
 	"html/js/menu/VanillaUI.js"
+	"html/js/menu/VanillaUI.lang.js"
+	"html/js/menu/VanillaUI.core.js"
+	"html/js/menu/VanillaUI.sound.js"
+	"html/js/menu/VanillaUI.music.js"
+	"html/js/menu/VanillaUI.background.js"
+	"html/js/menu/VanillaUI.layout.js"
+	"html/js/menu/VanillaUI.settings.js"
+	"html/js/menu/VanillaUI.nav.js"
 	"html/img/gradient.png"
 	"html/img/vuo_logo.svg"
 	"html/img/vuo_logo_brave.png"
@@ -30,20 +45,28 @@ FILES=(
 	"resource/LoadingDialogNoBannerSingle.res"
 	"resource/LoadingDialogVAC.res"
 	"resource/loadingdialogerror.res"
+	"resource/OptionsSubMultiplayer.res"
+	"resource/OptionsSubAudio.res"
+	"resource/OptionsSubVideoAdvancedDlg.res"
+	"resource/optionssubvideothirdpartydlg.res"
+	"resource/optionssubaudiothirdpartydlg.res"
 	"resource/fonts/Roboto-Regular.ttf"
 	"resource/fonts/Roboto-Medium.ttf"
 	"resource/fonts/Roboto-SemiBold.ttf"
 	"resource/fonts/tgnormal.ttf"
 	"resource/fonts/vuo_barlow.ttf"
 	"resource/fonts/vuo_quicksand.ttf"
+	"resource/fonts/vuo_symbols.ttf"
 	"lua/menu/loading.lua"
 	"lua/menu/errors.lua"
 	"lua/menu/mount/vgui/workshop.lua"
 	"lua/menu/problems/problems_pnl.lua"
 	"lua/menu/openurl.lua"
+	"lua/menu/vuo_skin.lua"
 	"lua/autorun/client/spawnmenu_theme.lua"
 	"lua/autorun/vuo_livebg.lua"
 	"materials/vuo_ui/check.png"
+	"materials/vuo_ui/problems.png"
 	"workshop/materials/console/background01.vtf"
 	"workshop/materials/console/background01_widescreen.vtf"
 	"workshop/materials/console/startup_loading.vtf"
@@ -104,7 +127,7 @@ Usage:
   bash install_update_uninstall_vanilla_ui.sh -r        Uninstall
 
 Options:
-  -a, --install-standard   Standard installation method
+  -a, --install-standard   Standard installation method (recommended)
   -A, --install-addon      Addons Folder installation method
   -U, --update             Update instead of install (use with -a or -A)
   -r, --uninstall          Remove the mod files
@@ -153,7 +176,7 @@ update_info() {
 		screen
 		echo
 		echo " Update removes the files of every previous version, then installs"
-		echo " v1.5.3. Your settings, music, sounds, backgrounds and fonts are kept."
+		echo " v1.5.4. Your settings, music, sounds, backgrounds and fonts are kept."
 		echo " Default tracks you deleted stay deleted."
 		echo
 		echo "  1. Continue"
@@ -173,7 +196,7 @@ choose_mode() {
 		echo
 		echo " Choose your installation method:"
 		echo
-		echo "  1. Standard"
+		echo "  1. Standard (recommended)"
 		echo "     Installs directly into the Garry's Mod folder. All features are"
 		echo "     fully supported, but some game files are replaced. If a future"
 		echo "     Garry's Mod update causes compatibility issues, simply reinstall"
@@ -358,7 +381,7 @@ remove_files() {
 		clean_data "$GMOD" ""
 		clean_data "$GMOD/addons/garrysmod" "addons/garrysmod/"
 	fi
-	rm -f "$GMOD/addons/garrysmod/materials/vuo_ui/check.png"
+	rm -f "$GMOD/addons/garrysmod/materials/vuo_ui/check.png" "$GMOD/addons/garrysmod/materials/vuo_ui/problems.png"
 	for d in "materials/vuo_ui" "materials" "sound" ""; do
 		rmdir "$GMOD/addons/garrysmod/$d" 2> /dev/null
 	done
@@ -622,7 +645,7 @@ main() {
 	while true; do
 		screen
 		echo
-		echo " Vanilla UI+ v1.5.3"
+		echo " Vanilla UI+ v1.5.4"
 		echo " github.com/qudeowl/vanilla-ui-overhaul"
 		echo
 		echo "  1. Install"

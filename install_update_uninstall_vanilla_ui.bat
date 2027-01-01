@@ -5,7 +5,7 @@ title Vanilla UI Overhaul
 :menu
 cls
 echo.
-echo  Vanilla UI+ v1.5.3
+echo  Vanilla UI+ v1.5.4
 echo  github.com/qudeowl/vanilla-ui-overhaul
 echo.
 echo   1. Install
@@ -24,7 +24,7 @@ goto menu
 cls
 echo.
 echo  Update removes the files of every previous version, then installs
-echo  v1.5.3. Your settings, music, sounds, backgrounds and fonts are kept.
+echo  v1.5.4. Your settings, music, sounds, backgrounds and fonts are kept.
 echo  Default tracks you deleted stay deleted.
 echo.
 echo   1. Continue
@@ -37,14 +37,14 @@ set "action=update"
 goto variant
 
 :variant
-set "archive=Vanilla_UI_Overhaul_v1.5.3.zip"
+set "archive=Vanilla_UI_Overhaul_v1.5.4.zip"
 set "mode="
 set "cssfail="
 cls
 echo.
 echo  Choose your installation method:
 echo.
-echo   1. Standard
+echo   1. Standard (recommended)
 echo      Installs directly into the Garry's Mod folder. All features are
 echo      fully supported, but some game files are replaced. If a future
 echo      Garry's Mod update causes compatibility issues, simply reinstall
@@ -90,7 +90,7 @@ echo  Found Garry's Mod at: !gmod!
 echo  Downloading...
 set "tmp=%TEMP%\vuo_%RANDOM%"
 mkdir "!tmp!" 2>nul
-set "url=https://github.com/qudeowl/vanilla-ui-overhaul/releases/download/vuo_v1.5.3/!archive!"
+set "url=https://github.com/qudeowl/vanilla-ui-overhaul/releases/download/vuo_v1.5.4/!archive!"
 curl -fL --ssl-no-revoke -o "!tmp!\!archive!" "!url!"
 if not exist "!tmp!\!archive!" powershell -Command "[Net.ServicePointManager]::SecurityProtocol='Tls12';(New-Object Net.WebClient).DownloadFile('!url!','!tmp!\!archive!')"
 if not exist "!tmp!\!archive!" (
@@ -271,8 +271,23 @@ for %%F in (
     "html\saves.html"
     "html\dupes.html"
     "html\css\menu\VanillaUI.css"
+    "html\css\menu\VanillaUI.pages.css"
+    "html\css\menu\VanillaUI.nav.css"
+    "html\css\menu\VanillaUI.workshop.css"
+    "html\css\menu\VanillaUI.music.css"
+    "html\css\menu\VanillaUI.settings.css"
+    "html\css\menu\VanillaUI.layout.css"
+    "html\css\menu\VanillaUI.controls.css"
     "html\css\menu\Custom.css"
     "html\js\menu\VanillaUI.js"
+    "html\js\menu\VanillaUI.lang.js"
+    "html\js\menu\VanillaUI.core.js"
+    "html\js\menu\VanillaUI.sound.js"
+    "html\js\menu\VanillaUI.music.js"
+    "html\js\menu\VanillaUI.background.js"
+    "html\js\menu\VanillaUI.layout.js"
+    "html\js\menu\VanillaUI.settings.js"
+    "html\js\menu\VanillaUI.nav.js"
     "html\img\gradient.png"
     "html\img\vuo_logo.svg"
     "html\img\vuo_logo_brave.png"
@@ -288,20 +303,28 @@ for %%F in (
     "resource\LoadingDialogNoBannerSingle.res"
     "resource\LoadingDialogVAC.res"
     "resource\loadingdialogerror.res"
+    "resource\OptionsSubMultiplayer.res"
+    "resource\OptionsSubAudio.res"
+    "resource\OptionsSubVideoAdvancedDlg.res"
+    "resource\optionssubvideothirdpartydlg.res"
+    "resource\optionssubaudiothirdpartydlg.res"
     "resource\fonts\Roboto-Regular.ttf"
     "resource\fonts\Roboto-Medium.ttf"
     "resource\fonts\Roboto-SemiBold.ttf"
     "resource\fonts\tgnormal.ttf"
     "resource\fonts\vuo_barlow.ttf"
     "resource\fonts\vuo_quicksand.ttf"
+    "resource\fonts\vuo_symbols.ttf"
     "lua\menu\loading.lua"
     "lua\menu\errors.lua"
     "lua\menu\mount\vgui\workshop.lua"
     "lua\menu\problems\problems_pnl.lua"
     "lua\menu\openurl.lua"
+    "lua\menu\vuo_skin.lua"
     "lua\autorun\client\spawnmenu_theme.lua"
     "lua\autorun\vuo_livebg.lua"
     "materials\vuo_ui\check.png"
+    "materials\vuo_ui\problems.png"
     "workshop\materials\console\background01.vtf"
     "workshop\materials\console\background01_widescreen.vtf"
     "workshop\materials\console\startup_loading.vtf"
@@ -334,6 +357,7 @@ if "%~1"=="all" (
     call :cleandata "!gmod!\addons\garrysmod" "addons\garrysmod\"
 )
 del /f /q "!gmod!\addons\garrysmod\materials\vuo_ui\check.png" 2>nul
+del /f /q "!gmod!\addons\garrysmod\materials\vuo_ui\problems.png" 2>nul
 for %%D in ("materials\vuo_ui" "materials" "sound") do rd "!gmod!\addons\garrysmod\%%~D" 2>nul
 rd "!gmod!\addons\garrysmod" 2>nul
 exit /b

@@ -1,0 +1,919 @@
+#NavBar
+{
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	backdrop-filter: none !important;
+}
+
+#NavBar .group.center
+{
+	-webkit-box-pack: start !important;
+	justify-content: flex-start !important;
+	margin: 0 !important;
+}
+
+#NavBar .group .button
+{
+	margin-right: 10px;
+}
+
+#NavBar .group.right .button:last-child
+{
+	margin-right: 5px;
+}
+
+#NavBar .button, UL.popup LI
+{
+	background-color: rgba(0, 0, 0, var(--vuo-pop-a)) !important;
+	background-image: none !important;
+	border: 1px solid rgba(255, 255, 255, 0.07) !important;
+	border-radius: 4px !important;
+	color: #eee !important;
+	margin-bottom: 2px !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35),
+		inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+	transition: background-color 0.18s ease,
+		border-color 0.18s ease,
+		box-shadow 0.18s ease,
+		color 0.18s ease,
+		opacity 0.35s ease,
+		transform 0.22s cubic-bezier(0.25, 0.8, 0.3, 1) !important;
+}
+
+#NavBar .button:hover, UL.popup LI:hover
+{
+	opacity: 1 !important;
+	background-color: rgba(var(--vuo-blue-rgb), 0.28) !important;
+	border: 1px solid rgba(var(--vuo-blue-rgb), 0.65) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+	color: #fff !important;
+}
+
+#NavBar .button:active, UL.popup LI:active, .vuo-corner-btn:active
+{
+	opacity: 1 !important;
+	background-color: rgba(var(--vuo-green-rgb), 0.35) !important;
+	border: 1px solid rgba(var(--vuo-green-rgb), 0.80) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+	color: #fff !important;
+}
+
+.vuo-corner-btn, #NavBar .button
+{
+	opacity: 0.7 !important;
+}
+
+@keyframes vuoNavInTop
+{
+	from
+	{
+		filter: opacity(0);
+		transform: translate(var(--vuo-nx, 0px), calc(var(--vuo-ny, 0px) - 12px));
+	}
+}
+
+@keyframes vuoNavInBottom
+{
+	from
+	{
+		filter: opacity(0);
+		transform: translate(var(--vuo-nx, 0px), calc(var(--vuo-ny, 0px) + 12px));
+	}
+}
+
+#NavBar .button,
+#vuo_news_btn,
+#vuo_settings_btn,
+#vuo_music_btn
+{
+	animation: vuoNavInBottom 0.6s cubic-bezier(0.25, 0.8, 0.3, 1) 0.22s backwards;
+}
+
+#vuo_news_btn,
+#vuo_settings_btn,
+#vuo_music_btn,
+#NavBar .button[ng-click="ToggleLanguage()"],
+#NavBar.vuo-cin-nav .button
+{
+	animation-name: vuoNavInTop;
+}
+
+#vuo_news_btn,
+#NavBar #BackToMenu,
+#NavBar .button[ng-click="ToggleGamemodes()"]
+{
+	animation-delay: 0.1s;
+}
+
+#NavBar .button[ng-click="ToggleLanguage()"],
+#NavBar .button[ng-click="ToggleGames()"]
+{
+	animation-delay: 0.16s;
+}
+
+#vuo_music_btn,
+#NavBar .group.center .button
+{
+	animation-delay: 0.28s;
+}
+
+#NavBar .button SPAN, UL.popup LI SPAN, .vuo-corner-btn .vuo-navlabel
+{
+	font-family: var(--vuo-font) !important;
+	font-weight: 500 !important;
+	font-size: 11px !important;
+	color: #eeeeee !important;
+	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.90) !important;
+	letter-spacing: 0.08em !important;
+}
+
+#NavBar .button[ng-click="ToggleLanguage()"] span
+{
+	padding-left: 35px !important;
+}
+
+#NavBar .button.bigicon img, #BackToMenu img
+{
+	width: 16px !important;
+	height: 16px !important;
+	left: 5px !important;
+	top: 5px !important;
+	margin: 7px 0 0 7px !important;
+}
+
+#NavBar .button.bigicon span, #BackToMenu span
+{
+	padding-left: 0 !important;
+}
+
+#BackToMenu span
+{
+	margin-left: 0 !important;
+	top: 13px !important;
+}
+
+#NavBar .button.bigicon, #BackToMenu
+{
+	min-width: 40px !important;
+}
+
+#NavBar .button[ng-click="ToggleGames()"] img, #NavBar .button[ng-click="ToggleProblems()"] img
+{
+	width: 16px !important;
+	height: 16px !important;
+}
+
+#NavBar .button[ng-click="ToggleGames()"] img
+{
+	content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23f0f0f0'/%3E%3Cstop offset='1' stop-color='%23b4b4b4'/%3E%3C/linearGradient%3E%3Cpath d='M9.5 7h13c3.2 0 5 1.8 5.8 5l2.3 10.5c.9 4-3.6 6.3-6.2 3.2L20.6 21h-9.2l-3.8 4.7C5 28.8 .5 26.5 1.4 22.5L3.7 12C4.5 8.8 6.3 7 9.5 7Z' fill='url(%23a)' stroke='%23666' stroke-width='1.4'/%3E%3Cpath d='M10.3 9.8v8M6.3 13.8h8' stroke='%233f9a1c' stroke-width='3'/%3E%3Ccircle cx='19.6' cy='15.8' r='2.3' fill='%232f7fdc'/%3E%3Ccircle cx='24.3' cy='12' r='2.3' fill='%23e0402f'/%3E%3C/svg%3E") !important;
+}
+
+#NavBar .button[ng-click="ToggleProblems()"] img
+{
+	content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2.2 14.4 13.3H1.6Z' fill='%23f2c230' stroke='%23f2c230' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M8 6.2v3.4' stroke='%231b1b1b' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='11.5' r='.85' fill='%231b1b1b'/%3E%3C/svg%3E") !important;
+}
+
+#BackToMenu img
+{
+	content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23c8e63a'/%3E%3Cstop offset='.45' stop-color='%2397cc00'/%3E%3Cstop offset='1' stop-color='%23a4dc00'/%3E%3C/linearGradient%3E%3Cpath d='M1.4 16 7.2 9.7V12.7H30.4V19.3H7.2V22.3Z' fill='url(%23a)' stroke='%234a8f00' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+
+#NavBar .button[ng-click="BackToGame()"] img
+{
+	content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23f0f0f0'/%3E%3Cstop offset='1' stop-color='%23b4b4b4'/%3E%3C/linearGradient%3E%3Cpath d='M9.5 7h13c3.2 0 5 1.8 5.8 5l2.3 10.5c.9 4-3.6 6.3-6.2 3.2L20.6 21h-9.2l-3.8 4.7C5 28.8 .5 26.5 1.4 22.5L3.7 12C4.5 8.8 6.3 7 9.5 7Z' fill='url(%23a)' stroke='%23666' stroke-width='1.4'/%3E%3Cpath d='M10.3 9.8v8M6.3 13.8h8' stroke='%233f9a1c' stroke-width='3'/%3E%3Ccircle cx='19.6' cy='15.8' r='2.3' fill='%232f7fdc'/%3E%3Ccircle cx='24.3' cy='12' r='2.3' fill='%23e0402f'/%3E%3C/svg%3E") !important;
+}
+
+#NavBar .button[ng-click="ToggleServerFavorites( true )"] img
+{
+	content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1.5 19.7 12.3 31.1 12.5 22 19.4 25.3 30.3 16 23.8 6.7 30.3 10 19.4 .9 12.5 12.3 12.3Z' fill='%23ffd800'/%3E%3C/svg%3E") !important;
+}
+
+#NavBar .button[ng-click="ToggleServerFavorites( false )"] img
+{
+	content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1.5 19.7 12.3 31.1 12.5 22 19.4 25.3 30.3 16 23.8 6.7 30.3 10 19.4 .9 12.5 12.3 12.3Z' fill='%23ffd800'/%3E%3Cpath d='M19.3 20.3 27.3 28.3M27.3 20.3 19.3 28.3' stroke='%23ff6a00' stroke-width='4.2'/%3E%3C/svg%3E") !important;
+}
+
+.vuo-navicon
+{
+	display: inline-flex;
+	flex-shrink: 0;
+	width: 16px;
+	height: 16px;
+	background: center / contain no-repeat;
+}
+
+.vuo-navicon-news
+{
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2.2 7.4 26 .6l1.4 1.9 1.9 18L9.6 31.2l-4.1-3.7Z' fill='%23151515'/%3E%3Cpath d='M3.9 8.9 6 8.3 8.7 28.9 7 27.2Z' fill='%23e4e4e4'/%3E%3Cg transform='matrix(.94 -.34 .08 .96 8 9.6)'%3E%3Cpath d='M0 0h20v20H0Z' fill='%23fff'/%3E%3Cpath d='M2.2 7.2V2.8l3 4.4V2.8M9.3 2.8H7.1v4.4h2.2M7.1 5h1.9M10.9 2.8l.9 4.4 1.1-3.3L14 7.2l.9-4.4M18.7 3.1c-1.5-.9-2.7.1-1.9 1.2.6.7 1.7.6 1.9 1.6.1 1.3-1.3 1.7-2.4.9' fill='none' stroke='%23151515' stroke-width='1.1'/%3E%3Cpath d='M2 9.7h16' stroke='%23151515' stroke-width='1.3'/%3E%3Cpath d='M2 12.2h7M11 12.2h7M2 14.3h7M11 14.3h7M2 16.4h7M11 16.4h7' stroke='%237d7d7d' stroke-width='1.1'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.vuo-navicon-settings
+{
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23f4f4f4'/%3E%3Cstop offset='1' stop-color='%23a9a9a9'/%3E%3C/linearGradient%3E%3Cpath d='M13.38 5.73L13.81 1.97L18.19 1.97L18.62 5.73A10.6 10.6 0 0 1 21.41 6.88L21.41 6.88L24.37 4.53L27.47 7.63L25.12 10.59A10.6 10.6 0 0 1 26.27 13.38L26.27 13.38L30.03 13.81L30.03 18.19L26.27 18.62A10.6 10.6 0 0 1 25.12 21.41L25.12 21.41L27.47 24.37L24.37 27.47L21.41 25.12A10.6 10.6 0 0 1 18.62 26.27L18.62 26.27L18.19 30.03L13.81 30.03L13.38 26.27A10.6 10.6 0 0 1 10.59 25.12L10.59 25.12L7.63 27.47L4.53 24.37L6.88 21.41A10.6 10.6 0 0 1 5.73 18.62L5.73 18.62L1.97 18.19L1.97 13.81L5.73 13.38A10.6 10.6 0 0 1 6.88 10.59L6.88 10.59L4.53 7.63L7.63 4.53L10.59 6.88A10.6 10.6 0 0 1 13.38 5.73Z' fill='url(%23a)' stroke='%236b6b6b' stroke-width='1.3' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='6.6' fill='%23bcbcbc'/%3E%3Ccircle cx='16' cy='16' r='4.3' fill='%233a3a3a' stroke='%236b6b6b'/%3E%3C/svg%3E");
+}
+
+.vuo-navicon-music
+{
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23f2f8fd'/%3E%3Cstop offset='.5' stop-color='%23a9cdea'/%3E%3Cstop offset='1' stop-color='%23e6f1fa'/%3E%3C/linearGradient%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23a)' stroke='%235d8fb8' stroke-width='1.4'/%3E%3Cpath d='M16 16 21 3.7A13.3 13.3 0 0 1 27.3 9ZM16 16 11 28.3A13.3 13.3 0 0 1 4.7 23Z' fill='%23fff' fill-opacity='.9'/%3E%3Cpath d='M16 16 4.1 10A13.3 13.3 0 0 1 8.4 5.1ZM16 16 27.9 22A13.3 13.3 0 0 1 23.6 26.9Z' fill='%23c9bfe6' fill-opacity='.7'/%3E%3Ccircle cx='16' cy='16' r='4.8' fill='%23dcebf7' stroke='%235d8fb8'/%3E%3Ccircle cx='16' cy='16' r='2.3' fill='%233a3a3a'/%3E%3C/svg%3E");
+}
+
+.vuo-corner-btn .vuo-navicon
+{
+	position: relative;
+	top: 1px;
+}
+
+.vuo-st-title .vuo-navicon, .vuo-mp-title .vuo-navicon
+{
+	margin-right: 6px;
+	vertical-align: -3px;
+}
+
+#NavBar number
+{
+	background: rgba(32, 40, 70, 0.92) !important;
+	border: 1px solid rgba(255, 255, 255, 0.10) !important;
+	color: #ccc !important;
+	border-radius: 4px !important;
+	transition: opacity 0.14s ease-out;
+}
+
+#NavBar number.vuo-badge-off
+{
+	opacity: 0 !important;
+}
+
+#NavBar number.severity1
+{
+	background: rgba(180, 130, 0, 0.88) !important;
+	color: #ffe082 !important;
+}
+
+#NavBar number.severity2
+{
+	background: rgba(200, 40, 0, 0.88) !important;
+	color: #fff !important;
+}
+
+.vuo-corner-btn,
+#NavBar .button.vuo-corner-btn
+{
+	background: rgba(0, 0, 0, var(--vuo-pop-a)) !important;
+	border: 1px solid rgba(255, 255, 255, 0.07) !important;
+	border-radius: 4px !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+	color: #eee !important;
+	height: 40px !important;
+	box-sizing: border-box !important;
+	transition: background-color 0.18s ease,
+		border-color 0.18s ease,
+		box-shadow 0.18s ease,
+		color 0.18s ease,
+		opacity 0.35s ease,
+		transform 0.22s cubic-bezier(0.25, 0.8, 0.3, 1) !important;
+}
+
+.vuo-corner-btn:hover,
+#NavBar .button.vuo-corner-btn:hover
+{
+	opacity: 1 !important;
+	color: #fff !important;
+	background: rgba(var(--vuo-blue-rgb), 0.28) !important;
+	border-color: rgba(var(--vuo-blue-rgb), 0.65) !important;
+}
+
+.vuo-corner-btn.vuo-btn-active,
+#NavBar .button.vuo-corner-btn.vuo-btn-active,
+#NavBar .button.vuo-btn-active
+{
+	opacity: 1 !important;
+	background: rgba(var(--vuo-green-rgb), 0.28) !important;
+	border-color: rgba(var(--vuo-green-rgb), 0.65) !important;
+	color: #fff !important;
+}
+
+.vuo-corner-btn,
+#NavBar .button
+{
+	transform: translate(var(--vuo-nx, 0px), calc(var(--vuo-ny, 0px) + var(--vuo-idle-n, 0px)));
+}
+
+.vuo-corner-btn:hover:not(.vuo-btn-active),
+#NavBar .button:hover:not(.vuo-btn-active)
+{
+	transform: translate(var(--vuo-nx, 0px), calc(var(--vuo-ny, 0px) - 2px));
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.40),
+		inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+.vuo-corner-btn:hover:active,
+#NavBar .button:hover:active
+{
+	transform: translate(var(--vuo-nx, 0px), var(--vuo-ny, 0px)) scale(0.96);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+	transition-duration: 0.18s, 0.18s, 0.18s, 0.18s, 0.35s, 0.08s !important;
+}
+
+.vuo-corner-btn:hover:active,
+#NavBar .button.vuo-corner-btn:hover:active
+{
+	background: rgba(var(--vuo-green-rgb), 0.35) !important;
+	border-color: rgba(var(--vuo-green-rgb), 0.80) !important;
+}
+
+@keyframes vuoIcoHop
+{
+	0%, 55%, 100%
+	{
+		transform: translateY(0);
+	}
+
+	28%
+	{
+		transform: translateY(-3px);
+	}
+
+	76%
+	{
+		transform: translateY(-1.2px);
+	}
+}
+
+@keyframes vuoIcoTilt
+{
+	0%, 100%
+	{
+		transform: rotate(0deg);
+	}
+
+	25%
+	{
+		transform: rotate(-12deg);
+	}
+
+	55%
+	{
+		transform: rotate(7deg);
+	}
+
+	80%
+	{
+		transform: rotate(-3deg);
+	}
+}
+
+@keyframes vuoIcoShake
+{
+	0%, 100%
+	{
+		transform: translateX(0);
+	}
+
+	20%
+	{
+		transform: translateX(-1.5px);
+	}
+
+	40%
+	{
+		transform: translateX(1.5px);
+	}
+
+	60%
+	{
+		transform: translateX(-1px);
+	}
+
+	80%
+	{
+		transform: translateX(1px);
+	}
+}
+
+@keyframes vuoIcoStar
+{
+	0%
+	{
+		transform: rotate(0deg) scale(1);
+	}
+
+	50%
+	{
+		transform: rotate(36deg) scale(1.18);
+	}
+
+	100%
+	{
+		transform: rotate(72deg) scale(1);
+	}
+}
+
+@keyframes vuoIcoGear
+{
+	from
+	{
+		transform: rotate(0deg);
+	}
+
+	to
+	{
+		transform: rotate(90deg);
+	}
+}
+
+@keyframes vuoIcoPop
+{
+	0%, 100%
+	{
+		transform: scale(1);
+	}
+
+	40%
+	{
+		transform: scale(1.15);
+	}
+}
+
+#vuo_music_btn:hover .vuo-navicon,
+#vuo_music_btn.vuo-ico-play .vuo-navicon
+{
+	animation: vuoIcoHop 0.5s ease-out;
+}
+
+#vuo_news_btn:hover .vuo-navicon,
+#vuo_news_btn.vuo-ico-play .vuo-navicon,
+#NavBar .button[ng-click="ToggleGames()"]:hover img,
+#NavBar .button[ng-click="ToggleGames()"].vuo-ico-play img
+{
+	animation: vuoIcoTilt 0.55s ease-out;
+}
+
+#vuo_settings_btn.vuo-ico-play .vuo-navicon
+{
+	animation: vuoIcoGear 0.9s cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+#NavBar .button[ng-click="ToggleLanguage()"].vuo-ico-play img,
+#NavBar .button[ng-click="ToggleGamemodes()"].vuo-ico-play img
+{
+	animation: vuoIcoPop 0.5s ease-out;
+}
+
+#NavBar .button[ng-click="ToggleProblems()"]:hover img
+{
+	animation: vuoIcoShake 0.4s ease-out;
+}
+
+#NavBar .button[ng-click^="ToggleServerFavorites"]:hover img
+{
+	animation: vuoIcoStar 0.6s ease-out;
+}
+
+#NavBar .button[ng-click="ToggleServerFavorites( false )"]:hover img
+{
+	animation: vuoIcoPop 0.5s ease-out;
+}
+
+#vuo_settings_btn .vuo-navicon,
+#BackToMenu img,
+#NavBar .button[ng-click="BackToGame()"] img,
+#NavBar .button[ng-click="ToggleLanguage()"] img,
+#NavBar .button[ng-click="ToggleGamemodes()"] img,
+#NavBar .button[ng-click^="TogglePopup"] img
+{
+	transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+#vuo_settings_btn:hover .vuo-navicon
+{
+	transform: rotate(90deg);
+	transition-duration: 0.6s;
+}
+
+#BackToMenu:hover img
+{
+	transform: translateX(-2px);
+}
+
+#NavBar .button[ng-click="BackToGame()"]:hover img
+{
+	transform: translateX(2px);
+}
+
+#NavBar .button[ng-click="ToggleLanguage()"]:hover img,
+#NavBar .button[ng-click="ToggleGamemodes()"]:hover img,
+#NavBar .button[ng-click^="TogglePopup"]:hover img
+{
+	transform: scale(1.12);
+}
+
+@keyframes vuoNavEq
+{
+	0%, 100%
+	{
+		transform: scaleY(0.3);
+	}
+
+	50%
+	{
+		transform: scaleY(1);
+	}
+}
+
+#vuo_music_btn .vuo-nav-eq
+{
+	display: none;
+	align-items: flex-end;
+	justify-content: center;
+	gap: 2px;
+	width: 16px;
+	height: 12px;
+	flex-shrink: 0;
+}
+
+#vuo_music_btn .vuo-nav-eq i
+{
+	width: 3px;
+	height: 100%;
+	border-radius: 1px;
+	background: rgba(var(--vuo-green-rgb), 0.95);
+	transform-origin: center bottom;
+	animation: vuoNavEq 0.9s ease-in-out infinite;
+}
+
+#vuo_music_btn .vuo-nav-eq i:nth-child(2)
+{
+	animation-delay: -0.3s;
+}
+
+#vuo_music_btn .vuo-nav-eq i:nth-child(3)
+{
+	animation-delay: -0.6s;
+}
+
+#vuo_music_btn.vuo-playing .vuo-navicon
+{
+	display: none;
+}
+
+#vuo_music_btn.vuo-playing .vuo-nav-eq
+{
+	display: inline-flex;
+}
+
+@keyframes vuoBadgePing
+{
+	0%
+	{
+		transform: scale(1);
+		opacity: 0.85;
+	}
+
+	60%, 100%
+	{
+		transform: scale(1.7);
+		opacity: 0;
+	}
+}
+
+#NavBar number.severity2::after
+{
+	content: '';
+	position: absolute;
+	left: -1px;
+	top: -1px;
+	right: -1px;
+	bottom: -1px;
+	border: 2px solid rgba(255, 64, 0, 0.75);
+	border-radius: 5px;
+	pointer-events: none;
+	animation: vuoBadgePing 2.4s ease-out infinite;
+}
+
+UL.popup LI, UL.popup LI *, UL.popup LI:focus
+{
+	outline: none !important;
+}
+
+UL.popup LI:hover
+{
+	border: 1px solid rgba(var(--vuo-blue-rgb), 0.40) !important;
+	box-shadow: none !important;
+}
+
+UL.language_list, UL.games_list, UL.gamemode_list, .popup
+{
+	background-color: rgba(0, 0, 0, var(--vuo-pop-a)) !important;
+	border: 1px solid rgba(255, 255, 255, 0.05) !important;
+	border-radius: 3px !important;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65) !important;
+}
+
+UL.gamemode_list LI, UL.language_list LI, UL.games_list LI
+{
+	background-color: transparent !important;
+	border: 1px solid transparent !important;
+	border-radius: 3px !important;
+	box-shadow: none !important;
+	color: #eeeeee !important;
+}
+
+UL.gamemode_list LI:hover, UL.language_list LI:hover, UL.games_list LI:hover
+{
+	background-color: rgba(var(--vuo-blue-rgb), 0.16) !important;
+	border-color: transparent !important;
+	box-shadow: none !important;
+}
+
+UL.gamemode_list LI:active, UL.language_list LI:active, UL.games_list LI:active
+{
+	background-color: rgba(var(--vuo-green-rgb), 0.22) !important;
+	border-color: transparent !important;
+	box-shadow: none !important;
+}
+
+UL.language_list LI.vuo-active, UL.language_list LI.vuo-active:hover
+{
+	background-color: rgba(var(--vuo-green-rgb), 0.14) !important;
+}
+
+UL.language_list LI.vuo-active .vuo-langname
+{
+	color: #b6f0d4 !important;
+	font-weight: 600 !important;
+}
+
+UL.games_list LI SPAN
+{
+	color: #ddd !important;
+}
+
+UL.games_list hr
+{
+	height: 1px !important;
+	margin: 6px 8px !important;
+	border: none !important;
+	background: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.vuo-zoom-int img[src*="localization/"]
+{
+	image-rendering: pixelated;
+}
+
+UL.gamemode_list LI, UL.gamemode_list LI *,
+UL.language_list LI, UL.language_list LI *,
+UL.games_list LI, UL.games_list LI *
+{
+	outline: none !important;
+	-webkit-tap-highlight-color: transparent !important;
+}
+
+UL.gamemode_list LI:focus, UL.gamemode_list LI:focus-visible, UL.gamemode_list LI:focus-within, UL.gamemode_list LI:active,
+UL.language_list LI:focus, UL.language_list LI:focus-visible, UL.language_list LI:focus-within, UL.language_list LI:active,
+UL.games_list LI:focus, UL.games_list LI:focus-visible, UL.games_list LI:focus-within, UL.games_list LI:active
+{
+	outline: none !important;
+	box-shadow: none !important;
+	border-color: transparent !important;
+}
+
+UL.gamemode_list LI:hover *,
+UL.language_list LI:hover *,
+UL.games_list LI:hover *
+{
+	outline: none !important;
+	box-shadow: none !important;
+}
+
+UL.gamemode_list LI, UL.language_list LI, UL.games_list LI
+{
+	transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+UL.gamemode_list
+{
+	width: auto !important;
+	min-width: 170px !important;
+	max-width: 340px !important;
+}
+
+UL.language_list
+{
+	right: 100px !important;
+	width: 384px !important;
+	max-width: 384px !important;
+	max-height: 82% !important;
+	overflow-y: auto !important;
+	overflow-x: hidden !important;
+	padding: 6px 6px 8px !important;
+	text-align: left !important;
+	font-size: 0 !important;
+}
+
+UL.language_list LI
+{
+	position: relative !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	box-sizing: border-box !important;
+	width: 50% !important;
+	height: 30px !important;
+	padding: 0 8px 0 14px !important;
+	margin: 0 !important;
+	vertical-align: top !important;
+	white-space: nowrap !important;
+	overflow: hidden !important;
+}
+
+UL.language_list LI IMG
+{
+	position: static !important;
+	left: auto !important;
+	top: auto !important;
+	width: 16px !important;
+	height: 11px !important;
+	margin: 0 8px 0 0 !important;
+	border: 1px solid rgba(255, 255, 255, 0.15) !important;
+	border-radius: 2px !important;
+	flex-shrink: 0 !important;
+}
+
+UL.language_list LI .vuo-langname
+{
+	position: static !important;
+	top: 0 !important;
+	padding: 0 !important;
+	font-size: 12px !important;
+	font-family: var(--vuo-font) !important;
+	font-weight: 500 !important;
+	color: #eeeeee !important;
+	letter-spacing: 0.03em !important;
+	white-space: nowrap !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+}
+
+UL.language_list LI:hover .vuo-langname
+{
+	color: #ffffff !important;
+}
+
+UL.language_list LI
+{
+	animation: vuoMenuFade 0.35s ease-out backwards;
+	animation-delay: calc(var(--vuo-r, 0) * 18ms);
+}
+
+UL.language_list LI.vuo-lang-svg > IMG, #NavBar .button[ng-click="ToggleLanguage()"].vuo-lang-svg > IMG
+{
+	display: none !important;
+}
+
+.vuo-flags
+{
+	display: flex;
+	gap: 3px;
+	flex-shrink: 0;
+}
+
+UL.language_list .vuo-flags IMG, #NavBar .button[ng-click="ToggleLanguage()"] > .vuo-flags IMG
+{
+	position: static !important;
+	display: block !important;
+	width: 20px !important;
+	height: 15px !important;
+	margin: 0 !important;
+	border: 0 !important;
+	border-radius: 2px !important;
+	outline: 1px solid rgba(255, 255, 255, 0.16);
+	outline-offset: -1px;
+	image-rendering: auto !important;
+}
+
+UL.language_list LI .vuo-flags
+{
+	width: 43px;
+	justify-content: flex-end;
+	margin-right: 9px;
+}
+
+UL.language_list .vuo-lang-cur .vuo-flags IMG
+{
+	width: 28px !important;
+	height: 21px !important;
+}
+
+#NavBar .button[ng-click="ToggleLanguage()"] > .vuo-flags
+{
+	position: absolute;
+	left: 13px;
+	top: 14px;
+	gap: 3px;
+	transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+#NavBar .button[ng-click="ToggleLanguage()"]:hover > .vuo-flags
+{
+	transform: scale(1.12);
+}
+
+#NavBar .button[ng-click="ToggleLanguage()"].vuo-ico-play > .vuo-flags
+{
+	animation: vuoIcoPop 0.5s ease-out;
+}
+
+#NavBar .button[ng-click="ToggleLanguage()"] > .vuo-flags IMG
+{
+	width: 16px !important;
+	height: 12px !important;
+	transform: none !important;
+	animation: none !important;
+}
+
+#NavBar .button[ng-click="ToggleLanguage()"].vuo-lang-dual span
+{
+	padding-left: 56px !important;
+}
+
+UL.language_list LI::before
+{
+	content: '';
+	position: absolute;
+	left: 3px;
+	top: 50%;
+	height: 62%;
+	width: 3px;
+	border-radius: 9999px;
+	background: rgb(var(--vuo-blue-rgb));
+	transform: translateY(-50%) scaleY(0);
+	opacity: 0;
+	pointer-events: none;
+	transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease;
+}
+
+body:not(.vuo-hover-nobar):not(.vuo-hover-vanilla) UL.language_list LI:hover,
+body:not(.vuo-hover-nobar):not(.vuo-hover-vanilla) UL.language_list LI:active,
+body:not(.vuo-hover-nobar):not(.vuo-hover-vanilla) UL.language_list LI.vuo-active,
+body:not(.vuo-hover-nobar):not(.vuo-hover-vanilla) UL.language_list LI.vuo-active:hover
+{
+	background-color: transparent !important;
+}
+
+body:not(.vuo-hover-nobar):not(.vuo-hover-vanilla) UL.language_list LI:hover::before,
+body:not(.vuo-hover-nobar):not(.vuo-hover-vanilla) UL.language_list LI.vuo-active::before
+{
+	transform: translateY(-50%) scaleY(1);
+	opacity: 1;
+}
+
+body:not(.vuo-hover-nobar):not(.vuo-hover-vanilla) UL.language_list LI.vuo-active::before,
+body:not(.vuo-hover-nobar):not(.vuo-hover-vanilla) UL.language_list LI:active::before
+{
+	background: rgb(var(--vuo-green-rgb));
+}
+
+.vuo-lang-head
+{
+	padding: 10px 8px 12px 13px;
+	margin: 0 0 6px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+	font-family: var(--vuo-font);
+}
+
+.vuo-lang-cap
+{
+	margin-bottom: 10px;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: rgba(var(--vuo-green-rgb), 0.85);
+	white-space: nowrap;
+}
+
+.vuo-lang-cur
+{
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.vuo-lang-curname
+{
+	font-size: 14px;
+	font-weight: 700;
+	color: #ffffff;
+	letter-spacing: 0.03em;
+	white-space: nowrap;
+}
+
+.vuo-lang-cursub
+{
+	margin-top: 2px;
+	font-size: 10.5px;
+	color: rgba(160,185,225,0.6);
+	letter-spacing: 0.03em;
+	white-space: nowrap;
+}

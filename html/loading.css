@@ -1,241 +1,276 @@
-@font-face {
-    font-family: 'Roboto';
-    src: url('fonts/Roboto-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-    font-stretch: normal;
-}
-@font-face {
-    font-family: 'Roboto';
-    src: url('fonts/Roboto-Medium.ttf') format('truetype');
-    font-weight: 500;
-    font-style: normal;
-    font-stretch: normal;
-}
-@font-face {
-    font-family: 'Roboto';
-    src: url('fonts/Roboto-SemiBold.ttf') format('truetype');
-    font-weight: 600;
-    font-style: normal;
-    font-stretch: normal;
+@font-face
+{
+	font-family: 'Roboto';
+	src: url('fonts/Roboto-Regular.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+	font-stretch: normal;
 }
 
-BODY {
-    overflow: hidden;
-    margin: 0px;
-    background-position: center;
-    background-size: cover;
-    background-color: #000000;
-    font-family: 'Roboto', 'Segoe UI', 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
-    letter-spacing: 0.06em;
-    -webkit-user-select: none;
-    -webkit-font-smoothing: antialiased;
-    color: #d8e8ff;
+@font-face
+{
+	font-family: 'Roboto';
+	src: url('fonts/Roboto-Medium.ttf') format('truetype');
+	font-weight: 500;
+	font-style: normal;
+	font-stretch: normal;
 }
 
-#background {
-    background-image: url('img/bg.png');
-    background-size: 100% 100%;
-    height: 100%;
-}
-body.dark #background {
-    background-image: url('img/bg_dark.png');
-}
-body.dark {
-    color: #d8e8ff;
+@font-face
+{
+	font-family: 'Roboto';
+	src: url('fonts/Roboto-SemiBold.ttf') format('truetype');
+	font-weight: 600;
+	font-style: normal;
+	font-stretch: normal;
 }
 
-#background::after {
-    content: '';
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    background: linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.75) 0%,
-        rgba(0, 0, 0, 0.45) 35%,
-        rgba(0, 0, 0, 0.45) 70%,
-        rgba(0, 0, 0, 0.82) 100%
-    );
-    pointer-events: none;
-    z-index: 0;
+BODY
+{
+	overflow: hidden;
+	margin: 0px;
+	background-position: center;
+	background-size: cover;
+	background-color: #000000;
+	font-family: 'Roboto', 'Segoe UI', 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
+	letter-spacing: 0.06em;
+	-webkit-user-select: none;
+	-webkit-font-smoothing: antialiased;
+	color: #d8e8ff;
 }
 
-#container {
-    position: absolute;
-    text-align: center;
-    left: 50%;
-    top: 35%;
-    margin-top: -120px;
-    margin-left: -150px;
-    width: 300px;
-    z-index: 10;
+#background
+{
+	background-image: url('img/bg.png');
+	background-size: 100% 100%;
+	height: 100%;
 }
 
-#logo {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: 1.25em;
+body.dark #background
+{
+	background-image: url('img/bg_dark.png');
 }
 
-@-webkit-keyframes walk {
-    0%   { -webkit-transform: rotateZ(0deg); }
-    100% { -webkit-transform: rotateZ(360deg); }
-}
-.walk {
-    -webkit-animation: walk 10s linear infinite;
-    text-align: center;
-    background-color: rgba(var(--vuo-a, 17, 148, 240), 0.10);
-    width: 24px;
-    height: 24px;
-    color: rgba(var(--vuo-a, 17, 148, 240), 0.65);
-    font-size: 16px;
-    font-family: arial, sans-serif;
-    font-weight: bold;
-    border-radius: 4px;
-    display: inline-block;
-    border: 1px solid rgba(var(--vuo-a, 17, 148, 240), 0.30);
+body.dark
+{
+	color: #d8e8ff;
 }
 
-.server_info {
-    position: absolute;
-    top: calc(16px + (var(--vuo-vh, 1vh) * 100 - 32px) * var(--ld-iy, 0));
-    left: 16px;
-    display: inline-flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 0;
-
-    background: rgba(0, 0, 0, 0.70);
-    border: 1px solid transparent;
-    border-radius: 5px;
-    padding: 0;
-    visibility: hidden;
-    white-space: nowrap;
-    box-sizing: border-box;
-    transform: translateY(calc(-100% * var(--ld-iy, 0) * var(--ld-info, 1))) scale(var(--ld-info, 1));
-    transform-origin: top left;
-    z-index: 10;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-    overflow: hidden;
-}
-.server_info.visible {
-    visibility: visible;
+#background::after
+{
+	content: '';
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	background: linear-gradient( to bottom, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.45) 35%, rgba(0, 0, 0, 0.45) 70%, rgba(0, 0, 0, 0.82) 100% );
+	pointer-events: none;
+	z-index: 0;
 }
 
-#mapimg {
-    width: 58px;
-    height: 58px;
-    margin: 7px;
-    flex-shrink: 0;
-    border-radius: 3px;
-    border: none;
-    background: rgba(255, 255, 255, 0.08);
-    object-fit: cover;
-    display: block;
-}
-#mapimg.nothumb {
-    object-position: -999px 0;
-    background: rgba(255, 255, 255, 0.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg opacity='.5' fill='none' stroke='%23fff' stroke-width='1.3' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3.5 8h3.4l1.6-2.4h7L17.1 8h3.4v11h-17z'/%3E%3Ccircle cx='12' cy='13.2' r='3.3'/%3E%3Cpath d='M4 3.5 20.5 21'/%3E%3C/g%3E%3C/svg%3E") center / 32px no-repeat;
+#container
+{
+	position: absolute;
+	text-align: center;
+	left: 50%;
+	top: 35%;
+	margin-top: -120px;
+	margin-left: -150px;
+	width: 300px;
+	z-index: 10;
 }
 
-.server_info .text {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 0 18px 0 6px;
-    gap: 3px;
+#logo
+{
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+	margin-bottom: 1.25em;
 }
 
-#serverName {
-    font-size: 14px;
-    font-weight: 500;
-    color: #eef1f6;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.50);
-    letter-spacing: 0.05em;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    max-width: 340px;
-    margin: 0;
+@-webkit-keyframes walk
+{
+	0%
+	{
+		-webkit-transform: rotateZ(0deg);
+	}
+
+	100%
+	{
+		-webkit-transform: rotateZ(360deg);
+	}
 }
 
-#serverMap {
-    font-size: 12px;
-    font-weight: 400;
-    color: #b9c1cd;
-    letter-spacing: 0.05em;
-    margin: 0;
+.walk
+{
+	-webkit-animation: walk 10s linear infinite;
+	text-align: center;
+	background-color: rgba(var(--vuo-a, 17, 148, 240), 0.10);
+	width: 24px;
+	height: 24px;
+	color: rgba(var(--vuo-a, 17, 148, 240), 0.65);
+	font-size: 16px;
+	font-family: arial, sans-serif;
+	font-weight: bold;
+	border-radius: 4px;
+	display: inline-block;
+	border: 1px solid rgba(var(--vuo-a, 17, 148, 240), 0.30);
 }
 
-#serverGamemode {
-    font-size: 11px;
-    font-weight: 500;
-    color: rgb(var(--vuo-a, 17, 148, 240));
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin: 0;
+.server_info
+{
+	position: absolute;
+	top: calc(16px + (var(--vuo-vh, 1vh) * 100 - 32px) * var(--ld-iy, 0));
+	left: 16px;
+	display: inline-flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 0;
+	background: var(--ld-bg, rgba(25, 25, 25, 0.80));
+	border: 1px solid transparent;
+	border-radius: 5px;
+	padding: 0;
+	visibility: hidden;
+	white-space: nowrap;
+	box-sizing: border-box;
+	transform: translateY(calc(-100% * var(--ld-iy, 0) * var(--ld-info, 1))) scale(var(--ld-info, 1));
+	transform-origin: top left;
+	z-index: 10;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+	overflow: hidden;
 }
 
-#spambox {
-    position: absolute;
-    bottom: 50px;
-    right: 20px;
-    float: right;
-    overflow: hidden;
-    max-height: 200px;
-    color: rgba(160, 185, 225, 0.30);
-    font-size: 11px;
-    text-align: right;
-    z-index: 10;
+.server_info.visible
+{
+	visibility: visible;
 }
 
-.progressbar {
-    margin: 0 auto;
-    width: 220px;
-    border-radius: 9999px;
-    text-align: left;
-    padding: 1px;
-    background-color: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(var(--vuo-a, 17, 148, 240), 0.20);
-    float: right;
-    overflow: hidden;
-}
-.progressbar .inner {
-    border-radius: 9999px;
-    background-color: rgba(var(--vuo-a, 17, 148, 240), 0.90);
-    background-image: none;
-    width: 0.2%;
-    height: 4px;
+#mapimg
+{
+	width: 58px;
+	height: 58px;
+	margin: 7px;
+	flex-shrink: 0;
+	border-radius: 3px;
+	border: none;
+	background: rgba(255, 255, 255, 0.08);
+	object-fit: cover;
+	display: block;
 }
 
-#progress_text {
-    position: absolute;
-    width: 500px;
-    right: 170px;
-    bottom: 0px;
-    margin: 0 auto;
-    text-align: right;
-    font-size: 11px;
-    color: rgba(160, 185, 225, 0.40);
-    letter-spacing: 0px;
-    text-shadow: none;
-    overflow: hidden;
-    white-space: nowrap;
-    z-index: 10;
+#mapimg.nothumb
+{
+	object-position: -999px 0;
+	background: rgba(255, 255, 255, 0.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg opacity='.5' fill='none' stroke='%23fff' stroke-width='1.3' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3.5 8h3.4l1.6-2.4h7L17.1 8h3.4v11h-17z'/%3E%3Ccircle cx='12' cy='13.2' r='3.3'/%3E%3Cpath d='M4 3.5 20.5 21'/%3E%3C/g%3E%3C/svg%3E") center / 32px no-repeat;
+}
+
+.server_info .text
+{
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 0 18px 0 6px;
+	gap: 3px;
+}
+
+#serverName
+{
+	font-size: 14px;
+	font-weight: 500;
+	color: #eef1f6;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.50);
+	letter-spacing: 0.05em;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	max-width: 340px;
+	margin: 0;
+}
+
+#serverMap
+{
+	font-size: 12px;
+	font-weight: 400;
+	color: #b9c1cd;
+	letter-spacing: 0.05em;
+	margin: 0;
+}
+
+#serverGamemode
+{
+	font-size: 11px;
+	font-weight: 500;
+	color: rgb(var(--vuo-a, 17, 148, 240));
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	margin: 0;
+}
+
+#spambox
+{
+	position: absolute;
+	bottom: 50px;
+	right: 20px;
+	float: right;
+	overflow: hidden;
+	max-height: 200px;
+	color: rgba(160, 185, 225, 0.30);
+	font-size: 11px;
+	text-align: right;
+	z-index: 10;
+}
+
+.progressbar
+{
+	margin: 0 auto;
+	width: 220px;
+	border-radius: 9999px;
+	text-align: left;
+	padding: 1px;
+	background-color: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(var(--vuo-a, 17, 148, 240), 0.20);
+	float: right;
+	overflow: hidden;
+}
+
+.progressbar .inner
+{
+	border-radius: 9999px;
+	background-color: rgba(var(--vuo-a, 17, 148, 240), 0.90);
+	background-image: none;
+	width: 0.2%;
+	height: 4px;
+}
+
+#progress_text
+{
+	position: absolute;
+	width: 500px;
+	right: 170px;
+	bottom: 0px;
+	margin: 0 auto;
+	text-align: right;
+	font-size: 11px;
+	color: rgba(160, 185, 225, 0.40);
+	letter-spacing: 0px;
+	text-shadow: none;
+	overflow: hidden;
+	white-space: nowrap;
+	z-index: 10;
 }
 
 #container,
 .server_info,
 #spambox,
-#nf_loading {
-    transition: opacity 0.2s ease;
+#vuo_loading
+{
+	transition: opacity 0.2s ease;
 }
+
 html:not(.vuo-ld-on) #container,
 html:not(.vuo-ld-on) .server_info,
 html:not(.vuo-ld-on) #spambox,
-html:not(.vuo-ld-on) #nf_loading {
-    opacity: 0;
+html:not(.vuo-ld-on) #vuo_loading
+{
+	opacity: 0;
 }

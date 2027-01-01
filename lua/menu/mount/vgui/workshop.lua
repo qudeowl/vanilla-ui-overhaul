@@ -2,28 +2,36 @@ PANEL.Base = "DPanel"
 
 local pnlRocket = vgui.RegisterFile( "addon_rocket.lua" )
 
-local function wsSettings()
-	local raw = cookie and cookie.GetString( "vuo_settings" )
-	if ( !isstring( raw ) or raw == "" ) then
-		local ok, legacy = pcall( file.Read, "vuo_settings.txt", "DATA" )
-		raw = ( ok and isstring( legacy ) and legacy != "" ) and legacy or nil
-	end
-	return raw and util.JSONToTable( raw ) or {}
+local function GetSettings()
+
+	local raw = cookie.GetString( "vuo_settings" )
+	if ( !raw or raw == "" ) then raw = file.Read( "vuo_settings.txt", "DATA" ) end
+
+	local cfg = raw and util.JSONToTable( raw )
+
+	return istable( cfg ) and cfg or {}
+
 end
 
-local function wsColor( str, r, g, b )
+local function ParseColor( str, r, g, b )
+
 	if ( isstring( str ) ) then
 		local cr, cg, cb = string.match( str, "(%d+)%s*,%s*(%d+)%s*,%s*(%d+)" )
 		if ( cr and cg and cb ) then return tonumber( cr ), tonumber( cg ), tonumber( cb ) end
 	end
+
 	return r, g, b
+
 end
 
-local wsFont = "Helvetica"
-if ( system and system.IsLinux and system.IsLinux() ) then
+local wsFont
+
+if ( system.IsLinux() ) then
 	wsFont = "DejaVu Sans"
-elseif ( system and system.IsWindows and system.IsWindows() ) then
+elseif ( system.IsWindows() ) then
 	wsFont = "Tahoma"
+else
+	wsFont = "Helvetica"
 end
 
 surface.CreateFont( "WorkshopLarge", {
@@ -31,7 +39,7 @@ surface.CreateFont( "WorkshopLarge", {
 	size		= 19,
 	antialias	= true,
 	weight		= 800
-})
+} )
 
 local cornerRadius = 4
 local cornerPixels = {}
@@ -77,9 +85,9 @@ AccessorFunc( PANEL, "m_bDrawProgress", "DrawProgress", FORCE_BOOL )
 
 function PANEL:Init()
 
-	local cfg = wsSettings()
-	local pr, pg, pb = wsColor( cfg.accentBlue, 17, 148, 240 )
-	local sr, sg, sb = wsColor( cfg.accentGreen, 60, 200, 140 )
+	local cfg = GetSettings()
+	local pr, pg, pb = ParseColor( cfg.accentBlue, 17, 148, 240 )
+	local sr, sg, sb = ParseColor( cfg.accentGreen, 60, 200, 140 )
 
 	local fontLarge, fontSmall = "WorkshopLarge", "DermaDefault"
 

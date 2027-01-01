@@ -3,13 +3,14 @@ if ( SERVER ) then
 
 	hook.Add( "Initialize", "VUO_LiveBG", function()
 		local cv = GetConVar( "vuo_livebg_map" )
-		if ( not cv or cv:GetString() == "" or cv:GetString() ~= game.GetMap() ) then return end
+		if ( !cv or cv:GetString() == "" or cv:GetString() != game.GetMap() ) then return end
 
 		SetGlobalBool( "VUO_LiveBG", true )
 		hook.Add( "PlayerLoadout", "VUO_LiveBG", function() return true end )
 		hook.Add( "PlayerSpawn", "VUO_LiveBG", function( ply )
 			timer.Simple( 0, function()
-				if ( not IsValid( ply ) ) then return end
+				if ( !IsValid( ply ) ) then return end
+
 				ply:StripWeapons()
 				ply:Lock()
 				ply:SetNoDraw( true )
@@ -23,8 +24,10 @@ end
 
 local live = false
 
-local function vuoLive()
+local function EnableLiveBG()
+
 	if ( live ) then return end
+
 	live = true
 
 	hook.Add( "HUDShouldDraw", "VUO_LiveBG", function() return false end )
@@ -36,12 +39,14 @@ local function vuoLive()
 		GAMEMODE.AddHint = function() end
 		GAMEMODE.AddNotify = function() end
 	end
+
 	notification.AddLegacy = function() end
 	notification.AddProgress = function() end
 
 	local base
 	hook.Add( "CalcView", "VUO_LiveBG", function( ply, pos, ang, fov )
-		if ( ply:GetViewEntity() ~= ply ) then return end
+		if ( ply:GetViewEntity() != ply ) then return end
+
 		base = base or { pos = pos + Vector( 0, 0, 40 ), yaw = ang.y }
 		local t = RealTime()
 		return {
@@ -51,16 +56,18 @@ local function vuoLive()
 			drawviewer = false
 		}
 	end )
+
 end
 
 hook.Add( "Initialize", "VUO_LiveBG", function()
 	local cv = GetConVar( "vuo_livebg_map" )
-	if ( cv and cv:GetString() ~= "" and cv:GetString() == game.GetMap() ) then vuoLive() end
+	if ( cv and cv:GetString() != "" and cv:GetString() == game.GetMap() ) then EnableLiveBG() end
 end )
 
 hook.Add( "InitPostEntity", "VUO_LiveBG", function()
-	if ( GetGlobalBool( "VUO_LiveBG" ) ) then return vuoLive() end
+	if ( GetGlobalBool( "VUO_LiveBG" ) ) then return EnableLiveBG() end
+
 	timer.Simple( 1, function()
-		if ( GetGlobalBool( "VUO_LiveBG" ) ) then vuoLive() end
+		if ( GetGlobalBool( "VUO_LiveBG" ) ) then EnableLiveBG() end
 	end )
 end )

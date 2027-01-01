@@ -86,12 +86,10 @@ hook.Add( "DrawOverlay", "MenuDrawLuaErrors", function()
 
 		if ( v.last > Recent ) then
 			local alpha = ( v.last - Recent ) * 180
-			if v.iserr then
-
+			if ( v.iserr ) then
 				surface.SetDrawColor( 255, 200, 0, alpha )
 				surface.DrawRect( v.x, v.y, 3, height )
 			else
-
 				surface.SetDrawColor( 17, 148, 240, alpha )
 				surface.DrawRect( v.x, v.y, 3, height )
 			end
@@ -107,6 +105,7 @@ hook.Add( "DrawOverlay", "MenuDrawLuaErrors", function()
 		else
 			surface.SetMaterial( matInfo )
 		end
+
 		surface.DrawTexturedRect( v.x + 10, v.y + 7, 16, 16 )
 
 		v.y = idealy

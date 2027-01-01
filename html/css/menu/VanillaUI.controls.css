@@ -1,0 +1,342 @@
+#vuo_ld_preview
+{
+	position: fixed !important;
+	top: calc(28px + (var(--vuo-vh, 1vh) * 100 - 56px) * var(--ld-y, 1)) !important;
+	bottom: auto !important;
+	right: 24px !important;
+	left: auto !important;
+	z-index: 10000 !important;
+	box-sizing: border-box !important;
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	gap: 12px !important;
+	padding: 14px 16px 12px 16px !important;
+	background: var(--ld-bg, rgba(25, 25, 25, 0.80)) !important;
+	border: 1px solid transparent !important;
+	border-radius: 5px !important;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+	font-family: var(--vuo-font) !important;
+	letter-spacing: 0.06em !important;
+	pointer-events: none !important;
+	opacity: 0 !important;
+	transform: translateY(calc(-100% * var(--ld-y, 1) + 6px)) !important;
+	transition: opacity 0.18s ease, transform 0.18s ease, top 0.18s ease !important;
+}
+
+#vuo_ld_preview.vuo-open
+{
+	opacity: 1 !important;
+	transform: translateY(calc(-100% * var(--ld-y, 1))) !important;
+}
+
+#vuo_ld_preview[data-pos="left"]
+{
+	left: 24px !important;
+	right: auto !important;
+}
+
+#vuo_ld_preview[data-pos="center"]
+{
+	left: 50% !important;
+	right: auto !important;
+	transform: translate(-50%, calc(-100% * var(--ld-y, 1) + 6px)) !important;
+}
+
+#vuo_ld_preview[data-pos="center"].vuo-open
+{
+	transform: translate(-50%, calc(-100% * var(--ld-y, 1))) !important;
+}
+
+.vuo-ldp-info
+{
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: var(--ld-w, 280px);
+}
+
+.vuo-ldp-status
+{
+	font-size: var(--ld-text, 13px);
+	font-weight: 500;
+	color: #eef1f6;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.50);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	line-height: 1.4;
+}
+
+.vuo-ldp-track
+{
+	width: 100%;
+	height: var(--ld-bar, 7px);
+	background: rgba(255, 255, 255, 0.12);
+	border-radius: 9999px;
+	overflow: hidden;
+}
+
+.vuo-ldp-fill
+{
+	height: 100%;
+	width: 65%;
+	border-radius: 9999px;
+	background: rgba(var(--vuo-blue-rgb), 0.95);
+}
+
+#vuo_ld_preview[data-style="square"] .vuo-ldp-track, #vuo_ld_preview[data-style="square"] .vuo-ldp-fill,
+#vuo_ld_preview[data-style="blocks"] .vuo-ldp-track, #vuo_ld_preview[data-style="blocks"] .vuo-ldp-fill
+{
+	border-radius: 0;
+}
+
+#vuo_ld_preview[data-style="blocks"] .vuo-ldp-track
+{
+	width: calc(100% + 3px);
+	-webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 3px), transparent calc(100% - 3px));
+	-webkit-mask-size: calc(var(--ld-bar, 7px) * 1.6 + 3px) 100%;
+	-webkit-mask-repeat: round;
+}
+
+#vuo_ld_preview[data-style="square"], #vuo_ld_preview[data-style="blocks"], #vuo_ld_preview[data-style="square"] .vuo-ldp-cancel,
+#vuo_ld_preview[data-style="blocks"] .vuo-ldp-cancel
+{
+	border-radius: 0 !important;
+}
+
+#vuo_ldi_preview[data-corner="square"], #vuo_ldi_preview[data-corner="square"] .vuo-ldi-map
+{
+	border-radius: 0 !important;
+}
+
+.vuo-ldp-cancel
+{
+	font-size: calc(var(--ld-text, 13px) * 0.77);
+	width: 6.6em;
+	height: 2.2em;
+	flex-shrink: 0;
+	font-weight: 500;
+	color: #e4e8ef;
+	border-radius: 4px;
+	border: 1px solid transparent;
+	background: rgba(255, 255, 255, 0.10);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+#vuo_ldi_preview
+{
+	position: fixed !important;
+	top: calc(16px + (var(--vuo-vh, 1vh) * 100 - 32px) * var(--ld-iy, 0)) !important;
+	left: 16px !important;
+	right: auto !important;
+	z-index: 10000 !important;
+	box-sizing: border-box !important;
+	display: inline-flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	background: var(--ld-bg, rgba(25, 25, 25, 0.80)) !important;
+	border: 1px solid transparent !important;
+	border-radius: 5px !important;
+	overflow: hidden !important;
+	white-space: nowrap !important;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+	font-family: var(--vuo-font) !important;
+	pointer-events: none !important;
+	opacity: 0 !important;
+	transform: translateY(calc(-100% * var(--ld-iy, 0) * var(--ld-info, 1))) scale(var(--ld-info, 1)) !important;
+	transform-origin: top left !important;
+	transition: opacity 0.18s ease !important;
+}
+
+#vuo_ldi_preview.vuo-open
+{
+	opacity: 1 !important;
+}
+
+#vuo_ldi_preview[data-pos="center"]
+{
+	left: 50% !important;
+	transform: translateX(-50%) translateY(calc(-100% * var(--ld-iy, 0) * var(--ld-info, 1))) scale(var(--ld-info, 1)) !important;
+	transform-origin: top center !important;
+}
+
+#vuo_ldi_preview[data-pos="right"]
+{
+	left: auto !important;
+	right: 16px !important;
+	transform-origin: top right !important;
+}
+
+.vuo-ldi-map
+{
+	width: 58px;
+	height: 58px;
+	margin: 7px;
+	flex-shrink: 0;
+	border-radius: 3px;
+	background: url('asset://mapimage/gm_construct') center / cover no-repeat, rgba(255, 255, 255, 0.08);
+}
+
+.vuo-ldi-text
+{
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 0 18px 0 6px;
+	gap: 3px;
+}
+
+.vuo-ldi-name
+{
+	font-size: 14px;
+	font-weight: 500;
+	color: #eef1f6;
+	letter-spacing: 0.05em;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.50);
+}
+
+.vuo-ldi-mapname
+{
+	font-size: 12px;
+	color: #b9c1cd;
+	letter-spacing: 0.05em;
+}
+
+.vuo-ldi-gm
+{
+	font-size: 11px;
+	font-weight: 500;
+	color: rgb(var(--vuo-blue-rgb));
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+input[type="checkbox"]
+{
+	-webkit-appearance: none !important;
+	box-sizing: border-box !important;
+	background-color: rgba(0, 0, 0, 0.55) !important;
+	border: 1.5px solid rgba(255, 255, 255, 0.38) !important;
+	border-radius: 3px !important;
+	width: 14px !important;
+	height: 14px !important;
+	margin: 3px 3px 0px 4px !important;
+	cursor: pointer !important;
+	vertical-align: middle !important;
+	background-image: none !important;
+	background-repeat: no-repeat !important;
+	background-position: center !important;
+	background-size: 0 0 !important;
+	position: relative !important;
+	transition: background-color 0.15s ease, border-color 0.15s ease, background-size 0.15s ease !important;
+}
+
+input[type="checkbox"]:hover
+{
+	border-color: rgba(var(--vuo-blue-rgb, 17, 148, 240), 0.90) !important;
+	background-color: rgba(var(--vuo-blue-rgb, 17, 148, 240), 0.12) !important;
+}
+
+input[type="checkbox"]:checked
+{
+	background-color: rgb(var(--vuo-green-rgb, 60, 200, 140)) !important;
+	border-color: rgb(var(--vuo-green-rgb, 60, 200, 140)) !important;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23262626' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.6 8.4l2.9 2.9 5.9-6.6'/%3E%3C/svg%3E") !important;
+	background-size: 12px 12px !important;
+}
+
+input[type="checkbox"]:checked:hover
+{
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23262626' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.6 8.4l2.9 2.9 5.9-6.6'/%3E%3C/svg%3E"),
+		linear-gradient(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.18)) !important;
+	background-size: 12px 12px, 100% 100% !important;
+}
+
+input[type="checkbox"]:disabled
+{
+	cursor: default !important;
+	opacity: 0.45 !important;
+}
+
+input[type="radio"]
+{
+	-webkit-appearance: none !important;
+	box-sizing: border-box !important;
+	background-color: rgba(0, 0, 0, 0.55) !important;
+	border: 1.5px solid rgba(255, 255, 255, 0.38) !important;
+	border-radius: 50% !important;
+	width: 14px !important;
+	height: 14px !important;
+	margin: 3px 3px 0px 5px !important;
+	cursor: pointer !important;
+	vertical-align: middle !important;
+	background-repeat: no-repeat !important;
+	background-position: center !important;
+	background-size: 100% !important;
+	transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+input[type="radio"]:hover
+{
+	border-color: rgba(var(--vuo-blue-rgb, 17, 148, 240), 0.90) !important;
+	background-color: rgba(var(--vuo-blue-rgb, 17, 148, 240), 0.12) !important;
+}
+
+input[type="radio"]:checked
+{
+	border-color: rgb(var(--vuo-green-rgb, 60, 200, 140)) !important;
+	background-color: rgba(0, 0, 0, 0.55) !important;
+	background-image: radial-gradient(circle, rgb(var(--vuo-green-rgb, 60, 200, 140)) 0 3.2px, transparent 3.8px) !important;
+}
+
+input[type="radio"]:checked:hover
+{
+	background-image: radial-gradient(circle, rgba(255, 255, 255, 0.30) 0 3.2px, transparent 3.8px),
+		radial-gradient(circle, rgb(var(--vuo-green-rgb, 60, 200, 140)) 0 3.2px, transparent 3.8px) !important;
+}
+
+input[type="radio"]:disabled
+{
+	cursor: default !important;
+	opacity: 0.45 !important;
+}
+
+html body INPUT.search_bar.search_bar.search_bar
+{
+	padding-right: 24px !important;
+}
+
+html body INPUT.search_bar.search_bar.search_bar:not(:placeholder-shown),
+html body INPUT.search.search.search:not(:placeholder-shown),
+html body INPUT.gm_search.gm_search.gm_search:not(:placeholder-shown),
+html body INPUT.searchbox.searchbox.searchbox:not(:placeholder-shown),
+html body INPUT#vuo_mp_search:not(:placeholder-shown),
+html body INPUT#vuo_st_search:not(:placeholder-shown)
+{
+	padding-right: 24px !important;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 4l8 8M12 4l-8 8'/%3E%3C/svg%3E") !important;
+	background-repeat: no-repeat !important;
+	background-position: right 7px center !important;
+	background-size: 12px 12px !important;
+}
+
+html body INPUT#vuo_mp_search:not(:placeholder-shown),
+html body INPUT#vuo_st_search:not(:placeholder-shown)
+{
+	padding-right: 18px !important;
+	background-position: right 0 center !important;
+}
+
+html body INPUT.search_bar.search_bar.search_bar.vuo-qx:not(:placeholder-shown),
+html body INPUT.search.search.search.vuo-qx:not(:placeholder-shown),
+html body INPUT.gm_search.gm_search.gm_search.vuo-qx:not(:placeholder-shown),
+html body INPUT.searchbox.searchbox.searchbox.vuo-qx:not(:placeholder-shown),
+html body INPUT#vuo_mp_search.vuo-qx:not(:placeholder-shown),
+html body INPUT#vuo_st_search.vuo-qx:not(:placeholder-shown)
+{
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-opacity='0.95' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 4l8 8M12 4l-8 8'/%3E%3C/svg%3E") !important;
+	cursor: pointer !important;
+}

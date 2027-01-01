@@ -1,0 +1,1107 @@
+.btn-primary, DIV.installgamemode,
+DIV.page BUTTON:not(.btn-primary-disabled)
+{
+	background-image: none !important;
+	background-color: rgba(0, 0, 0, 0.68) !important;
+	border: 1px solid rgba(255, 255, 255, 0.10) !important;
+	border-radius: 6px !important;
+	color: #fff !important;
+	font-family: var(--vuo-font) !important;
+	font-weight: 500 !important;
+	font-style: normal !important;
+	letter-spacing: 0.05em !important;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.80) !important;
+	text-align: center !important;
+	outline: none !important;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+	transition: background-color 0.15s ease,
+		border-color 0.15s ease,
+		box-shadow 0.15s ease,
+		transform 0.15s ease !important;
+}
+
+DIV.installgamemode
+{
+	background-color: rgba(255, 255, 255, 0.08) !important;
+	border-color: transparent !important;
+	border-radius: 4px !important;
+	box-shadow: none !important;
+	top: 6px !important;
+	height: auto !important;
+	padding: 5px 12px !important;
+	font-size: 14px !important;
+	line-height: 16px !important;
+}
+
+@keyframes vuoIcoDrop
+{
+	0%, 55%, 100%
+	{
+		transform: translateY(0);
+	}
+
+	28%
+	{
+		transform: translateY(2px);
+	}
+
+	76%
+	{
+		transform: translateY(0.8px);
+	}
+}
+
+DIV.installgamemode::before
+{
+	content: '';
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	margin-right: 7px;
+	vertical-align: -2px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23eeeeee' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.5v7.2M4.9 6.9 8 10l3.1-3.1M2.8 11.2v1.3a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1v-1.3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+DIV.installgamemode:hover::before
+{
+	animation: vuoIcoDrop 0.5s ease-out;
+}
+
+.btn-primary:hover, DIV.installgamemode:hover,
+DIV.page BUTTON:not(.btn-primary-disabled):hover
+{
+	background-color: rgba(var(--vuo-blue-rgb), 0.35) !important;
+	border-color: rgba(var(--vuo-blue-rgb), 0.90) !important;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+	transform: translateY(-1px) !important;
+}
+
+.btn-primary:active, DIV.installgamemode:active,
+DIV.page BUTTON:not(.btn-primary-disabled):active
+{
+	background-color: rgba(var(--vuo-green-rgb), 0.42) !important;
+	border-color: rgb(var(--vuo-green-rgb)) !important;
+	transform: translateY(0) !important;
+}
+
+.btn-primary-disabled
+{
+	background-image: none !important;
+	background-color: rgba(0, 0, 0, 0.52) !important;
+	border: 1px solid rgba(255, 255, 255, 0.08) !important;
+	border-radius: 6px !important;
+	color: #777 !important;
+	text-align: center !important;
+}
+
+.btn-primary,
+DIV.page BUTTON.btn-primary
+{
+	background-color: rgba(255, 255, 255, 0.08) !important;
+	border: 1px solid rgba(255, 255, 255, 0.16) !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+}
+
+.btn-primary:hover,
+DIV.page BUTTON.btn-primary:hover
+{
+	background-color: rgba(var(--vuo-blue-rgb), 0.28) !important;
+	border-color: rgba(var(--vuo-blue-rgb), 0.65) !important;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.40) !important;
+	transform: translateY(-1px) !important;
+}
+
+.btn-primary:active,
+DIV.page BUTTON.btn-primary:active
+{
+	background-color: rgba(var(--vuo-green-rgb), 0.35) !important;
+	border-color: rgba(var(--vuo-green-rgb), 0.80) !important;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35) !important;
+	transform: translateY(0) !important;
+}
+
+DIV.page BUTTON.btn-primary-disabled,
+DIV.page BUTTON.btn-primary-disabled:hover,
+DIV.page BUTTON.btn-primary-disabled:active
+{
+	background-color: rgba(0, 0, 0, 0.52) !important;
+	border: 1px solid rgba(255, 255, 255, 0.08) !important;
+	color: rgba(200, 210, 225, 0.45) !important;
+	text-shadow: none !important;
+	box-shadow: none !important;
+	transform: none !important;
+	cursor: default !important;
+}
+
+SPAN.installgamemode
+{
+	background: rgba(255, 255, 255, 0.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23eeeeee' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.5v7.2M4.9 6.9 8 10l3.1-3.1M2.8 11.2v1.3a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1v-1.3'/%3E%3C/svg%3E") center / 16px no-repeat !important;
+	transition: background-color 0.15s ease !important;
+}
+
+SPAN.installgamemode:hover
+{
+	background-color: rgba(var(--vuo-blue-rgb), 0.55) !important;
+}
+
+.gamemode .stats
+{
+	left: 40px !important;
+}
+
+A.bglink
+{
+	background-color: rgba(255, 255, 255, 0.08) !important;
+	border: 1px solid transparent !important;
+	border-radius: 4px !important;
+	color: #fff !important;
+	letter-spacing: 0.05em !important;
+	box-shadow: none !important;
+	transition: background-color 0.18s ease,
+		border-color 0.18s ease,
+		box-shadow 0.18s ease,
+		transform 0.22s cubic-bezier(0.25, 0.8, 0.3, 1) !important;
+}
+
+A.bglink:hover
+{
+	background-color: rgba(var(--vuo-blue-rgb), 0.28) !important;
+	border-color: rgba(var(--vuo-blue-rgb), 0.65) !important;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.40),
+		inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+	transform: translateY(-2px);
+}
+
+A.bglink:hover:active
+{
+	background-color: rgba(var(--vuo-green-rgb), 0.35) !important;
+	border-color: rgba(var(--vuo-green-rgb), 0.80) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+	transform: scale(0.96);
+	transition-duration: 0.18s, 0.18s, 0.18s, 0.08s !important;
+}
+
+A.bglink img
+{
+	transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+A.bglink:hover img
+{
+	transform: translateX(-2px);
+}
+
+workshopicon
+{
+	position: relative !important;
+	border: 1px solid rgba(255, 255, 255, 0.05) !important;
+	border-radius: 3px !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.42) !important;
+	background-color: rgba(0, 0, 0, 0.65) !important;
+	-webkit-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.42) !important;
+}
+
+workshopicon input[type="checkbox"].checkbox
+{
+	position: absolute !important;
+	top: 4px !important;
+	right: 6px !important;
+	left: auto !important;
+	margin: 0 !important;
+}
+
+workshopicon:hover
+{
+	border-color: rgba(255, 255, 255, 0.22) !important;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+}
+
+workshopicon name label
+{
+	padding-left: 8px !important;
+}
+
+workshopicon.disabled preview img
+{
+	-webkit-filter: grayscale(1) !important;
+	filter: grayscale(1) !important;
+}
+
+body:not(.vuo-hover-vanilla) workshopicon
+{
+	transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+body:not(.vuo-hover-vanilla) workshopicon preview img
+{
+	transition: transform 0.22s ease !important;
+}
+
+body:not(.vuo-hover-vanilla) workshopicon:hover
+{
+	transform: translateY(-3px) !important;
+	border-color: rgba(255, 255, 255, 0.22) !important;
+	box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45) !important;
+	z-index: 2 !important;
+}
+
+body:not(.vuo-hover-vanilla) workshopicon:hover preview img
+{
+	transform: scale(1.05) !important;
+}
+
+workshopicon name
+{
+	background-color: rgba(0, 0, 0, 0.70) !important;
+	color: #d8e8ff !important;
+}
+
+workshopicon author, workshopicon size
+{
+	background-color: rgba(0, 0, 0, 0.65) !important;
+	color: #8a9bb8 !important;
+}
+
+workshopicon author
+{
+	max-width: 68% !important;
+}
+
+workshopicon votes
+{
+	background-color: rgba(0, 0, 0, 0.65) !important;
+	color: #3dcc82 !important;
+}
+
+workshopicon votes.negative
+{
+	color: #e05555 !important;
+}
+
+workshopicon.installed
+{
+	border: 1px solid rgba(var(--vuo-green-rgb), 0.30) !important;
+}
+
+workshopicon.disabled
+{
+	border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+workshopicon.disabled name,
+workshopicon.disabled author,
+workshopicon.disabled votes,
+workshopicon.disabled size
+{
+	background: rgba(26, 26, 26, 0.62) !important;
+}
+
+workshopicon.invalid
+{
+	border-color: rgba(200, 40, 40, 0.60) !important;
+}
+
+workshopicon.invalid name,
+workshopicon.invalid author,
+workshopicon.invalid votes,
+workshopicon.invalid size
+{
+	background: rgba(90, 16, 16, 0.70) !important;
+	color: #ffc0c0 !important;
+}
+
+workshopicon:not(:hover) controls
+{
+	bottom: -90px !important;
+}
+
+workshopicon description
+{
+	background: linear-gradient(rgba(8, 10, 14, 0.58), rgba(8, 10, 14, 0.80)) !important;
+	-webkit-backdrop-filter: blur(8px) !important;
+	backdrop-filter: blur(8px) !important;
+	color: #e2ebfa !important;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+	font-size: 11px !important;
+	line-height: 1.55 !important;
+	padding: 30px 12px 42px !important;
+	overflow: hidden !important;
+}
+
+workshopicon description::after
+{
+	content: "" !important;
+	position: absolute !important;
+	left: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	height: 62px !important;
+	background: linear-gradient(rgba(8, 10, 14, 0), rgba(8, 10, 14, 0.96) 42%) !important;
+}
+
+.ugc_settings
+{
+	bottom: 62px !important;
+	padding: 14px 12px !important;
+	background: rgba(18, 19, 21, 0.93) !important;
+	border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.ugc_settings_button
+{
+	right: 14px !important;
+	bottom: 14px !important;
+	width: 40px !important;
+	height: 34px !important;
+	padding: 5px 8px !important;
+	background: rgba(255, 255, 255, 0.08) !important;
+	border: none !important;
+	border-radius: 4px !important;
+	transition: background-color 0.15s ease !important;
+}
+
+.ugc_settings_button img
+{
+	display: block !important;
+	width: 24px !important;
+	height: 24px !important;
+}
+
+.ugc_settings_button:hover
+{
+	background: rgba(var(--vuo-blue-rgb), 0.40) !important;
+}
+
+.ugc_settings_button:active
+{
+	background: rgba(var(--vuo-green-rgb), 0.90) !important;
+}
+
+.ugc_settings_button.vuo-on
+{
+	background: rgba(var(--vuo-green-rgb), 0.85) !important;
+}
+
+.ugc_settings_button.vuo-on:hover
+{
+	background: rgb(var(--vuo-green-rgb)) !important;
+}
+
+.ugc_content.vuo-ugc-personal > .ugc_settings_button.ng-hide,
+.ugc_content.vuo-ugc-personal > .ugc_settings.ng-hide
+{
+	display: block !important;
+}
+
+.ugc_content.vuo-ugc-personal workshopicon:not(.floating) input.checkbox.ng-hide
+{
+	display: inline-block !important;
+}
+
+.ugc_content.vuo-ugc-personal .vuo-ugc-subonly
+{
+	display: none !important;
+}
+
+pagination
+{
+	bottom: 14px !important;
+	max-width: 480px !important;
+	padding: 0 !important;
+	background: none !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+pagination .back, pagination .next
+{
+	width: 40px !important;
+	height: 34px !important;
+	background-color: rgba(255, 255, 255, 0.08) !important;
+	background-size: 17px auto !important;
+	border-radius: 4px !important;
+	transition: background-color 0.15s ease !important;
+}
+
+pagination .back:hover, pagination .next:hover
+{
+	background-color: rgba(var(--vuo-blue-rgb), 0.40) !important;
+}
+
+pagination .back:active, pagination .next:active
+{
+	background-color: rgb(var(--vuo-green-rgb)) !important;
+}
+
+pagination .pages
+{
+	margin-top: 0 !important;
+	line-height: 16px !important;
+}
+
+pagination a.page img
+{
+	display: none !important;
+}
+
+pagination a.page
+{
+	display: inline-block !important;
+	width: 8px !important;
+	height: 8px !important;
+	margin: 2px !important;
+	border-radius: 50% !important;
+	background-color: #ffffff !important;
+	opacity: 0.3 !important;
+	transition: background-color 0.15s ease, opacity 0.15s ease !important;
+}
+
+pagination a.page:hover
+{
+	opacity: 0.7 !important;
+}
+
+pagination a.page.active
+{
+	background-color: rgb(var(--vuo-green-rgb)) !important;
+	opacity: 1 !important;
+}
+
+pagination span.pagenum
+{
+	color: rgba(255, 255, 255, 0.75) !important;
+	font-size: 12px !important;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+}
+
+::-webkit-scrollbar
+{
+	width: 7px !important;
+	height: 7px !important;
+	background: rgba(0, 0, 0, 0.30) !important;
+}
+
+::-webkit-scrollbar-thumb
+{
+	background: rgba(255, 255, 255, 0.18) !important;
+	border-radius: 2px !important;
+}
+
+::-webkit-scrollbar-thumb:hover
+{
+	background: rgba(var(--vuo-blue-rgb), 0.70) !important;
+}
+
+::-webkit-scrollbar-thumb:active
+{
+	background: rgba(var(--vuo-green-rgb), 0.80) !important;
+}
+
+INPUT.searchbox, INPUT.gm_search,
+input[type="text"], input[type="password"],
+input.search_bar, input[type="number"]
+{
+	background: rgba(0, 0, 0, 0.50) !important;
+	border: 1px solid rgba(255, 255, 255, 0.10) !important;
+	color: #e0ecff !important;
+	border-radius: 3px !important;
+	outline-color: rgba(var(--vuo-blue-rgb), 0.60) !important;
+}
+
+input[type="text"]::placeholder,
+input[type="password"]::placeholder
+{
+	color: rgba(200, 212, 230, 0.50) !important;
+}
+
+.servers label, .newgame label
+{
+	color: #9aabcc !important;
+}
+
+.topnav
+{
+	background-color: rgba(0, 0, 0, 0.70) !important;
+	border-radius: 3px !important;
+}
+
+.topnav A
+{
+	background-color: rgba(var(--vuo-blue-rgb), 0.50) !important;
+	color: #fff !important;
+	border-radius: 2px !important;
+}
+
+DIV.gridicon name
+{
+	background-color: rgba(0, 0, 0, 0.70) !important;
+	color: #d8e8ff !important;
+}
+
+div[ng-controller="ControllerSaves"] .options UL,
+div[ng-controller="ControllerDupes"] .options UL,
+div[ng-controller="ControllerDemos"] .options UL,
+body[ng-controller="CSaves"] .options UL,
+body[ng-controller="CDupes"] .options UL,
+body[ng-controller="CSaves"] .options UL LI UL,
+body[ng-controller="CDupes"] .options UL LI UL
+{
+	background-color: transparent !important;
+	background: transparent !important;
+	border: none !important;
+	border-radius: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-shadow: none !important;
+}
+
+@media screen and (min-width: 1025px)
+{
+	div[ng-controller="ControllerSaves"] .options > UL,
+	div[ng-controller="ControllerDupes"] .options > UL,
+	div[ng-controller="ControllerDemos"] .options > UL
+	{
+		margin: 23px 0 23px 20px !important;
+		padding: 2px 0 !important;
+	}
+
+	div[ng-controller="ControllerSaves"] .options > UL > LI,
+	div[ng-controller="ControllerDupes"] .options > UL > LI,
+	div[ng-controller="ControllerDemos"] .options > UL > LI
+	{
+		padding-right: 0 !important;
+	}
+
+	html.vuo-short div[ng-controller="ControllerSaves"] .options,
+	html.vuo-short div[ng-controller="ControllerDupes"] .options,
+	html.vuo-short div[ng-controller="ControllerDemos"] .options
+	{
+		padding-top: calc(var(--vuo-vh, 1vh) * 4) !important;
+	}
+
+	html.vuo-short div[ng-controller="ControllerSaves"] .options > UL,
+	html.vuo-short div[ng-controller="ControllerDupes"] .options > UL,
+	html.vuo-short div[ng-controller="ControllerDemos"] .options > UL
+	{
+		margin-top: 0 !important;
+		margin-bottom: 0 !important;
+		padding: 0 !important;
+	}
+}
+
+div[ng-controller="ControllerSaves"] .options h2,
+div[ng-controller="ControllerDupes"] .options h2,
+div[ng-controller="ControllerDemos"] .options h2
+{
+	color: #fff !important;
+}
+
+div[ng-controller="ControllerSaves"] .options UL LI,
+div[ng-controller="ControllerDupes"] .options UL LI,
+div[ng-controller="ControllerDemos"] .options UL LI,
+body[ng-controller="CSaves"] .options UL LI,
+body[ng-controller="CDupes"] .options UL LI
+{
+	color: #c8d8f0 !important;
+	background-color: transparent !important;
+}
+
+div[ng-controller="ControllerSaves"] .options UL LI A,
+div[ng-controller="ControllerDupes"] .options UL LI A,
+div[ng-controller="ControllerDemos"] .options UL LI A,
+body[ng-controller="CSaves"] .options UL LI A,
+body[ng-controller="CDupes"] .options UL LI A
+{
+	display: inline-block !important;
+	position: relative !important;
+	color: rgba(255, 255, 255, 0.85) !important;
+	font-size: 23px !important;
+	font-weight: bold !important;
+	letter-spacing: 0.08em !important;
+	text-decoration: none !important;
+	padding-left: 12px !important;
+	transition: color 0.18s ease,
+		letter-spacing 0.18s ease,
+		text-shadow 0.18s ease !important;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+}
+
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerSaves"] .options UL LI A:hover,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerDupes"] .options UL LI A:hover,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerDemos"] .options UL LI A:hover,
+body[ng-controller="CSaves"]:not(.vuo-hover-vanilla) .options UL LI A:hover,
+body[ng-controller="CDupes"]:not(.vuo-hover-vanilla) .options UL LI A:hover
+{
+	color: rgb(var(--vuo-blue-rgb)) !important;
+	letter-spacing: 0.05em !important;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+}
+
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerSaves"] .options UL LI A.active,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerDupes"] .options UL LI A.active,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerDemos"] .options UL LI A.active,
+body[ng-controller="CSaves"]:not(.vuo-hover-vanilla) .options UL LI A.active,
+body[ng-controller="CDupes"]:not(.vuo-hover-vanilla) .options UL LI A.active,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerSaves"] .options UL LI A:active,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerDupes"] .options UL LI A:active,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerDemos"] .options UL LI A:active,
+body[ng-controller="CSaves"]:not(.vuo-hover-vanilla) .options UL LI A:active,
+body[ng-controller="CDupes"]:not(.vuo-hover-vanilla) .options UL LI A:active,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerSaves"] .options UL LI.active > A,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerDupes"] .options UL LI.active > A,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerDemos"] .options UL LI.active > A,
+body[ng-controller="CSaves"]:not(.vuo-hover-vanilla) .options UL LI.active > A,
+body[ng-controller="CDupes"]:not(.vuo-hover-vanilla) .options UL LI.active > A
+{
+	color: rgb(var(--vuo-green-rgb)) !important;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+}
+
+body[ng-controller="CSaves"] .options UL LI UL LI A,
+body[ng-controller="CDupes"] .options UL LI UL LI A
+{
+	display: inline-block !important;
+	font-size: 17px !important;
+	font-weight: normal !important;
+	color: rgba(255, 255, 255, 0.65) !important;
+	padding-left: 10px !important;
+	letter-spacing: 0.08em !important;
+	transition: color 0.18s ease,
+		letter-spacing 0.18s ease,
+		text-shadow 0.18s ease !important;
+	text-shadow: none !important;
+}
+
+body[ng-controller="CSaves"]:not(.vuo-hover-vanilla) .options UL LI UL LI A:hover,
+body[ng-controller="CDupes"]:not(.vuo-hover-vanilla) .options UL LI UL LI A:hover
+{
+	color: rgb(var(--vuo-blue-rgb)) !important;
+	letter-spacing: 0.05em !important;
+	text-shadow: none !important;
+}
+
+body[ng-controller="CSaves"]:not(.vuo-hover-vanilla) .options UL LI UL LI A.active,
+body[ng-controller="CSaves"]:not(.vuo-hover-vanilla) .options UL LI UL LI A:active,
+body[ng-controller="CDupes"]:not(.vuo-hover-vanilla) .options UL LI UL LI A.active,
+body[ng-controller="CDupes"]:not(.vuo-hover-vanilla) .options UL LI UL LI A:active
+{
+	color: rgb(var(--vuo-green-rgb)) !important;
+}
+
+div[ng-controller="ControllerSaves"] .options UL LI A::before,
+div[ng-controller="ControllerDupes"] .options UL LI A::before,
+div[ng-controller="ControllerDemos"] .options UL LI A::before,
+body[ng-controller="CSaves"] .options UL LI A::before,
+body[ng-controller="CDupes"] .options UL LI A::before
+{
+	content: '' !important;
+	position: absolute !important;
+	left: 0 !important;
+	top: 50% !important;
+	transform: translateY(-50%) !important;
+	height: 62% !important;
+	width: 3px !important;
+	border-radius: 9999px !important;
+	background: transparent !important;
+	transition: background 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerSaves"] .options UL LI A:hover::before,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerDupes"] .options UL LI A:hover::before,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerDemos"] .options UL LI A:hover::before,
+body[ng-controller="CSaves"]:not(.vuo-hover-vanilla) .options UL LI A:hover::before,
+body[ng-controller="CDupes"]:not(.vuo-hover-vanilla) .options UL LI A:hover::before
+{
+	background: var(--vuo-blue-border) !important;
+	box-shadow: none !important;
+}
+
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerSaves"] .options UL LI A.active::before,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerSaves"] .options UL LI A:active::before,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerSaves"] .options UL LI.active > A::before,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerDupes"] .options UL LI A.active::before,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerDupes"] .options UL LI A:active::before,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerDupes"] .options UL LI.active > A::before,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerDemos"] .options UL LI A.active::before,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerDemos"] .options UL LI A:active::before,
+body:not(.vuo-hover-vanilla) div[ng-controller="ControllerDemos"] .options UL LI.active > A::before,
+body[ng-controller="CSaves"]:not(.vuo-hover-vanilla) .options UL LI A.active::before,
+body[ng-controller="CSaves"]:not(.vuo-hover-vanilla) .options UL LI A:active::before,
+body[ng-controller="CSaves"]:not(.vuo-hover-vanilla) .options UL LI.active > A::before,
+body[ng-controller="CDupes"]:not(.vuo-hover-vanilla) .options UL LI A.active::before,
+body[ng-controller="CDupes"]:not(.vuo-hover-vanilla) .options UL LI A:active::before,
+body[ng-controller="CDupes"]:not(.vuo-hover-vanilla) .options UL LI.active > A::before
+{
+	background: rgba(var(--vuo-green-rgb), 0.9) !important;
+	box-shadow: none !important;
+}
+
+div[ng-controller="ControllerSaves"] .options UL LI button,
+div[ng-controller="ControllerDupes"] .options UL LI button,
+div[ng-controller="ControllerDemos"] .options UL LI button,
+body[ng-controller="CSaves"] .options UL LI button,
+body[ng-controller="CDupes"] .options UL LI button
+{
+	background-color: rgba(var(--vuo-blue-rgb), 0.18) !important;
+	border: 1px solid rgba(var(--vuo-blue-rgb), 0.40) !important;
+	color: #d8e8ff !important;
+	text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.80) !important;
+}
+
+div[ng-controller="ControllerSaves"] .options UL LI button:hover,
+div[ng-controller="ControllerDupes"] .options UL LI button:hover,
+div[ng-controller="ControllerDemos"] .options UL LI button:hover,
+body[ng-controller="CSaves"] .options UL LI button:hover,
+body[ng-controller="CDupes"] .options UL LI button:hover
+{
+	background-color: rgba(var(--vuo-blue-rgb), 0.55) !important;
+	border: 1px solid rgba(var(--vuo-blue-rgb), 0.75) !important;
+	color: #fff !important;
+}
+
+body.vuo-spawn
+{
+	--vuo-sp-col: 290px;
+	--vuo-sp-fs: 22px;
+}
+
+body.vuo-spawn DIV.page
+{
+	left: var(--vuo-sp-col) !important;
+}
+
+body.vuo-spawn div[ng-view] > div
+{
+	animation: none !important;
+}
+
+body.vuo-spawn .options
+{
+	width: var(--vuo-sp-col) !important;
+	box-sizing: border-box !important;
+	padding: 0 8px 0 4px !important;
+	overflow-x: hidden !important;
+	overflow-y: auto !important;
+}
+
+body.vuo-spawn .options UL LI
+{
+	padding: 0 !important;
+	margin: 0 !important;
+	transition: none !important;
+}
+
+body.vuo-spawn .options UL LI A
+{
+	font-size: var(--vuo-sp-fs) !important;
+	font-weight: 500 !important;
+	line-height: 1.3 !important;
+	letter-spacing: 0.02em !important;
+	max-width: 100% !important;
+	box-sizing: border-box !important;
+	overflow-wrap: break-word !important;
+}
+
+body.vuo-spawn:not(.vuo-hover-vanilla) .options UL LI A:not(.active):not(:hover)
+{
+	color: var(--vuo-text-dim) !important;
+}
+
+body.vuo-spawn .options UL LI UL
+{
+	margin: 2px 0 8px 14px !important;
+}
+
+body.vuo-spawn .options UL LI UL LI A
+{
+	font-size: calc(var(--vuo-sp-fs) * 0.8) !important;
+	font-weight: 400 !important;
+	letter-spacing: 0.01em !important;
+}
+
+body.vuo-spawn:not(.vuo-hover-vanilla) .options UL LI UL LI A:not(.active):not(:hover)
+{
+	color: rgba(255, 255, 255, 0.65) !important;
+}
+
+body.vuo-spawn .options UL LI.headline
+{
+	padding: 2px 0 0 12px !important;
+	text-align: left !important;
+	color: #fff !important;
+	font-size: calc(var(--vuo-sp-fs) * 1.4) !important;
+	font-weight: 700 !important;
+	letter-spacing: -0.02em !important;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+}
+
+body.vuo-spawn .options UL LI.subtitle
+{
+	height: 12px !important;
+	border: none !important;
+}
+
+body.vuo-spawn .options UL LI button
+{
+	box-sizing: border-box !important;
+	width: calc(100% - 20px) !important;
+	margin: 4px 0 4px 12px !important;
+	padding: 9px 12px !important;
+	background: rgba(255, 255, 255, 0.08) !important;
+	border: none !important;
+	border-radius: 4px !important;
+	font-family: var(--vuo-font) !important;
+	font-size: calc(var(--vuo-sp-fs) * 0.75) !important;
+	font-weight: 500 !important;
+	letter-spacing: 0.02em !important;
+	color: rgba(255, 255, 255, 0.90) !important;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+	transition: background 0.18s ease !important;
+}
+
+body.vuo-spawn .options UL LI button:hover
+{
+	background: rgba(var(--vuo-blue-rgb), 0.40) !important;
+	border: none !important;
+}
+
+body.vuo-spawn .options UL LI button.disabled
+{
+	opacity: 0.45 !important;
+}
+
+body.vuo-spawn workshopmessage
+{
+	margin: 64px 24px 0 !important;
+	font-size: 30px !important;
+	font-weight: 500 !important;
+	color: rgba(220, 235, 255, 0.60) !important;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+}
+
+body.vuo-spawn pagination
+{
+	left: 14px !important;
+	right: 14px !important;
+	margin: 0 auto !important;
+}
+
+@keyframes vuoSpawnMsg
+{
+	from
+	{
+		opacity: 0;
+	}
+
+	to
+	{
+		opacity: 1;
+	}
+}
+
+body.vuo-spawn workshopmessage[ng-show="Loading"]
+{
+	animation: vuoSpawnMsg 0.2s ease 0.5s both;
+}
+
+@media (max-width: 1150px)
+{
+	body.vuo-spawn
+	{
+		--vuo-sp-col: 240px;
+		--vuo-sp-fs: 19px;
+	}
+}
+
+@media (max-width: 900px)
+{
+	body.vuo-spawn
+	{
+		--vuo-sp-col: 190px;
+		--vuo-sp-fs: 16px;
+	}
+
+	body.vuo-spawn workshopmessage
+	{
+		font-size: 24px !important;
+	}
+}
+
+@media (max-width: 560px)
+{
+	body.vuo-spawn
+	{
+		--vuo-sp-col: 150px;
+		--vuo-sp-fs: 14px;
+	}
+
+	body.vuo-spawn .options
+	{
+		padding: 0 4px 0 0 !important;
+	}
+
+	body.vuo-spawn .options UL LI button
+	{
+		width: calc(100% - 14px) !important;
+	}
+
+	body.vuo-spawn workshopmessage
+	{
+		font-size: 20px !important;
+	}
+}
+
+.ugc_settings .ugc_settings_cat > span
+{
+	color: rgba(200, 212, 230, 0.60) !important;
+	font-size: 12px !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.06em !important;
+	display: block !important;
+	margin-bottom: 5px !important;
+}
+
+.ugc_settings .ugc_settings_cat a
+{
+	display: block !important;
+	box-sizing: border-box !important;
+	min-width: 150px !important;
+	margin: 0 0 4px !important;
+	padding: 0 12px !important;
+	line-height: 24px !important;
+	color: #c3cedd !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.60) !important;
+	background: rgba(255, 255, 255, 0.07) !important;
+	border: none !important;
+	border-radius: 3px !important;
+	transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.ugc_settings .ugc_settings_cat a:last-child
+{
+	margin-bottom: 0 !important;
+}
+
+@media (max-width: 1100px)
+{
+	.ugc_settings .ugc_settings_cat
+	{
+		padding: 0 6px !important;
+	}
+
+	.ugc_settings .ugc_settings_cat a
+	{
+		min-width: 0 !important;
+		padding: 0 8px !important;
+		font-size: 12px !important;
+	}
+}
+
+.ugc_settings .ugc_settings_cat a:hover
+{
+	background: rgba(var(--vuo-blue-rgb), 0.40) !important;
+	color: #fff !important;
+}
+
+.ugc_settings .ugc_settings_cat a:active
+{
+	background: rgba(var(--vuo-green-rgb), 0.45) !important;
+	color: #fff !important;
+}
+
+.ugc_settings .ugc_settings_cat a[ng-click*="uninstall"]:hover
+{
+	background: rgba(180, 40, 40, 0.75) !important;
+}
+
+.ugc_settings label
+{
+	color: #c3cedd !important;
+	font-size: 13px !important;
+	cursor: pointer !important;
+	display: inline !important;
+	vertical-align: middle !important;
+	line-height: 20px !important;
+	position: relative !important;
+	top: 1px !important;
+}
+
+.ugc_settings input[type="checkbox"],
+.ugc_settings input[type="radio"]
+{
+	vertical-align: middle !important;
+	position: relative !important;
+	top: -1px !important;
+}
+
+.ugc_settings .ugc_settings_cat label span
+{
+	display: inline !important;
+	vertical-align: middle !important;
+}
+
+controls control
+{
+	background-color: rgba(255, 255, 255, 0.12) !important;
+	border: 1px solid transparent !important;
+	border-radius: 3px !important;
+	box-shadow: none !important;
+	-webkit-box-shadow: none !important;
+	color: #ffffff !important;
+	font-size: 11px !important;
+	transition: background-color 0.12s ease, border-color 0.12s ease !important;
+}
+
+controls control:hover
+{
+	background-color: rgba(var(--vuo-blue-rgb), 0.70) !important;
+	border: 1px solid rgb(var(--vuo-blue-rgb)) !important;
+	color: #ffffff !important;
+}
+
+controls control:active,
+controls control.disabled,
+controls control[ng-click="Favorite( file, false )"]
+{
+	background-color: rgba(var(--vuo-green-rgb), 0.78) !important;
+	border: 1px solid rgb(var(--vuo-green-rgb)) !important;
+	color: #ffffff !important;
+}
+
+controls control.disabled
+{
+	opacity: 1 !important;
+	pointer-events: none !important;
+}
+
+controls control[ng-click^="Unsubscribe"]:hover,
+controls control[ng-click^="DeleteLocal"]:hover
+{
+	background-color: rgba(180, 40, 40, 0.82) !important;
+	border: 1px solid rgb(215, 70, 70) !important;
+}
+
+controls control[ng-click^="Unsubscribe"]:active,
+controls control[ng-click^="DeleteLocal"]:active
+{
+	background-color: rgba(140, 30, 30, 0.92) !important;
+	border: 1px solid rgb(215, 70, 70) !important;
+}
+
+controls control img
+{
+	filter: brightness(0) invert(1) !important;
+	opacity: 0.85 !important;
+	transition: opacity 0.1s !important;
+}
+
+controls control:hover img,
+controls control:active img,
+controls control.disabled img,
+controls control[ng-click="Favorite( file, false )"] img
+{
+	opacity: 1 !important;
+}
